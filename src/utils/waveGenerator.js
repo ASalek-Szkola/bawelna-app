@@ -1,14 +1,13 @@
 import { MAX_ENEMIES_PER_WAVE } from '../config/gameConstants.js';
 
-const ENEMY_POWER_VALUES = {
-  "basic": 10,
-  "fast": 15,
-  "swarm": 5,
-  "tank": 50,
-  "boss": 200
-};
+import enemyConfig from '../config/enemyConfig.json';
 
-const DIFFICULTY_SETTINGS = {
+// Each enemy's share of the wave budget lives next to it in enemyConfig.
+const ENEMY_POWER_VALUES = Object.fromEntries(
+  Object.entries(enemyConfig).map(([type, cfg]) => [type, cfg.power]),
+);
+
+export const DIFFICULTY_SETTINGS = {
   "Easy": {
     baseWavePower: 80,
     wavePowerGrowth: 1.25,

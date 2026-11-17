@@ -5,7 +5,8 @@
     "health": 3,
     "speed": 3,
     "damageOnEscape": 10,
-    "killReward": 2
+    "killReward": 2,
+    "power": 10
   },
   "fast": {
     "name": "Szybka kulka",
@@ -13,7 +14,8 @@
     "health": 2,
     "speed": 6,
     "damageOnEscape": 15,
-    "killReward": 3
+    "killReward": 3,
+    "power": 15
   },
   "tank": {
     "name": "Bela bawełny",
@@ -21,7 +23,8 @@
     "health": 15,
     "speed": 1.5,
     "damageOnEscape": 25,
-    "killReward": 9
+    "killReward": 9,
+    "power": 50
   },
   "boss": {
     "name": "Wielka bela",
@@ -29,7 +32,8 @@
     "health": 50,
     "speed": 1,
     "damageOnEscape": 50,
-    "killReward": 28
+    "killReward": 28,
+    "power": 200
   },
   "swarm": {
     "name": "Rój",
@@ -37,6 +41,7 @@
     "health": 1,
     "speed": 4,
     "damageOnEscape": 5,
-    "killReward": 1
+    "killReward": 1,
+    "power": 5
   }
 }
