@@ -9,7 +9,6 @@ import { buildPath, positionAt } from './path.js';
 import {
   TOWER_SIZE,
   SLOW_TIMER_DEFAULT_MS,
-  getDamageMultiplier,
   getSpawnInterval,
 } from '../config/gameConstants.js';
 
@@ -73,8 +72,8 @@ function findTarget(enemies, cx, cy, range, mode) {
   return best;
 }
 
-function hit(enemy, tower, levelData) {
-  enemy.health -= levelData.damage * getDamageMultiplier(tower.type, enemy.type);
+function hit(enemy, levelData, modifiers) {
+  enemy.health -= levelData.damage * (modifiers?.[enemy.type] ?? 1);
   if (levelData.slowFactor) {
     const stillSlowed = enemy.slowTimer > 0;
     enemy.slowFactor = stillSlowed ? Math.max(enemy.slowFactor, levelData.slowFactor) : levelData.slowFactor;
@@ -82,10 +81,10 @@ function hit(enemy, tower, levelData) {
   }
 }
 
-function fire(enemies, target, tower, levelData) {
+function fire(enemies, target, levelData, modifiers) {
   const splash = levelData.splashRadius;
   if (!splash) {
-    hit(target, tower, levelData);
+    hit(target, levelData, modifiers);
     return;
   }
   const splashSq = splash * splash;
@@ -95,7 +94,7 @@ function fire(enemies, target, tower, levelData) {
     if (e.health <= 0) continue;
     const dx = e.x - tx;
     const dy = e.y - ty;
-    if (dx * dx + dy * dy <= splashSq) hit(e, tower, levelData);
+    if (dx * dx + dy * dy <= splashSq) hit(e, levelData, modifiers);
   }
 }
 
@@ -155,7 +154,7 @@ export function step(state, dtMs, { path, towers = [], towerConfig, enemyConfig 
         cooldown = 0;
         break;
       }
-      fire(alive, target, tower, levelData);
+      fire(alive, target, levelData, towerConfig[tower.type].damageModifiers);
       cooldown += levelData.fireRate;
       lastShotAt[tower.id] = time;
       events.shots.push(tower.id);

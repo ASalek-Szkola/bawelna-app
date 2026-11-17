@@ -1,46 +1,52 @@
 import towerConfig from '../../config/towerConfig.json';
 import { useGameContext } from '../../context/gameContext';
 import GameImage from '../common/GameImage';
+import CoinIcon from '../common/CoinIcon';
+import { towerStatRows, damageModifierLines } from '../../utils/towerStats';
 import '../../styles/TowerShop.css';
 
 const TowerShop = ({ altGraphics = false }) => {
   const { state, shopSelectedType: selectedType, actions } = useGameContext();
   const { money } = state;
-  const onSelectType = actions.selectShopType;
 
   return (
     <div className="tower-shop panel">
       <h3>Sklep wieżyczek</h3>
       <div className="tower-shop-grid">
         {Object.entries(towerConfig).map(([type, data]) => {
-          const level1 = data.levels[0] || {};
-          const affordable = money >= (level1.cost || 0);
+          const level1 = data.levels[0];
+          const affordable = money >= level1.cost;
           const isSelected = selectedType === type;
+          const rows = towerStatRows(level1);
+          const select = () => { if (affordable) actions.selectShopType(type); };
           return (
             <div
               key={type}
               role="button"
               tabIndex={0}
-              aria-label={`Wybierz ${type} wieżyczkę. Koszt ${level1.cost ?? '-'} `}
+              aria-label={`Wybierz: ${data.name}. Koszt ${level1.cost} monet.`}
+              aria-disabled={!affordable}
               className={`tower-card ${isSelected ? 'selected' : ''} ${!affordable ? 'disabled' : ''}`}
-              onClick={() => { if (affordable) onSelectType(type); }}
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && affordable) onSelectType(type); }}
+              onClick={select}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } }}
             >
-              <div className="cost-badge">{level1.cost ?? '-'} ₿</div>
+              <div className="cost-badge">{level1.cost} <CoinIcon size={12} /></div>
               <GameImage
                 src={data.image}
-                alt={type}
+                alt=""
                 altGraphics={altGraphics}
                 className="tower-card-image"
               />
-              <div className="tower-name">{type.replace('-', ' ').toUpperCase()}</div>
-              <div className="tower-stats">{`Dmg ${level1.damage ?? '-'} · Zas ${level1.range ?? '-'}`}</div>
+              <div className="tower-name">{data.name}</div>
+              <div className="tower-stats">
+                {rows.slice(0, 2).map((r) => `${r.label} ${r.current}`).join(' · ')}
+              </div>
 
               <div className="tooltip">
-                <div className="tooltip-title">{type.replace('-', ' ').toUpperCase()}</div>
-                <div>Damage: {level1.damage ?? '-'}</div>
-                <div>Speed: {level1.fireRate ?? '-'}</div>
-                <div>Range: {level1.range ?? '-'}</div>
+                <div className="tooltip-title">{data.name}</div>
+                <div className="tooltip-description">{data.description}</div>
+                {rows.map((r) => <div key={r.key}>{r.label}: {r.current}</div>)}
+                {damageModifierLines(data).map((line) => <div key={line}>{line}</div>)}
                 <div className="tooltip-footer">Kliknij, aby wybrać</div>
               </div>
             </div>

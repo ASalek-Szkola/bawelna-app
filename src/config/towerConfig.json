@@ -1,51 +1,64 @@
 {
-    "basic-picker": {
-      "image": "zbieracz1.webp",
-      "levels": [
-        { "cost": 75, "range": 120, "damage": 1, "fireRate": 1000 },
-        { "cost": 100, "range": 130, "damage": 1.5, "fireRate": 900 },
-        { "cost": 150, "range": 140, "damage": 2, "fireRate": 800 }
-      ]
-    },
-    "sniper-picker": {
-      "image": "zbieracz2.webp",
-      "levels": [
-        { "cost": 150, "range": 250, "damage": 3, "fireRate": 2000 },
-        { "cost": 200, "range": 270, "damage": 4, "fireRate": 1800 },
-        { "cost": 300, "range": 300, "damage": 5, "fireRate": 1600 }
-      ]
-    },
-    "rapid-picker": {
-      "image": "zbieracz3.webp",
-      "levels": [
-        { "cost": 125, "range": 100, "damage": 0.5, "fireRate": 400 },
-        { "cost": 175, "range": 110, "damage": 0.7, "fireRate": 300 },
-        { "cost": 250, "range": 120, "damage": 1, "fireRate": 200 }
-      ]
-    },
-    "heavy-picker": {
-      "image": "zbieracz4.webp",
-      "levels": [
-        { "cost": 200, "range": 150, "damage": 4, "fireRate": 3000, "splashRadius": 60 },
-        { "cost": 300, "range": 160, "damage": 6, "fireRate": 2800, "splashRadius": 70 },
-        { "cost": 400, "range": 170, "damage": 8, "fireRate": 2600, "splashRadius": 80 }
-      ]
-    },
-    "frost-tower": {
-      "image": "zbieracz2.webp",
-      "levels": [
-        { "cost": 150, "range": 130, "damage": 0.5, "fireRate": 2000, "slowFactor": 0.5 },
-        { "cost": 250, "range": 140, "damage": 0.8, "fireRate": 1800, "slowFactor": 0.6 },
-        { "cost": 350, "range": 150, "damage": 1.2, "fireRate": 1600, "slowFactor": 0.7 }
-      ]
-    },
-    "farm-tower": {
-      "image": "cotton-picker.webp",
-      "levels": [
-        { "cost": 500, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 30 },
-        { "cost": 900, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 65 },
-        { "cost": 1600, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 125 }
-      ]
-    }
+  "basic-picker": {
+    "name": "Zbieracz",
+    "description": "Tani i niezawodny. Dobry na początek każdej mapy.",
+    "image": "zbieracz1.webp",
+    "levels": [
+      { "cost": 75, "range": 120, "damage": 1, "fireRate": 1000 },
+      { "cost": 100, "range": 130, "damage": 1.5, "fireRate": 900 },
+      { "cost": 150, "range": 140, "damage": 2, "fireRate": 800 }
+    ]
+  },
+  "sniper-picker": {
+    "name": "Snajper",
+    "description": "Ogromny zasięg i mocny strzał, ale strzela rzadko.",
+    "image": "zbieracz2.webp",
+    "damageModifiers": { "tank": 1.5 },
+    "levels": [
+      { "cost": 150, "range": 250, "damage": 3, "fireRate": 2000 },
+      { "cost": 200, "range": 270, "damage": 4, "fireRate": 1800 },
+      { "cost": 300, "range": 300, "damage": 5, "fireRate": 1600 }
+    ]
+  },
+  "rapid-picker": {
+    "name": "Szybki zbieracz",
+    "description": "Strzela bardzo często, ale słabo radzi sobie z belami.",
+    "image": "zbieracz3.webp",
+    "damageModifiers": { "tank": 0.5 },
+    "levels": [
+      { "cost": 125, "range": 100, "damage": 0.5, "fireRate": 400 },
+      { "cost": 175, "range": 110, "damage": 0.7, "fireRate": 300 },
+      { "cost": 250, "range": 120, "damage": 1, "fireRate": 200 }
+    ]
+  },
+  "heavy-picker": {
+    "name": "Ciężki zbieracz",
+    "description": "Wolny, ale trafia wszystkich wrogów w pobliżu celu.",
+    "image": "zbieracz4.webp",
+    "levels": [
+      { "cost": 200, "range": 150, "damage": 4, "fireRate": 3000, "splashRadius": 60 },
+      { "cost": 300, "range": 160, "damage": 6, "fireRate": 2800, "splashRadius": 70 },
+      { "cost": 400, "range": 170, "damage": 8, "fireRate": 2600, "splashRadius": 80 }
+    ]
+  },
+  "frost-tower": {
+    "name": "Wieża mrozu",
+    "description": "Prawie nie zadaje obrażeń, ale spowalnia trafionych wrogów.",
+    "image": "zbieracz2.webp",
+    "levels": [
+      { "cost": 150, "range": 130, "damage": 0.5, "fireRate": 2000, "slowFactor": 0.5 },
+      { "cost": 250, "range": 140, "damage": 0.8, "fireRate": 1800, "slowFactor": 0.6 },
+      { "cost": 350, "range": 150, "damage": 1.2, "fireRate": 1600, "slowFactor": 0.7 }
+    ]
+  },
+  "farm-tower": {
+    "name": "Farma",
+    "description": "Nie strzela. Daje monety po każdej fali.",
+    "image": "cotton-picker.webp",
+    "levels": [
+      { "cost": 500, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 30 },
+      { "cost": 900, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 65 },
+      { "cost": 1600, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 125 }
+    ]
   }
-  
+}

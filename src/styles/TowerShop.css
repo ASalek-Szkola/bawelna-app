@@ -41,6 +41,7 @@
 .tower-name { font-weight: 700; text-align: center; }
 .tower-stats { font-size: 13px; color: var(--text-muted); }
 .tooltip-title { font-weight: 800; margin-bottom: 6px; }
+.tooltip-description { font-style: italic; margin-bottom: 4px; }
 .tooltip-footer { margin-top: 6px; font-size: 12px; opacity: 0.8; }
 .shop-instructions { 
   margin-top: 10px; 

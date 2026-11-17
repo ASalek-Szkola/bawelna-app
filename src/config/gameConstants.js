@@ -40,21 +40,5 @@ export function getSpawnInterval(totalInWave) {
 /** Most fixed steps the loop will run in one frame before dropping time (avoids a spiral after a stall). */
 export const MAX_STEPS_PER_FRAME = 5;
 
-/**
- * Damage modifiers: maps [towerType][enemyType] → multiplier.
- * Default is 1.0 (no modifier).
- */
-export const DAMAGE_MODIFIERS = {
-  'rapid-picker': { tank: 0.5 },
-  'sniper-picker': { tank: 1.5 },
-};
-
-/**
- * Get the damage multiplier for a tower type attacking an enemy type.
- */
-export function getDamageMultiplier(towerType, enemyType) {
-  return DAMAGE_MODIFIERS[towerType]?.[enemyType] ?? 1;
-}
-
 /** Default slow timer duration when a tower with slowFactor hits */
 export const SLOW_TIMER_DEFAULT_MS = 1500;

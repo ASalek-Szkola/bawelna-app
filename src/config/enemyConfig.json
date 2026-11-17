@@ -1,38 +1,42 @@
 {
-    "basic": {
-      "image": "bawelna1.webp",
-      "health": 3,
-      "speed": 3,
-      "damageOnEscape": 10,
-      "killReward": 2
-    },
-    "fast": {
-      "image": "fast-enemy.webp",
-      "health": 2,
-      "speed": 6,
-      "damageOnEscape": 15,
-      "killReward": 3
-    },
-    "tank": {
-      "image": "bawelna2.webp",
-      "health": 15,
-      "speed": 1.5,
-      "damageOnEscape": 25,
-      "killReward": 9
-    },
-    "boss": {
-      "image": "bawelna3.webp",
-      "health": 50,
-      "speed": 1,
-      "damageOnEscape": 50,
-      "killReward": 28
-    },
-    "swarm": {
-      "image": "fast-enemy.webp",
-      "health": 1,
-      "speed": 4,
-      "damageOnEscape": 5,
-      "killReward": 1
-    }
+  "basic": {
+    "name": "Kulka bawełny",
+    "image": "bawelna1.webp",
+    "health": 3,
+    "speed": 3,
+    "damageOnEscape": 10,
+    "killReward": 2
+  },
+  "fast": {
+    "name": "Szybka kulka",
+    "image": "fast-enemy.webp",
+    "health": 2,
+    "speed": 6,
+    "damageOnEscape": 15,
+    "killReward": 3
+  },
+  "tank": {
+    "name": "Bela bawełny",
+    "image": "bawelna2.webp",
+    "health": 15,
+    "speed": 1.5,
+    "damageOnEscape": 25,
+    "killReward": 9
+  },
+  "boss": {
+    "name": "Wielka bela",
+    "image": "bawelna3.webp",
+    "health": 50,
+    "speed": 1,
+    "damageOnEscape": 50,
+    "killReward": 28
+  },
+  "swarm": {
+    "name": "Rój",
+    "image": "fast-enemy.webp",
+    "health": 1,
+    "speed": 4,
+    "damageOnEscape": 5,
+    "killReward": 1
   }
-  
+}
