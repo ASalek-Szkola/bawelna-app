@@ -1,34 +1,23 @@
-# \.github\workflows\ci.yml
-name: Bawełna Defense CI
+name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [master]
   pull_request:
-    branches: [ "main" ]
+    branches: [master]
 
 jobs:
-  build-and-test:
+  check:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Pobranie repozytorium
-      uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Konfiguracja Node.js 18
-      uses: actions/setup-node@v3
-      with:
-        node-version: 18
-        cache: 'npm'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-    - name: Instalacja zależności
-      run: npm ci
-
-    - name: Sprawdzenie kodu (Lint)
-      run: npm run lint
-
-    - name: Uruchomienie testów izolowanych (Vitest)
-      run: npm run test
-
-    - name: Budowanie produkcyjne
-      run: npm run build
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
