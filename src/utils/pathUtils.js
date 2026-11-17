@@ -17,9 +17,6 @@ export function isPointOnPath(x, y, path = [], pathWidth = 0) {
   return false;
 }
 
-export function distance(a, b) {
-  return Math.hypot(a.x - b.x, a.y - b.y);
-}
 
 // Sprawdza, czy nowa wieża (o środku nx, ny) nachodzi na istniejącą wieżę (tx, ty)
 export function isOverlappingTower(nx, ny, tx, ty, size = 40) {

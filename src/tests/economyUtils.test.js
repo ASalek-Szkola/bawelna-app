@@ -1,4 +1,3 @@
-// \tests\economyUtils.test.js
 import { describe, it, expect } from 'vitest';
 import { getFarmEfficiency, calculateFarmIncome } from '../utils/economyUtils';
 import realTowerConfig from '../config/towerConfig.json';

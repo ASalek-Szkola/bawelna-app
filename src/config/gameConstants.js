@@ -1,4 +1,3 @@
-// \config\gameConstants.js — Central game constants (no more magic numbers)
 
 /** Tower sprite size in pixels */
 export const TOWER_SIZE = 40;

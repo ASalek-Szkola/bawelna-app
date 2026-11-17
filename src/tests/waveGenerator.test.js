@@ -1,4 +1,3 @@
-// \tests\waveGenerator.test.js
 import { describe, it, expect } from 'vitest';
 import { generateSingleWaveData } from '../utils/waveGenerator';
 import { MAX_ENEMIES_PER_WAVE } from '../config/gameConstants';
