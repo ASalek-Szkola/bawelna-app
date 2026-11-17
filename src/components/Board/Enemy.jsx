@@ -6,7 +6,7 @@ import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import { ENEMY_SIZE } from '../../config/gameConstants';
 import '../../styles/Enemy.css';
 
-const Enemy = ({ type, position, health, spawned }) => {
+const Enemy = ({ type, position, health, maxHealth: maxHealthProp, spawned }) => {
   const enemyData = enemyConfig[type];
   if (!enemyData) return null;
 
@@ -16,7 +16,7 @@ const Enemy = ({ type, position, health, spawned }) => {
 
   const SIZE = ENEMY_SIZE;
 
-  const maxHealth = enemyData.health;
+  const maxHealth = maxHealthProp || enemyData.health;
   const healthPercent = Math.max(0, Math.min(100, (health / maxHealth) * 100));
   
   return (

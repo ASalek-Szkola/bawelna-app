@@ -122,7 +122,7 @@ const GameBoard = ({
       ))}
 
       {enemies.filter(enemy => enemy.health > 0).map((enemy) => (
-        <Enemy key={enemy.id} type={enemy.type} position={enemy.position} health={enemy.health} spawned={enemy.spawned} />
+        <Enemy key={enemy.id} type={enemy.type} position={enemy.position} health={enemy.health} maxHealth={enemy.maxHealth} spawned={enemy.spawned} />
       ))}
 
       {/* Tower placement preview — positioned via direct DOM manipulation, not state */}

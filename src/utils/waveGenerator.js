@@ -1,4 +1,4 @@
-// \utils\waveGenerator.js
+import { MAX_ENEMIES_PER_WAVE } from '../config/gameConstants.js';
 
 const ENEMY_POWER_VALUES = {
   "basic": 10,
@@ -116,7 +116,9 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
     currentWavePower *= 1.1;
   }
 
-  while (currentWavePower - currentPowerSpent > ENEMY_POWER_VALUES.swarm / 2) {
+  let enemyCount = waveEnemies.reduce((sum, group) => sum + group.count, 0);
+
+  while (currentWavePower - currentPowerSpent > ENEMY_POWER_VALUES.swarm / 2 && enemyCount < MAX_ENEMIES_PER_WAVE) {
     const remainingPower = currentWavePower - currentPowerSpent;
     const possibleEnemyTypesForFilling = shuffleArray(availableEnemyTypes.filter(type => type !== "boss"), random);
 
@@ -140,7 +142,8 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
             }
         }
 
-        if (countToAdd === 0) continue;
+        countToAdd = Math.min(countToAdd, MAX_ENEMIES_PER_WAVE - enemyCount);
+        if (countToAdd <= 0) continue;
 
         let existingEnemyGroup = waveEnemies.find(e => e.type === enemyType);
         if (existingEnemyGroup) {
@@ -149,6 +152,7 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
           waveEnemies.push({ type: enemyType, count: countToAdd });
         }
         currentPowerSpent += enemyPower * countToAdd;
+        enemyCount += countToAdd;
         addedEnemyInThisIteration = true;
         break;
       }
@@ -163,14 +167,19 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
     const weakest = [...availableEnemyTypes].sort((a,b) => ENEMY_POWER_VALUES[a] - ENEMY_POWER_VALUES[b])[0];
       if (weakest) {
           waveEnemies.push({type: weakest, count: 1});
+          currentPowerSpent += ENEMY_POWER_VALUES[weakest];
       }
   }
 
-  let reward = Math.round((settings.rewardBase + (waveNumber * settings.rewardPerWave)) * settings.rewardMultiplier);
-  reward = Math.round(reward + (currentPowerSpent / 5));
+  // Budget that did not fit under the enemy cap makes the enemies tougher instead.
+  const healthScale = Math.max(1, currentWavePower / Math.max(1, currentPowerSpent));
+
+  // Linear in the wave number, so money keeps its meaning in late waves.
+  const reward = Math.round((settings.rewardBase + (waveNumber * settings.rewardPerWave)) * settings.rewardMultiplier);
 
   return {
     enemies: waveEnemies,
-    reward: Math.max(50, reward)
+    reward: Math.max(50, reward),
+    healthScale,
   };
 }

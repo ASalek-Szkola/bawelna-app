@@ -1,6 +1,7 @@
 // \tests\waveGenerator.test.js
 import { describe, it, expect } from 'vitest';
 import { generateSingleWaveData } from '../utils/waveGenerator';
+import { MAX_ENEMIES_PER_WAVE } from '../config/gameConstants';
 
 describe('waveGenerator', () => {
   it('zawsze generuje w pełni deterministyczną falę dla tych samych parametrów', () => {
@@ -28,5 +29,30 @@ describe('waveGenerator', () => {
     const hasBoss = waveBoss.enemies.some(e => e.type === 'boss');
     
     expect(hasBoss).toBe(true);
+  });
+});
+describe('waveGenerator caps', () => {
+  const difficulties = ['Easy', 'Normal', 'Hard'];
+  const total = (wave) => wave.enemies.reduce((sum, e) => sum + e.count, 0);
+
+  it('never emits more than MAX_ENEMIES_PER_WAVE enemies and keeps healthScale >= 1', () => {
+    for (const difficulty of difficulties) {
+      for (let n = 1; n <= 60; n++) {
+        const wave = generateSingleWaveData(difficulty, n, 'map_classic');
+        expect(total(wave)).toBeLessThanOrEqual(MAX_ENEMIES_PER_WAVE);
+        expect(total(wave)).toBeGreaterThan(0);
+        expect(wave.healthScale).toBeGreaterThanOrEqual(1);
+        expect(generateSingleWaveData(difficulty, n, 'map_classic')).toEqual(wave);
+      }
+    }
+  });
+
+  it('grows the reward linearly with the wave number', () => {
+    for (const difficulty of difficulties) {
+      const r10 = generateSingleWaveData(difficulty, 10).reward;
+      const r20 = generateSingleWaveData(difficulty, 20).reward;
+      const r30 = generateSingleWaveData(difficulty, 30).reward;
+      expect(r30 - r20).toBe(r20 - r10);
+    }
   });
 });

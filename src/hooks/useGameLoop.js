@@ -26,15 +26,18 @@ export default function useGameLoop({ towers = [], setTowers = () => {}, onEnemy
     let totalCount = 0;
     waveData.enemies.forEach(({ count }) => (totalCount += count));
 
+    const healthScale = waveData.healthScale ?? 1;
     const newEnemies = [];
     let orderIndex = 0;
     waveData.enemies.forEach(({ type, count }) => {
       const cfg = getEnemyConfig(type);
+      const maxHealth = cfg.health * healthScale;
       for (let i = 0; i < count; i++) {
         newEnemies.push({
           id: createRuntimeId(type, orderIndex),
           type,
-          health: cfg.health,
+          health: maxHealth,
+          maxHealth,
           speed: cfg.speed,
           pathIndex: null,
           position: null,
@@ -66,10 +69,12 @@ export default function useGameLoop({ towers = [], setTowers = () => {}, onEnemy
       const totalInWave = prevEnemies[0]?.totalInWave || prevEnemies.length;
       const spacing = getSpawnSpacing(totalInWave);
 
-      const spawnedPositions = prevEnemies
-        .filter((e) => e.spawned && e.position)
-        .map((e) => Math.hypot(e.position.x - spawnPoint.x, e.position.y - spawnPoint.y));
-      const minDist = spawnedPositions.length ? Math.min(...spawnedPositions) : Infinity;
+      let minDist = Infinity;
+      for (const e of prevEnemies) {
+        if (!e.spawned || !e.position) continue;
+        const d = Math.hypot(e.position.x - spawnPoint.x, e.position.y - spawnPoint.y);
+        if (d < minDist) minDist = d;
+      }
       const firstNotSpawnedIndex = prevEnemies.findIndex((e) => !e.spawned);
 
       let spawnedThisTick = false;
@@ -84,7 +89,7 @@ export default function useGameLoop({ towers = [], setTowers = () => {}, onEnemy
         }
 
         if (!enemy.spawned) {
-          if (!spawnedThisTick && idx === firstNotSpawnedIndex && (spawnedPositions.length === 0 || minDist >= spacing)) {
+          if (!spawnedThisTick && idx === firstNotSpawnedIndex && minDist >= spacing) {
             spawnedThisTick = true;
             return { ...enemy, spawned: true, position: { ...spawnPoint }, pathIndex: 0 };
           }

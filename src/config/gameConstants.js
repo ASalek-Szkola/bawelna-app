@@ -6,6 +6,12 @@ export const TOWER_SIZE = 40;
 /** Enemy sprite size in pixels */
 export const ENEMY_SIZE = 32;
 
+/** Hard cap on enemies in one wave; extra wave budget becomes enemy health instead. */
+export const MAX_ENEMIES_PER_WAVE = 120;
+
+/** Clearing this wave wins the game; the player may continue in endless mode. */
+export const FINAL_WAVE = 20;
+
 /** Game loop tick interval in milliseconds */
 export const TICK_MS = 33;
 
