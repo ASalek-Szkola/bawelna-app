@@ -1,21 +1,15 @@
 import { useEffect, useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import quizConfig from '../../config/quizConfig.json';
+import { FACTS_HISTORY_KEY, loadFactsHistory } from '../../utils/factsHistory';
 import '../../styles/QuizFacts.css';
 
-const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
-  const facts = Array.isArray(quizConfig.questions)
-    ? quizConfig.questions.map((q, i) => ({ id: i, fact: q.fact || null })).filter((f) => f.fact).map((f, idx) => ({ ...f, uid: `fact-${f.id}-${idx}` }))
-    : [];
+const facts = Array.isArray(quizConfig.questions)
+  ? quizConfig.questions.map((q, i) => ({ id: i, fact: q.fact || null })).filter((f) => f.fact)
+  : [];
 
-  const [history, setHistory] = useState(() => {
-    try {
-      const raw = localStorage.getItem('quizFactsHistory');
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
+  const [history, setHistory] = useState(() => loadFactsHistory());
 
   // Use ref to avoid stale closure in the interval
   const historyRef = useRef(history);
@@ -41,7 +35,7 @@ const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
       const next = [...currentHistory, { ...pick, shownAt: Date.now() }].slice(-maxHistory);
       setHistory(next);
       try {
-        localStorage.setItem('quizFactsHistory', JSON.stringify(next));
+        localStorage.setItem(FACTS_HISTORY_KEY, JSON.stringify(next));
       } catch {
         // Storage full or blocked: keep the history in memory only.
       }
