@@ -59,6 +59,7 @@
   --board-border: rgba(139,69,19,0.06);
   --shop-item-bg: #ffffff;
   --shop-item-text: #1a1a1a;
+  --bg-hover: #f0ece2;
 
   color-scheme: light dark;
   font-synthesis: none;
@@ -92,7 +93,13 @@
   --bg-card: #2a2a2a;
   --text-main: var(--text);
   --panel-bg: rgba(30,30,30,0.9);
-  --modal-bg: rgba(30,30,30,0.9);
+  --modal-bg: rgba(30,30,30,0.97);
+  /* Variables defined as var(--text) on :root resolve there, so they must be
+     repeated here or they keep the light theme's dark text. */
+  --modal-text: var(--text);
+  --button-bg: #333333;
+  --button-text: var(--text);
+  --bg-hover: #333333;
   --text-muted: #aaaaaa;
   --shop-item-bg: #2d2d2d;
   --shop-item-text: #f0f0f0;

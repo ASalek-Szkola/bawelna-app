@@ -30,8 +30,8 @@ class ErrorBoundary extends Component {
           height: '100vh',
           padding: '2rem',
           textAlign: 'center',
-          background: 'var(--bg, #1a1a2e)',
-          color: 'var(--text, #eee)',
+          background: '#1a1a2e',
+          color: '#eeeeee',
           fontFamily: 'system-ui, sans-serif',
         }}>
           <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>⚠️ Coś poszło nie tak</h1>
