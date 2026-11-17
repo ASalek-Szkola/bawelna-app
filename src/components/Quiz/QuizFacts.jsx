@@ -55,9 +55,6 @@ const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
         <div style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Ciekawostka:</div>
         <div style={{ color: 'var(--text)', wordBreak: 'break-word', lineHeight: 1.4 }}>{lastFact ? lastFact.fact : 'Brak ciekawostek'}</div>
       </div>
-      <div style={{ fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap', paddingTop: 2 }}>
-        Pokazano: {history.length} · {lastFact ? new Date(lastFact.shownAt).toLocaleTimeString() : '-'}
-      </div>
     </div>
   );
 };

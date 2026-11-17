@@ -6,6 +6,27 @@ import { FINAL_WAVE } from '../../config/gameConstants';
 import { resolveSprite } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
+const WaveComposition = ({ label, waveData, secondary = false }) => {
+  const groups = waveData?.enemies ?? [];
+  const toughness = waveData?.healthScale ?? 1;
+  return (
+    <div className={`wave-upcoming${secondary ? ' wave-upcoming--secondary' : ''}`}>
+      <div className="upcoming-label">
+        {label}
+        {toughness > 1.05 && <span className="toughness" title="Wrogowie mają więcej życia niż zwykle"> wytrzymałość ×{toughness.toFixed(1)}</span>}
+      </div>
+      <div className="upcoming-list">
+        {groups.map(({ type, count }) => (
+          <div key={type} className="enemy-tile" title={enemyConfig[type]?.name ?? type}>
+            <img src={resolveSprite(enemyConfig[type]?.image)} alt={enemyConfig[type]?.name ?? type} className="enemy-img" />
+            <span className="enemy-count">×{count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 // Only this part needs per-frame updates.
 const WaveProgress = () => {
   const { total, remaining } = useSnapshot();
@@ -41,16 +62,8 @@ const WaveManager = ({ autoStartNextWave, onAutoStartChange }) => {
 
         <WaveProgress />
 
-        <div className="wave-upcoming">
-          <div className="upcoming-label">Nadchodzące:</div>
-          <div className="upcoming-list">
-            {nextWaveData && nextWaveData.enemies && nextWaveData.enemies.length > 0 ? nextWaveData.enemies.flatMap(e => Array.from({ length: Math.min(e.count, 6) }).map((_, i) => (
-              <div key={`${e.type}-${i}`} className="enemy-tile">
-                <img src={resolveSprite(enemyConfig[e.type]?.image)} alt={e.type} className="enemy-img" onError={(ev) => { ev.target.style.display = 'none'; }} />
-              </div>
-            ))) : <div className="muted">Brak podglądu / Koniec fal</div>}
-          </div>
-        </div>
+        <WaveComposition label={waveActive ? 'W tej fali:' : 'Ta fala:'} waveData={waveData} />
+        <WaveComposition label="Następna:" waveData={nextWaveData} secondary />
 
         <div className="wave-reward">
           <div className="reward-label">Nagroda (Baza + Farmy)</div>
