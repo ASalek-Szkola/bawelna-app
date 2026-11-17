@@ -1,5 +1,4 @@
 import { MAX_ENEMIES_PER_WAVE } from '../config/gameConstants.js';
-
 import enemyConfig from '../config/enemyConfig.json';
 
 // Each enemy's share of the wave budget lives next to it in enemyConfig.
@@ -171,7 +170,9 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
   }
 
   // Budget that did not fit under the enemy cap makes the enemies tougher instead.
-  const healthScale = Math.max(1, currentWavePower / Math.max(1, currentPowerSpent));
+  // Below the cap the leftover is just rounding, so it is ignored.
+  const capped = enemyCount >= MAX_ENEMIES_PER_WAVE;
+  const healthScale = capped ? Math.max(1, currentWavePower / Math.max(1, currentPowerSpent)) : 1;
 
   // Linear in the wave number, so money keeps its meaning in late waves.
   const reward = Math.round((settings.rewardBase + (waveNumber * settings.rewardPerWave)) * settings.rewardMultiplier);
