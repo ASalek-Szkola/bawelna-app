@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import GameInfo from "./components/HUD/GameInfo";
 import GameBoard from "./components/Board/GameBoard";
 import TowerInfo from "./components/TowerPanel/TowerInfo";
@@ -24,7 +24,8 @@ const App = () => {
     [selectedMapId],
   );
 
-  const boardScale = useBoardScaling(currentMapData.board);
+  const boardAreaRef = useRef(null);
+  const boardScale = useBoardScaling(currentMapData.board, boardAreaRef);
 
   const [difficulty, setDifficulty] = useState("Easy");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -32,7 +33,7 @@ const App = () => {
   const [disableQuiz, setDisableQuiz] = useState(false);
   const [autoStartNextWave, setAutoStartNextWave] = useState(false);
 
-  const { game, snapshot } = useGame({
+  const game = useGame({
     mapData: currentMapData,
     difficulty,
     quizEnabled: !disableQuiz,
@@ -82,7 +83,6 @@ const App = () => {
           </div>
           <div className="panel-section">
             <WaveManager
-              snapshot={snapshot}
               autoStartNextWave={autoStartNextWave}
               onAutoStartChange={setAutoStartNextWave}
             />
@@ -103,7 +103,7 @@ const App = () => {
 
         <main className="center-panel">
           <div className="center-inner">
-            <div className="center-board-area">
+            <div className="center-board-area" ref={boardAreaRef}>
               <div
                 className="game-board-wrapper"
                 style={{
@@ -124,7 +124,6 @@ const App = () => {
                 >
                   <GameBoard
                     mapData={currentMapData}
-                    snapshot={snapshot}
                     scale={boardScale}
                     altGraphics={altGraphics}
                   />

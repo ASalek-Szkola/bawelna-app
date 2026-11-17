@@ -36,7 +36,7 @@ export function createInitialState() {
     quizQuestion: null,
     usedQuestionIds: [],
     answers: [],
-    nukeCooldownMs: 0,
+    nukeReadyAt: 0,
     summary: emptySummary(),
     lastSummary: null,
     notice: null,
@@ -62,8 +62,9 @@ export function farmIncome(state) {
   return calculateFarmIncome(state.towers, towerConfig, ECONOMY_BALANCE).total;
 }
 
-export function canCastNuke(state) {
-  return state.phase === PHASE.WAVE && state.nukeCooldownMs <= 0 && state.money >= ECONOMY_BALANCE.nukeCost;
+/** `now` is the game clock: simulated milliseconds, which stop while paused or between waves. */
+export function canCastNuke(state, now) {
+  return state.phase === PHASE.WAVE && now >= state.nukeReadyAt && state.money >= ECONOMY_BALANCE.nukeCost;
 }
 
 export function quizBonusFor(baseReward) {
@@ -135,13 +136,14 @@ export function gameReducer(state, action) {
 
     case 'ENGINE_EVENTS': {
       if (state.phase !== PHASE.WAVE) return state;
-      const { events, dtMs = 0, waveCleared = false, random } = action;
+      const { events, waveCleared = false, random } = action;
+      // Most steps change nothing the UI shows; keep the same object so nothing re-renders.
+      if (!waveCleared && !events.killReward && !events.killCount && !events.escapeDamage) return state;
       const health = Math.max(0, state.health - (events.escapeDamage ?? 0));
       let next = {
         ...state,
         health,
         money: state.money + (events.killReward ?? 0),
-        nukeCooldownMs: Math.max(0, state.nukeCooldownMs - dtMs),
         summary: {
           ...state.summary,
           kills: state.summary.kills + (events.killCount ?? 0),
@@ -223,8 +225,8 @@ export function gameReducer(state, action) {
       };
 
     case 'CAST_NUKE': {
-      if (!canCastNuke(state)) return state;
-      return { ...spend(state, ECONOMY_BALANCE.nukeCost), nukeCooldownMs: ECONOMY_BALANCE.nukeCooldownSeconds * 1000 };
+      if (!canCastNuke(state, action.now)) return state;
+      return { ...spend(state, ECONOMY_BALANCE.nukeCost), nukeReadyAt: action.now + ECONOMY_BALANCE.nukeCooldownSeconds * 1000 };
     }
 
     case 'CONTINUE_ENDLESS':

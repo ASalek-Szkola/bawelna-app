@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gameReducer, createInitialState, PHASE, QUESTIONS, sellValue } from '../engine/gameReducer';
+import { gameReducer, createInitialState, PHASE, QUESTIONS, sellValue, canCastNuke } from '../engine/gameReducer';
 import { STARTING_HEALTH, STARTING_MONEY, FINAL_WAVE } from '../config/gameConstants';
 import { ECONOMY_BALANCE } from '../utils/economyUtils';
 import towerConfig from '../config/towerConfig.json';
@@ -160,18 +160,28 @@ describe('gameReducer towers', () => {
 });
 
 describe('gameReducer nuke', () => {
+  const cooldownMs = ECONOMY_BALANCE.nukeCooldownSeconds * 1000;
+
   it('charges and starts the cooldown only during a wave', () => {
     const rich = { money: 5000 };
-    expect(gameReducer({ ...createInitialState(), ...rich }, { type: 'CAST_NUKE' }).money).toBe(5000);
-    const cast = gameReducer(inWave(rich), { type: 'CAST_NUKE' });
+    expect(gameReducer({ ...createInitialState(), ...rich }, { type: 'CAST_NUKE', now: 0 }).money).toBe(5000);
+    const cast = gameReducer(inWave(rich), { type: 'CAST_NUKE', now: 1000 });
     expect(cast.money).toBe(5000 - ECONOMY_BALANCE.nukeCost);
-    expect(cast.nukeCooldownMs).toBe(ECONOMY_BALANCE.nukeCooldownSeconds * 1000);
-    expect(gameReducer(cast, { type: 'CAST_NUKE' })).toBe(cast);
+    expect(cast.nukeReadyAt).toBe(1000 + cooldownMs);
+    expect(gameReducer(cast, { type: 'CAST_NUKE', now: 1000 + cooldownMs - 1 })).toBe(cast);
+    expect(gameReducer(cast, { type: 'CAST_NUKE', now: 1000 + cooldownMs }).money).toBe(5000 - 2 * ECONOMY_BALANCE.nukeCost);
   });
 
-  it('counts the cooldown down in game time', () => {
-    const cast = gameReducer(inWave({ money: 5000 }), { type: 'CAST_NUKE' });
-    const later = gameReducer(cast, { type: 'ENGINE_EVENTS', events: noEvents, dtMs: 1000 });
-    expect(later.nukeCooldownMs).toBe(ECONOMY_BALANCE.nukeCooldownSeconds * 1000 - 1000);
+  it('is refused without enough money', () => {
+    const state = inWave({ money: ECONOMY_BALANCE.nukeCost - 1 });
+    expect(canCastNuke(state, 0)).toBe(false);
+    expect(gameReducer(state, { type: 'CAST_NUKE', now: 0 })).toBe(state);
+  });
+});
+
+describe('gameReducer engine events', () => {
+  it('returns the same state for a step with nothing to report', () => {
+    const state = inWave();
+    expect(gameReducer(state, { type: 'ENGINE_EVENTS', events: noEvents })).toBe(state);
   });
 });

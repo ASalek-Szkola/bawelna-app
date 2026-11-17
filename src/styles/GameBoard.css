@@ -14,11 +14,3 @@
   position: relative;
   overflow: hidden;
 }
-
-@keyframes flash {
-  0% { filter: brightness(1); }
-  50% { filter: brightness(1.5); }
-  100% { filter: brightness(1); }
-}
-
-.tower-shooting { animation: flash 0.15s ease-out; }

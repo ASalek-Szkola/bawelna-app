@@ -1,12 +1,11 @@
-// \components\Board\Tower.jsx
 import { memo } from 'react';
-import PropTypes from 'prop-types';
 import towerConfig from '../../config/towerConfig.json';
 import GameImage from '../common/GameImage';
 import { TOWER_SIZE } from '../../config/gameConstants';
 import '../../styles/Tower.css';
 
-const Tower = ({ x, y, type, level, onClick, shotAt, onRightClick, isPlacingNewTower, altGraphics }) => {
+// Handlers take the tower id and are stable, so plain memo comparison is safe.
+const Tower = ({ id, x, y, type, level, shotAt, onSelect, onContextSelect, isPlacingNewTower, altGraphics }) => {
   const towerData = towerConfig[type];
   if (!towerData) return null;
 
@@ -19,18 +18,16 @@ const Tower = ({ x, y, type, level, onClick, shotAt, onRightClick, isPlacingNewT
         position: 'absolute',
         width: `${TOWER_SIZE}px`,
         height: `${TOWER_SIZE}px`,
-        cursor: isPlacingNewTower ? 'default' : 'pointer', 
+        cursor: isPlacingNewTower ? 'default' : 'pointer',
       }}
       onClick={(e) => {
-        e.stopPropagation(); 
-        if (isPlacingNewTower) return; 
-        onClick && onClick();
+        e.stopPropagation();
+        if (!isPlacingNewTower) onSelect(id);
       }}
       onContextMenu={(e) => {
-        e.preventDefault(); 
-        e.stopPropagation(); 
-        if (isPlacingNewTower) return;
-        onRightClick && onRightClick();
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isPlacingNewTower) onContextSelect(id);
       }}
       aria-label={`Wieżyczka ${type}`}
     >
@@ -46,32 +43,4 @@ const Tower = ({ x, y, type, level, onClick, shotAt, onRightClick, isPlacingNewT
   );
 };
 
-Tower.propTypes = {
-  x: PropTypes.number.isRequired,
-  y: PropTypes.number.isRequired,
-  type: PropTypes.string.isRequired,
-  level: PropTypes.number,
-  onClick: PropTypes.func,
-  shotAt: PropTypes.number,
-  onRightClick: PropTypes.func,
-  isPlacingNewTower: PropTypes.bool,
-  altGraphics: PropTypes.bool,
-};
-
-Tower.defaultProps = {
-  isPlacingNewTower: false,
-  level: 0,
-  altGraphics: false,
-};
-
-function areEqual(prev, next) {
-  return prev.x === next.x && 
-         prev.y === next.y && 
-         prev.type === next.type && 
-         prev.level === next.level &&
-         prev.shotAt === next.shotAt &&
-         prev.isPlacingNewTower === next.isPlacingNewTower &&
-         prev.altGraphics === next.altGraphics; 
-}
-
-export default memo(Tower, areEqual);
+export default memo(Tower);

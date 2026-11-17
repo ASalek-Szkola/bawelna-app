@@ -1,4 +1,5 @@
 import { useGameContext } from '../../context/gameContext';
+import useSnapshot from '../../hooks/useSnapshot';
 import { canCastNuke } from '../../engine/gameReducer';
 import { ECONOMY_BALANCE } from '../../utils/economyUtils';
 import '../../styles/GameInfo.css';
@@ -37,11 +38,26 @@ const SUMMARY_ROWS = [
   ['refunded', 'Sprzedaż wież'],
 ];
 
-const GameInfo = () => {
+// Subscribes to the game clock for the countdown; the rest of the panel does not re-render per frame.
+const NukeButton = () => {
   const { state, actions } = useGameContext();
-  const { health, wave, money, summary, lastSummary, nukeCooldownMs } = state;
-  const cooldownSeconds = Math.ceil(nukeCooldownMs / 1000);
-  const nukeDisabled = !canCastNuke(state);
+  const { clock } = useSnapshot();
+  const cooldownSeconds = Math.max(0, Math.ceil((state.nukeReadyAt - clock) / 1000));
+  return (
+    <button
+      className="nuke-btn"
+      onClick={actions.castNuke}
+      disabled={!canCastNuke(state, clock)}
+      title={`Zadaje ${ECONOMY_BALANCE.nukeDamage} obrażeń wszystkim wrogom na planszy`}
+    >
+      Bomba ({ECONOMY_BALANCE.nukeCost}) {cooldownSeconds > 0 ? `[${cooldownSeconds}s]` : ''}
+    </button>
+  );
+};
+
+const GameInfo = () => {
+  const { state } = useGameContext();
+  const { health, wave, money, summary, lastSummary } = state;
   const shown = lastSummary ?? summary;
 
   return (
@@ -56,14 +72,7 @@ const GameInfo = () => {
 
       <div className="skills-section panel-sm" style={{ marginTop: '12px' }}>
         <h4 className="section-subtitle">Umiejętności</h4>
-        <button
-          className="nuke-btn"
-          onClick={actions.castNuke}
-          disabled={nukeDisabled}
-          title={`Zadaje ${ECONOMY_BALANCE.nukeDamage} obrażeń wszystkim wrogom na planszy`}
-        >
-          Bomba ({ECONOMY_BALANCE.nukeCost}) {cooldownSeconds > 0 ? `[${cooldownSeconds}s]` : ''}
-        </button>
+        <NukeButton />
       </div>
 
       <div className="ledger-section panel-sm" style={{ marginTop: '12px' }}>

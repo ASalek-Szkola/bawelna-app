@@ -1,17 +1,19 @@
 import { useReducer, useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { gameReducer, createInitialState, canCastNuke, PHASE } from '../engine/gameReducer';
 import { createWaveState, step, applyNuke, isWaveCleared } from '../engine/step';
+import { createSnapshotStore } from '../engine/snapshotStore';
 import { generateSingleWaveData } from '../utils/waveGenerator';
 import { ECONOMY_BALANCE } from '../utils/economyUtils';
 import { TICK_MS, MAX_STEPS_PER_FRAME } from '../config/gameConstants';
 import towerConfig from '../config/towerConfig.json';
 import enemyConfig from '../config/enemyConfig.json';
 
-const EMPTY_SNAPSHOT = Object.freeze({ enemies: [], remaining: 0, total: 0, lastShotAt: {} });
+const EMPTY_SNAPSHOT = Object.freeze({ enemies: [], remaining: 0, total: 0, lastShotAt: {}, clock: 0 });
 
-function snapshotOf(engine) {
-  if (!engine) return EMPTY_SNAPSHOT;
+function snapshotOf(engine, clock) {
+  if (!engine) return { ...EMPTY_SNAPSHOT, clock };
   return {
+    clock,
     enemies: engine.enemies,
     remaining: engine.enemies.length + engine.spawnQueue.length,
     total: engine.totalInWave,
@@ -25,13 +27,15 @@ function snapshotOf(engine) {
  */
 export default function useGame({ mapData, difficulty, quizEnabled, autoStart }) {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
-  const [snapshot, setSnapshot] = useState(EMPTY_SNAPSHOT);
+  const [snapshotStore] = useState(() => createSnapshotStore(EMPTY_SNAPSHOT));
   const [gameSpeed, setGameSpeed] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const [selectedTowerId, setSelectedTowerId] = useState(null);
   const [shopSelectedType, setShopSelectedType] = useState(null);
 
   const engineRef = useRef(null);
+  // Simulated time across the whole run; drives cooldowns so they pause with the game.
+  const clockRef = useRef(0);
   const towersRef = useRef(state.towers);
   useEffect(() => { towersRef.current = state.towers; }, [state.towers]);
 
@@ -64,43 +68,46 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
           enemyConfig,
         });
         engineRef.current = result.state;
+        clockRef.current += TICK_MS;
         const waveCleared = isWaveCleared(result.state);
-        dispatch({ type: 'ENGINE_EVENTS', events: result.events, dtMs: TICK_MS, waveCleared, random: Math.random() });
+        dispatch({ type: 'ENGINE_EVENTS', events: result.events, waveCleared, random: Math.random() });
         accumulator -= TICK_MS;
         steps++;
         if (waveCleared) break;
       }
       if (steps >= MAX_STEPS_PER_FRAME) accumulator = Math.min(accumulator, TICK_MS);
-      setSnapshot(snapshotOf(engineRef.current));
+      snapshotStore.set(snapshotOf(engineRef.current, clockRef.current));
       frameId = requestAnimationFrame(frame);
     };
 
     frameId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(frameId);
-  }, [running, gameSpeed, mapData.path]);
+  }, [running, gameSpeed, mapData.path, snapshotStore]);
 
   // The engine only exists during a wave.
   useEffect(() => {
-    if (state.phase !== PHASE.WAVE) engineRef.current = null;
-  }, [state.phase]);
+    if (state.phase === PHASE.WAVE) return;
+    engineRef.current = null;
+    snapshotStore.set(snapshotOf(null, clockRef.current));
+  }, [state.phase, snapshotStore]);
 
   const startWave = useCallback(() => {
     if (state.phase !== PHASE.BUILD) return;
     engineRef.current = createWaveState(waveData, enemyConfig);
-    setSnapshot(snapshotOf(engineRef.current));
+    snapshotStore.set(snapshotOf(engineRef.current, clockRef.current));
     dispatch({ type: 'START_WAVE', waveReward: waveData.reward, quizEnabled });
-  }, [state.phase, waveData, quizEnabled]);
+  }, [state.phase, waveData, quizEnabled, snapshotStore]);
 
   useEffect(() => {
     if (autoStart && state.phase === PHASE.BUILD) startWave();
   }, [autoStart, state.phase, state.wave, startWave]);
 
   const castNuke = useCallback(() => {
-    if (!canCastNuke(state) || !engineRef.current) return;
+    if (!canCastNuke(state, clockRef.current) || !engineRef.current) return;
     engineRef.current = applyNuke(engineRef.current, ECONOMY_BALANCE.nukeDamage);
-    setSnapshot(snapshotOf(engineRef.current));
-    dispatch({ type: 'CAST_NUKE' });
-  }, [state]);
+    snapshotStore.set(snapshotOf(engineRef.current, clockRef.current));
+    dispatch({ type: 'CAST_NUKE', now: clockRef.current });
+  }, [state, snapshotStore]);
 
   const placeTower = useCallback((x, y) => {
     if (!shopSelectedType) {
@@ -171,8 +178,8 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
     selectedTower,
     shopSelectedType,
     actions,
-  }), [state, waveData, nextWaveData, gameSpeed, isPaused, selectedTower, shopSelectedType, actions]);
+    snapshotStore,
+  }), [state, waveData, nextWaveData, gameSpeed, isPaused, selectedTower, shopSelectedType, actions, snapshotStore]);
 
-  // The snapshot changes every frame, so it is kept apart from the rest.
-  return { game, snapshot: state.phase === PHASE.WAVE ? snapshot : EMPTY_SNAPSHOT };
+  return game;
 }

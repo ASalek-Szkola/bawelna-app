@@ -1,5 +1,6 @@
 import { useRef, useMemo, useCallback } from 'react';
 import { useGameContext } from '../../context/gameContext';
+import useSnapshot from '../../hooks/useSnapshot';
 import Tower from './Tower';
 import Enemy from './Enemy';
 import towerConfig from '../../config/towerConfig.json';
@@ -8,13 +9,38 @@ import GameImage from '../common/GameImage';
 import { TOWER_SIZE } from '../../config/gameConstants';
 import '../../styles/GameBoard.css';
 
-const GameBoard = ({ snapshot, scale = 1, mapData, altGraphics = false }) => {
+// These two layers are the only parts of the board that update every frame.
+const TowerLayer = ({ towers, isPlacing, altGraphics, onSelect, onContextSelect }) => {
+  const { lastShotAt } = useSnapshot();
+  return towers.map((tower) => (
+    <Tower
+      key={tower.id}
+      id={tower.id}
+      x={tower.x}
+      y={tower.y}
+      type={tower.type}
+      level={tower.level}
+      shotAt={lastShotAt[tower.id]}
+      onSelect={onSelect}
+      onContextSelect={onContextSelect}
+      isPlacingNewTower={isPlacing}
+      altGraphics={altGraphics}
+    />
+  ));
+};
+
+const EnemyLayer = () => {
+  const { enemies } = useSnapshot();
+  return enemies.map((enemy) => (
+    <Enemy key={enemy.id} type={enemy.type} x={enemy.x} y={enemy.y} health={enemy.health} maxHealth={enemy.maxHealth} />
+  ));
+};
+
+const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
   const { state, selectedTower, shopSelectedType, actions } = useGameContext();
   const { towers } = state;
-  const onTowerClick = actions.selectTower;
   const onBoardClick = actions.placeTower;
   const onBoardRightClick = actions.cancelSelection;
-  const onTowerRightClick = actions.sellTower;
   // Preview is positioned via a ref and direct style writes to avoid re-renders on mouse move
   const previewRef = useRef(null);
   const path = mapData?.path;
@@ -99,24 +125,15 @@ const GameBoard = ({ snapshot, scale = 1, mapData, altGraphics = false }) => {
         <path d={pathD} stroke="var(--path-color)" strokeWidth={pathWidth} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.85" />
       </svg>
 
-      {towers.map((tower) => (
-        <Tower
-          key={tower.id} 
-          x={tower.x} 
-          y={tower.y} 
-          type={tower.type} 
-          level={tower.level || 0}
-          shotAt={snapshot?.lastShotAt?.[tower.id]}
-          onClick={() => onTowerClick && onTowerClick(tower.id)}
-          onRightClick={() => onTowerRightClick && onTowerRightClick(tower.id)}
-          isPlacingNewTower={!!shopSelectedType}
-          altGraphics={altGraphics}
-        />
-      ))}
+      <TowerLayer
+        towers={towers}
+        isPlacing={!!shopSelectedType}
+        altGraphics={altGraphics}
+        onSelect={actions.selectTower}
+        onContextSelect={actions.sellTower}
+      />
 
-      {snapshot?.enemies.map((enemy) => (
-        <Enemy key={enemy.id} type={enemy.type} x={enemy.x} y={enemy.y} health={enemy.health} maxHealth={enemy.maxHealth} />
-      ))}
+      <EnemyLayer />
 
       {/* Tower placement preview — positioned via direct DOM manipulation, not state */}
       {previewData && (

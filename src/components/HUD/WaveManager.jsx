@@ -1,11 +1,26 @@
 import { useGameContext } from '../../context/gameContext';
+import useSnapshot from '../../hooks/useSnapshot';
 import { PHASE, farmIncome as getFarmIncome } from '../../engine/gameReducer';
 import enemyConfig from '../../config/enemyConfig.json';
 import { FINAL_WAVE } from '../../config/gameConstants';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
-const WaveManager = ({ snapshot, autoStartNextWave, onAutoStartChange }) => {
+// Only this part needs per-frame updates.
+const WaveProgress = () => {
+  const { total, remaining } = useSnapshot();
+  const percentComplete = total ? Math.round(((total - remaining) / total) * 100) : 0;
+  return (
+    <div className="wave-progress">
+      <div className="progress-track">
+        <div className="progress-fill" style={{ width: `${percentComplete}%` }} />
+      </div>
+      <div className="progress-label">{percentComplete}% ukończono</div>
+    </div>
+  );
+};
+
+const WaveManager = ({ autoStartNextWave, onAutoStartChange }) => {
   const { state, waveData, nextWaveData, gameSpeed, isPaused, actions } = useGameContext();
   const { wave, phase } = state;
   const waveActive = phase === PHASE.WAVE;
@@ -17,9 +32,6 @@ const WaveManager = ({ snapshot, autoStartNextWave, onAutoStartChange }) => {
 
   if (!waveData) return <div className="wave-manager panel">Brak danych fali</div>;
 
-  const totalInWave = snapshot?.total || 0;
-  const remaining = snapshot?.remaining || 0;
-  const percentComplete = totalInWave ? Math.round(((totalInWave - remaining) / totalInWave) * 100) : 0;
   const totalReward = waveData.reward + farmIncome;
 
   return (
@@ -27,12 +39,7 @@ const WaveManager = ({ snapshot, autoStartNextWave, onAutoStartChange }) => {
       <div className="panel wave-section top-section">
         <h3 className="wave-title">Fala {wave}{wave <= FINAL_WAVE ? ` / ${FINAL_WAVE}` : ''}</h3>
 
-        <div className="wave-progress">
-          <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${percentComplete}%` }} />
-          </div>
-          <div className="progress-label">{percentComplete}% ukończono</div>
-        </div>
+        <WaveProgress />
 
         <div className="wave-upcoming">
           <div className="upcoming-label">Nadchodzące:</div>
