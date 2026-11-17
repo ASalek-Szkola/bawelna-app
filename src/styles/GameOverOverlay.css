@@ -1,0 +1,56 @@
+.end-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-overlay);
+  z-index: 9000;
+}
+
+.end-dialog {
+  background: var(--modal-bg);
+  color: var(--modal-text);
+  border: 1px solid var(--border-ui);
+  border-radius: 12px;
+  box-shadow: var(--box-shadow);
+  padding: 24px 28px;
+  width: 440px;
+  max-width: 92%;
+  text-align: center;
+}
+
+.end-dialog h2 {
+  margin: 0 0 8px;
+}
+
+.end-message {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.end-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.end-btn {
+  padding: 10px 22px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border-ui);
+}
+
+.end-btn.primary {
+  background: var(--button-selected-bg);
+  color: var(--button-selected-text);
+  border-color: var(--button-selected-bg);
+}
+
+.end-btn.secondary {
+  background: var(--button-bg);
+  color: var(--button-text);
+}

@@ -328,3 +328,19 @@
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
+
+.restart-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: #d32f2f;
+  border: 1px solid #d32f2f;
+}
+
+.restart-btn:hover {
+  background: var(--bg-hover);
+}

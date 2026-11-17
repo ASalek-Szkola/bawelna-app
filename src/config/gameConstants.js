@@ -6,6 +6,10 @@ export const TOWER_SIZE = 40;
 /** Enemy sprite size in pixels */
 export const ENEMY_SIZE = 32;
 
+/** Player state at the start of a run */
+export const STARTING_HEALTH = 100;
+export const STARTING_MONEY = 500;
+
 /** Hard cap on enemies in one wave; extra wave budget becomes enemy health instead. */
 export const MAX_ENEMIES_PER_WAVE = 120;
 

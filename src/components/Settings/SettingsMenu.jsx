@@ -1,15 +1,14 @@
-// \components\Settings\SettingsMenu.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './SettingsMenu.css';
 
-const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, waveActive, maps =[], selectedMapId, onMapChange, altGraphics, onAltGraphicsToggle, disableQuiz, onDisableQuizToggle }) => {
+const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, altGraphics, onAltGraphicsToggle, disableQuiz, onDisableQuizToggle }) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingChange, setPendingChange] = useState(null);
 
   if (!isOpen) return null;
 
   const handleDifficultySelect = (val) => {
-    if (waveActive) {
+    if (hasProgress) {
       setPendingChange({ type: 'difficulty', value: val });
       setShowConfirm(true);
     } else {
@@ -18,7 +17,7 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
   };
 
   const handleMapSelect = (val) => {
-    if (waveActive) {
+    if (hasProgress) {
       setPendingChange({ type: 'map', value: val });
       setShowConfirm(true);
     } else {
@@ -30,9 +29,23 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
     if (pendingChange) {
       if (pendingChange.type === 'difficulty') onDifficultyChange(pendingChange.value);
       if (pendingChange.type === 'map') onMapChange(pendingChange.value);
+      if (pendingChange.type === 'restart') {
+        onRestart();
+        onClose();
+      }
     }
     setShowConfirm(false);
     setPendingChange(null);
+  };
+
+  const handleRestart = () => {
+    if (hasProgress) {
+      setPendingChange({ type: 'restart' });
+      setShowConfirm(true);
+    } else {
+      onRestart();
+      onClose();
+    }
   };
 
   const cancelChange = () => {
@@ -162,6 +175,11 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
               </span>
             </div>
           </div>
+          <div className="settings-section">
+            <button className="restart-btn" onClick={handleRestart}>
+              Zacznij od nowa
+            </button>
+          </div>
         </div>
       </div>
 
@@ -175,10 +193,12 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
               </svg>
             </div>
-            <h3>Zmienić ustawienia gry?</h3>
-            <p>Fala jest w toku. Jeśli zmienisz to ustawienie, utracisz obecny postęp i gra zacznie się od nowa.</p>
+            <h3>{pendingChange?.type === 'restart' ? 'Zacząć od nowa?' : 'Zmienić ustawienia gry?'}</h3>
+            <p>Utracisz obecny postęp (fale, wieże i monety) i gra zacznie się od nowa.</p>
             <div className="confirm-actions">
-              <button className="confirm-btn primary" onClick={confirmChange}>Tak, zmień</button>
+              <button className="confirm-btn primary" onClick={confirmChange}>
+                {pendingChange?.type === 'restart' ? 'Tak, od nowa' : 'Tak, zmień'}
+              </button>
               <button className="confirm-btn secondary" onClick={cancelChange}>Anuluj</button>
             </div>
           </div>

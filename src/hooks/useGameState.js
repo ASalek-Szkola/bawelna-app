@@ -3,6 +3,7 @@ import { useState, useRef, useCallback, useMemo } from 'react';
 import quizConfig from '../config/quizConfig.json';
 import { generateSingleWaveData } from '../utils/waveGenerator';
 import towerConfig from '../config/towerConfig.json';
+import { STARTING_HEALTH, STARTING_MONEY } from '../config/gameConstants';
 import {
   ECONOMY_BALANCE,
   calculateFarmIncome,
@@ -11,9 +12,9 @@ import {
 } from '../utils/economyUtils';
 
 export default function useGameState(difficulty, disableQuiz = false, seedScope = '') { 
-  const [health, setHealth] = useState(100);
+  const [health, setHealth] = useState(STARTING_HEALTH);
   const[wave, setWave] = useState(1);
-  const [money, setMoney] = useState(500);
+  const [money, setMoney] = useState(STARTING_MONEY);
 
   const [factsHistory, setFactsHistory] = useState([]);
   const[quizOpen, setQuizOpen] = useState(false);
@@ -53,6 +54,8 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
     loopControls.current.clearEnemies = clearEnemies;
 
     if (!waveActive) return;
+    // Dying ends the run: no quiz, no wave reward, no wave increment.
+    if (health <= 0) return;
 
     // Ponieważ usunięci wrogowie nie są brani pod uwagę, wszyscy "pozostali" muszą nie mieć życia.
     const allDead = enemies.length === 0 || enemies.every((e) => e.health <= 0);
@@ -118,7 +121,7 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
       if (typeof clearEnemies === 'function') clearEnemies();
       if (typeof setWaveActive === 'function') setWaveActive(false);
     }
-  },[factsHistory, quizOpen, wave, currentWaveData, disableQuiz, usedQuestionsIndices, applyMoneyDelta]); 
+  },[factsHistory, quizOpen, wave, health, currentWaveData, disableQuiz, usedQuestionsIndices, applyMoneyDelta]); 
 
   const handleQuizClose = useCallback((isCorrect) => {
     const base = pendingWaveResult?.baseWaveReward || 0;
@@ -147,6 +150,18 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
     } catch { /* swallow */ }
   },[pendingWaveResult, quizQuestion, applyMoneyDelta, wave]);
 
+  const resetGame = useCallback(() => {
+    setWave(1);
+    setHealth(STARTING_HEALTH);
+    setMoney(STARTING_MONEY);
+    setMoneyLedger([]);
+    setQuizOpen(false);
+    setQuizQuestion(null);
+    setPendingWaveResult(null);
+    setUsedQuestionsIndices([]);
+    quizOpeningRef.current = false;
+  }, []);
+
   return {
     health,
     setHealth,
@@ -164,6 +179,7 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
     pendingWaveResult,
     handleQuizClose,
     syncLoopState,
+    resetGame,
     currentWaveData, 
     nextWaveData
   };

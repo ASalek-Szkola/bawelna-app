@@ -9,7 +9,7 @@ import "./styles/layout.css";
 import Quiz from "./components/Quiz/Quiz";
 import QuizFacts from "./components/Quiz/QuizFacts";
 import SettingsMenu from "./components/Settings/SettingsMenu";
-import ErrorBoundary from "./components/ErrorBoundary";
+import GameOverOverlay from "./components/HUD/GameOverOverlay";
 import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
 import towerConfig from "./config/towerConfig.json";
@@ -41,19 +41,17 @@ const App = () => {
     health,
     setHealth,
     money,
-    setMoney,
     applyMoneyDelta,
     moneyLedger,
-    clearMoneyLedger,
     wave,
-    setWave,
     setFactsHistory,
     quizOpen,
     quizQuestion,
     pendingWaveResult,
     handleQuizClose,
     syncLoopState,
-    currentWaveData, 
+    resetGame,
+    currentWaveData,
     nextWaveData,
   } = useGameState(difficulty, disableQuiz, selectedMapId); 
 
@@ -144,16 +142,17 @@ const App = () => {
   const [spellCooldown, setSpellCooldown] = useState(0);
 
   const handleResetGame = useCallback(() => {
-    setWave(1);
-    setHealth(100);
-    setMoney(500);
-    clearMoneyLedger();
+    resetGame();
     setSpellCooldown(0);
     setIsPaused(false);
+    setGameSpeed(1);
     setTowers([]);
+    handleSelectShopTower(null);
     clearEnemies();
     setWaveActive(false);
-  }, [setWave, setHealth, setMoney, clearMoneyLedger, setTowers, clearEnemies, setWaveActive]);
+  }, [resetGame, setTowers, handleSelectShopTower, clearEnemies, setWaveActive]);
+
+  const hasProgress = wave > 1 || towers.length > 0;
 
   const handleDifficultyChange = (newDifficulty) => {
     setDifficulty(newDifficulty);
@@ -195,7 +194,6 @@ const App = () => {
   }), [money, health, wave, moneyLedger, applyMoneyDelta, gameSpeed, isPaused, isGameOver]);
 
   return (
-    <ErrorBoundary onReset={handleResetGame}>
       <GameContext.Provider value={gameContextValue}>
         <div className={`app ${theme === "dark" ? "dark-theme" : "light-theme"}`}>
           <aside className="left-panel panel">
@@ -315,6 +313,14 @@ const App = () => {
             onClose={handleQuizClose}
           />
 
+          {isGameOver && (
+            <GameOverOverlay
+              title="Przegrana"
+              message={`Bawełna przedarła się na fali ${wave}.`}
+              onPlayAgain={handleResetGame}
+            />
+          )}
+
           <SettingsMenu
             isOpen={isSettingsOpen}
             onClose={() => setIsSettingsOpen(false)}
@@ -322,7 +328,8 @@ const App = () => {
             onDifficultyChange={handleDifficultyChange}
             theme={theme}
             onThemeToggle={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            waveActive={waveActive}
+            hasProgress={hasProgress}
+            onRestart={handleResetGame}
             maps={mapsConfig}
             selectedMapId={selectedMapId}
             onMapChange={handleMapChange}
@@ -333,7 +340,6 @@ const App = () => {
           />
         </div>
       </GameContext.Provider>
-    </ErrorBoundary>
   );
 };
 
