@@ -16,75 +16,53 @@ const TowerInfo = () => {
   if (!towerData) return <p>Nieznany typ wieży</p>;
 
   const currentLevel = Math.min(level, towerData.levels.length - 1);
-  const maxLevel = towerData.levels.length;
   const current = towerData.levels[currentLevel];
   const next = towerData.levels[currentLevel + 1] ?? null;
-  const sellValue = getSellValue(selectedTower);
   const shoots = (current.damage ?? 0) > 0;
-  const canAffordUpgrade = next && state.money >= next.cost;
-  const modifiers = damageModifierLines(towerData);
 
   return (
     <div className="tower-info">
-      <section className="tower-card-section tower-header">
+      <div className="tower-header">
         <img src={resolveSprite(towerData.image)} alt="" className="tower-image" />
-        <div className="tower-header-text">
+        <div>
           <h3 className="tower-title">{towerData.name}</h3>
-          <div className="tower-level">Poziom {currentLevel + 1} / {maxLevel}</div>
+          <div className="tower-level">poz. {currentLevel + 1}</div>
         </div>
-      </section>
-
+      </div>
       <p className="tower-description">{towerData.description}</p>
 
-      <section className="tower-card-section">
-        <h4 className="tower-section-title">
-          Statystyki
-          {next && <span className="tower-section-hint">po ulepszeniu</span>}
-        </h4>
+      <div className="tower-box">
         {towerStatRows(current, next).map((row) => (
           <div className="stat-row" key={row.key}>
             <span className="stat-label">{row.label}</span>
             <span className="stat-value">
-              <span className="stat-current">{row.current}</span>
-              {row.next && (
-                <span className={`stat-next${row.improved ? ' improved' : ''}`}>→ {row.next}</span>
-              )}
+              {row.current}
+              {row.next && <span className={`stat-next${row.improved ? ' improved' : ''}`}> → {row.next}</span>}
             </span>
           </div>
         ))}
-        {modifiers.length > 0 && (
-          <div className="stat-notes">
-            {modifiers.map((line) => <div className="stat-note" key={line}>{line}</div>)}
-          </div>
-        )}
-      </section>
+        {damageModifierLines(towerData).map((line) => <div className="stat-note" key={line}>{line}</div>)}
+      </div>
 
-      {shoots && (
-        <section className="tower-card-section">
-          <h4 className="tower-section-title">Celowanie</h4>
+      <div className="tower-box tower-actions">
+        {next && (
+          <button className="tower-btn" onClick={() => actions.upgradeTower(id)} disabled={state.money < next.cost}>
+            Ulepsz ({next.cost} <CoinIcon />)
+          </button>
+        )}
+        <button className="tower-btn" onClick={() => actions.sellTower(id)}>
+          Sprzedaj ({getSellValue(selectedTower)} <CoinIcon />)
+        </button>
+        {shoots && (
           <button
             className="tower-btn target-btn"
             onClick={() => actions.setTargeting(id, targetingMode === 'first' ? 'strongest' : 'first')}
             aria-label="Zmień tryb celowania"
           >
-            {TARGETING_LABELS[targetingMode] ?? targetingMode}
-            <span className="target-btn-hint">zmień</span>
+            Cel: {TARGETING_LABELS[targetingMode] ?? targetingMode}
           </button>
-        </section>
-      )}
-
-      <section className="tower-card-section tower-actions">
-        {next ? (
-          <button className="tower-btn upgrade-btn" onClick={() => actions.upgradeTower(id)} disabled={!canAffordUpgrade}>
-            Ulepsz <span className="btn-cost">{next.cost} <CoinIcon /></span>
-          </button>
-        ) : (
-          <div className="tower-maxed">Maksymalny poziom</div>
         )}
-        <button className="tower-btn sell-btn" onClick={() => actions.sellTower(id)}>
-          Sprzedaj <span className="btn-cost">+{sellValue} <CoinIcon /></span>
-        </button>
-      </section>
+      </div>
     </div>
   );
 };
