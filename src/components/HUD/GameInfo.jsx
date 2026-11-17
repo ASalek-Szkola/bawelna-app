@@ -70,12 +70,12 @@ const GameInfo = () => {
         <StatLine label="Monety" value={money} icon={IconCoin} />
       </div>
 
-      <div className="skills-section panel-sm" style={{ marginTop: '12px' }}>
+      <div className="skills-section panel-sm" style={{ marginTop: '8px' }}>
         <h4 className="section-subtitle">Umiejętności</h4>
         <NukeButton />
       </div>
 
-      <div className="ledger-section panel-sm" style={{ marginTop: '12px' }}>
+      <div className="ledger-section panel-sm" style={{ marginTop: '8px' }}>
         <h4 className="ledger-title">{lastSummary ? `Podsumowanie fali ${wave - 1}` : 'Bieżąca fala'}</h4>
         <div className="ledger-row">
           <span className="ledger-label">Pokonani wrogowie</span>

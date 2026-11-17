@@ -13,7 +13,7 @@ const WaveComposition = ({ label, waveData, secondary = false }) => {
     <div className={`wave-upcoming${secondary ? ' wave-upcoming--secondary' : ''}`}>
       <div className="upcoming-label">
         {label}
-        {toughness > 1.05 && <span className="toughness" title="Wrogowie mają więcej życia niż zwykle"> wytrzymałość ×{toughness.toFixed(1)}</span>}
+        {toughness >= 1.1 && <span className="toughness" title="Wrogowie mają więcej życia niż zwykle"> wytrzymałość ×{toughness.toFixed(1)}</span>}
       </div>
       <div className="upcoming-list">
         {groups.map(({ type, count }) => (
@@ -71,41 +71,37 @@ const WaveManager = ({ autoStartNextWave, onAutoStartChange }) => {
         </div>
       </div>
 
-      <div className="panel wave-section bottom-section">
-        <div className="wave-actions">
-          <div className="settings-section auto-start-section">
-            <label>Automatycznie rozpocznij następną falę</label>
-            <div className="toggle-row">
-              <button
-                id="auto-start-toggle"
-                role="switch"
-                aria-checked={autoStartNextWave}
-                className={`pill-toggle ${autoStartNextWave ? 'pill-toggle--on' : ''}`}
-                onClick={() => onAutoStartChange(!autoStartNextWave)}
-                title={autoStartNextWave ? 'Wyłącz automatyczne rozpoczęcie' : 'Włącz automatyczne rozpoczęcie'}
-              >
-                <span className="pill-toggle__thumb" />
-              </button>
-              <span className="toggle-label-hint">{autoStartNextWave ? 'Włączone' : 'Wyłączone'}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="panel wave-section actions-section">
-        <div className="wave-actions">
-          <button className="primary-btn" onClick={onStartWave} disabled={phase !== PHASE.BUILD} aria-label={waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}>
-            {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
-          </button>
+        <button className="primary-btn" onClick={onStartWave} disabled={phase !== PHASE.BUILD}>
+          {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
+        </button>
 
-          {waveActive && (
-            <div className="speed-controls speed-controls--below">
-              <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} title="Pauza">⏸</button>
-              <button className={`speed-btn ${gameSpeed === 1 && !isPaused ? 'active' : ''}`} onClick={() => { onGameSpeedChange(1); if(isPaused) onPauseToggle(); }} title="x1">▶</button>
-              <button className={`speed-btn ${gameSpeed === 2 && !isPaused ? 'active' : ''}`} onClick={() => { onGameSpeedChange(2); if(isPaused) onPauseToggle(); }} title="x2">▶▶</button>
-              <button className={`speed-btn ${gameSpeed === 3 && !isPaused ? 'active' : ''}`} onClick={() => { onGameSpeedChange(3); if(isPaused) onPauseToggle(); }} title="x3">▶▶▶</button>
-            </div>
-          )}
+        <div className="speed-controls speed-controls--below">
+          <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza">⏸</button>
+          {[1, 2, 3].map((speed) => (
+            <button
+              key={speed}
+              className={`speed-btn ${gameSpeed === speed && !isPaused ? 'active' : ''}`}
+              onClick={() => { onGameSpeedChange(speed); if (isPaused) onPauseToggle(); }}
+              title={`Prędkość ×${speed}`}
+              aria-label={`Prędkość ×${speed}`}
+            >
+              {'▶'.repeat(speed)}
+            </button>
+          ))}
+        </div>
+
+        <div className="auto-start-row">
+          <label htmlFor="auto-start-toggle">Automatyczny start fal</label>
+          <button
+            id="auto-start-toggle"
+            role="switch"
+            aria-checked={autoStartNextWave}
+            className={`pill-toggle ${autoStartNextWave ? 'pill-toggle--on' : ''}`}
+            onClick={() => onAutoStartChange(!autoStartNextWave)}
+          >
+            <span className="pill-toggle__thumb" />
+          </button>
         </div>
       </div>
     </>
