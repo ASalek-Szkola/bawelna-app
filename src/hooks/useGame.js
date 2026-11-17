@@ -4,7 +4,8 @@ import { createWaveState, step, applyNuke, isWaveCleared } from '../engine/step'
 import { createSnapshotStore } from '../engine/snapshotStore';
 import { generateSingleWaveData } from '../utils/waveGenerator';
 import { ECONOMY_BALANCE } from '../utils/economyUtils';
-import { TICK_MS, MAX_STEPS_PER_FRAME } from '../config/gameConstants';
+import { TICK_MS, MAX_STEPS_PER_FRAME, TOWER_SIZE } from '../config/gameConstants';
+import { isPointOnPath, isOverlappingTower } from '../utils/pathUtils';
 import towerConfig from '../config/towerConfig.json';
 import enemyConfig from '../config/enemyConfig.json';
 
@@ -99,7 +100,8 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
   }, [state.phase, waveData, quizEnabled, snapshotStore]);
 
   useEffect(() => {
-    if (autoStart && state.phase === PHASE.BUILD) startWave();
+    // Only chains waves: the first wave of a run (or after a restart) waits for the player to build.
+    if (autoStart && state.phase === PHASE.BUILD && state.wave > 1) startWave();
   }, [autoStart, state.phase, state.wave, startWave]);
 
   const castNuke = useCallback(() => {
@@ -115,8 +117,11 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
       return;
     }
     dispatch({ type: 'PLACE_TOWER', towerType: shopSelectedType, x, y, path: mapData.path, pathWidth: mapData.pathWidth });
-    setShopSelectedType(null);
-  }, [shopSelectedType, mapData]);
+    // A miss on the path or another tower keeps the tower in hand so the player can try again.
+    const blocked = isPointOnPath(x, y, mapData.path, mapData.pathWidth)
+      || state.towers.some((t) => isOverlappingTower(x, y, t.x, t.y, TOWER_SIZE));
+    if (!blocked) setShopSelectedType(null);
+  }, [shopSelectedType, mapData, state.towers]);
 
   const selectShopType = useCallback((type) => {
     setShopSelectedType(type);
