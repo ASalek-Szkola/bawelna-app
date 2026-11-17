@@ -1,34 +1,34 @@
 {
     "basic": {
-      "image": "src/assets/zdjecia_bawelnadefense/bawelna1.png",
+      "image": "bawelna1.webp",
       "health": 3,
       "speed": 3,
       "damageOnEscape": 10,
       "killReward": 2
     },
     "fast": {
-      "image": "src/assets/fast-enemy.png",
+      "image": "fast-enemy.webp",
       "health": 2,
       "speed": 6,
       "damageOnEscape": 15,
       "killReward": 3
     },
     "tank": {
-      "image": "src/assets/zdjecia_bawelnadefense/bawelna2.png",
+      "image": "bawelna2.webp",
       "health": 15,
       "speed": 1.5,
       "damageOnEscape": 25,
       "killReward": 9
     },
     "boss": {
-      "image": "src/assets/zdjecia_bawelnadefense/bawelna3.png",
+      "image": "bawelna3.webp",
       "health": 50,
       "speed": 1,
       "damageOnEscape": 50,
       "killReward": 28
     },
     "swarm": {
-      "image": "src/assets/fast-enemy.png",
+      "image": "fast-enemy.webp",
       "health": 1,
       "speed": 4,
       "damageOnEscape": 5,

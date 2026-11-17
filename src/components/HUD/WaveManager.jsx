@@ -3,7 +3,7 @@ import useSnapshot from '../../hooks/useSnapshot';
 import { PHASE, farmIncome as getFarmIncome } from '../../engine/gameReducer';
 import enemyConfig from '../../config/enemyConfig.json';
 import { FINAL_WAVE } from '../../config/gameConstants';
-import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
+import { resolveSprite } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
 // Only this part needs per-frame updates.
@@ -46,7 +46,7 @@ const WaveManager = ({ autoStartNextWave, onAutoStartChange }) => {
           <div className="upcoming-list">
             {nextWaveData && nextWaveData.enemies && nextWaveData.enemies.length > 0 ? nextWaveData.enemies.flatMap(e => Array.from({ length: Math.min(e.count, 6) }).map((_, i) => (
               <div key={`${e.type}-${i}`} className="enemy-tile">
-                <img src={resolveConfiguredAssetPath(enemyConfig[e.type]?.image)} alt={e.type} className="enemy-img" onError={(ev) => { ev.target.style.display = 'none'; }} />
+                <img src={resolveSprite(enemyConfig[e.type]?.image)} alt={e.type} className="enemy-img" onError={(ev) => { ev.target.style.display = 'none'; }} />
               </div>
             ))) : <div className="muted">Brak podglądu / Koniec fal</div>}
           </div>

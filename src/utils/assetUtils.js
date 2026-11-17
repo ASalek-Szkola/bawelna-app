@@ -1,39 +1,22 @@
-const ASSET_MODULES = import.meta.glob('../assets/**/*.{png,jpg,jpeg,svg,webp,gif,mp3}', {
-  eager: true,
-  import: 'default'
-});
+// Only sprites in src/assets/sprites are bundled. Config refers to them by file
+// name (e.g. "zbieracz1.webp"); alternative graphics use a "-alt" suffix
+// ("zbieracz1-alt.webp") and fall back to the normal sprite when missing.
 
-const SRC_ASSET_PREFIX = 'src/assets/';
+const SPRITES = import.meta.glob('../assets/sprites/*.webp', { eager: true, import: 'default' });
 
-function toGlobKey(assetPath) {
-  if (typeof assetPath !== 'string') return null;
-  if (!assetPath.startsWith(SRC_ASSET_PREFIX)) return null;
-  return `../assets/${assetPath.slice(SRC_ASSET_PREFIX.length)}`;
+const byName = Object.fromEntries(
+  Object.entries(SPRITES).map(([key, url]) => [key.slice(key.lastIndexOf('/') + 1), url]),
+);
+
+export function hasSprite(name) {
+  return typeof name === 'string' && name in byName;
 }
 
-export function resolveConfiguredAssetPath(assetPath) {
-  if (!assetPath) return '';
-
-  const globKey = toGlobKey(assetPath);
-  if (globKey && ASSET_MODULES[globKey]) {
-    return ASSET_MODULES[globKey];
+export function resolveSprite(name, useAlt = false) {
+  if (!name) return '';
+  if (useAlt) {
+    const altName = name.replace(/\.webp$/i, '-alt.webp');
+    if (byName[altName]) return byName[altName];
   }
-
-  return assetPath;
-}
-
-export function resolveConfiguredAssetPathWithAlt(assetPath, useAlt = false) {
-  if (!useAlt || typeof assetPath !== 'string') {
-    return resolveConfiguredAssetPath(assetPath);
-  }
-
-  const altAssetPath = assetPath.replace(/\.(png|jpg|jpeg|webp|gif)$/i, (ext) => `-alt${ext}`);
-  if (altAssetPath !== assetPath) {
-    const resolvedAlt = resolveConfiguredAssetPath(altAssetPath);
-    if (resolvedAlt !== altAssetPath) {
-      return resolvedAlt;
-    }
-  }
-
-  return resolveConfiguredAssetPath(assetPath);
+  return byName[name] ?? '';
 }

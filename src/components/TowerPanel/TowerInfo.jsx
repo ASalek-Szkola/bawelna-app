@@ -1,7 +1,7 @@
 import { useGameContext } from '../../context/gameContext';
 import { sellValue as getSellValue } from '../../engine/gameReducer';
 import towerConfig from '../../config/towerConfig.json';
-import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
+import { resolveSprite } from '../../utils/assetUtils';
 import '../../styles/TowerInfo.css';
 
 const TowerInfo = () => {
@@ -46,7 +46,7 @@ const TowerInfo = () => {
     <div className="tower-info panel">
       <h3 className="tower-title">{type.replace('-', ' ').toUpperCase()}</h3>
       <div className="tower-top">
-        <img src={resolveConfiguredAssetPath(towerData.image)} alt={`${type} tower`} className="tower-image" />
+        <img src={resolveSprite(towerData.image)} alt={`${type} tower`} className="tower-image" />
         <div className="tower-stats">
           {statRow('Damage', current.damage, next?.damage)}
           {statRow('Range', current.range, next?.range)}

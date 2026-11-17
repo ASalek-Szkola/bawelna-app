@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import enemyConfig from '../../config/enemyConfig.json';
-import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
+import { resolveSprite } from '../../utils/assetUtils';
 import { ENEMY_SIZE } from '../../config/gameConstants';
 import '../../styles/Enemy.css';
 
@@ -30,7 +30,7 @@ const Enemy = ({ type, x, y, health, maxHealth }) => {
       <div className="enemy-bar-bg">
         <div className="enemy-bar-fill" style={{ width: `${healthPercent}%`, backgroundColor: barColor }} />
       </div>
-      <img src={resolveConfiguredAssetPath(enemyData.image)} alt="" className="enemy-sprite" />
+      <img src={resolveSprite(enemyData.image)} alt="" className="enemy-sprite" />
     </div>
   );
 };
