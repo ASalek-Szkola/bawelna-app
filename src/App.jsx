@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import useSettings from "./hooks/useSettings";
+import { waves } from "./utils/plural";
 import { loadBestWaves, recordBestWave, bestWaveKey } from "./utils/storage";
 import GameInfo from "./components/HUD/GameInfo";
 import GameBoard from "./components/Board/GameBoard";
@@ -64,7 +65,7 @@ const App = () => {
     restart();
   };
 
-  const bestLine = `Rekord na tej mapie: ${bestFor(currentMapData.id, difficulty)} fal.`;
+  const bestLine = `Rekord na tej mapie: ${waves(bestFor(currentMapData.id, difficulty))}.`;
 
   return (
     <GameContext.Provider value={game}>
@@ -123,9 +124,11 @@ const App = () => {
               </div>
             </div>
 
-            <div className="bottom-ticker">
-              {quizEnabled && <QuizFacts />}
-            </div>
+            {quizEnabled && (
+              <div className="bottom-ticker">
+                <QuizFacts />
+              </div>
+            )}
           </div>
         </main>
 

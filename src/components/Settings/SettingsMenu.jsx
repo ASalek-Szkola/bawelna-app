@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './SettingsMenu.css';
+import { waves } from '../../utils/plural';
 
 const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, themeFollowsSystem, onUseSystemTheme, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, bestFor = () => 0, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle }) => {
   const [showConfirm, setShowConfirm] = useState(false);
@@ -77,7 +78,7 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
               >
                 {maps.map((map) => (
                   <option key={map.id} value={map.id}>
-                    {map.name}{bestFor(map.id, difficulty) > 0 ? ` (rekord: ${bestFor(map.id, difficulty)} fal)` : ''}
+                    {map.name}{bestFor(map.id, difficulty) > 0 ? ` (rekord: ${waves(bestFor(map.id, difficulty))})` : ''}
                   </option>
                 ))}
               </select>
