@@ -2,6 +2,7 @@
 import { memo } from 'react';
 import PropTypes from 'prop-types';
 import enemyConfig from '../../config/enemyConfig.json';
+import { FINAL_WAVE } from '../../config/gameConstants';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
@@ -20,7 +21,7 @@ const WaveManager = ({ wave, onStartWave, waveActive, enemies =[], currentWaveDa
   return (
     <>
       <div className="panel wave-section top-section">
-        <h3 className="wave-title">Fala {wave}</h3>
+        <h3 className="wave-title">Fala {wave}{wave <= FINAL_WAVE ? ` / ${FINAL_WAVE}` : ''}</h3>
 
         <div className="wave-progress">
           <div className="progress-track">
@@ -69,8 +70,8 @@ const WaveManager = ({ wave, onStartWave, waveActive, enemies =[], currentWaveDa
 
       <div className="panel wave-section actions-section">
         <div className="wave-actions">
-          <button className="primary-btn" onClick={onStartWave} disabled={waveActive || gameOver} aria-label={waveActive ? 'Fala trwa' : (gameOver ? 'Przegrana' : 'Rozpocznij falę')}>
-            {waveActive ? 'Fala trwa' : (gameOver ? 'Przegrana' : 'Rozpocznij falę')}
+          <button className="primary-btn" onClick={onStartWave} disabled={waveActive || gameOver} aria-label={waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}>
+            {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
           </button>
 
           {waveActive && (

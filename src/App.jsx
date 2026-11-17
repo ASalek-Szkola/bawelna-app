@@ -12,6 +12,7 @@ import SettingsMenu from "./components/Settings/SettingsMenu";
 import GameOverOverlay from "./components/HUD/GameOverOverlay";
 import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
+import { FINAL_WAVE } from "./config/gameConstants";
 import towerConfig from "./config/towerConfig.json";
 
 import useBoardScaling from "./hooks/useBoardScaling";
@@ -91,6 +92,9 @@ const App = () => {
     });
 
   const isGameOver = health <= 0;
+  const [endlessMode, setEndlessMode] = useState(false);
+  const isVictory = !isGameOver && !endlessMode && wave > FINAL_WAVE && !waveActive && !quizOpen;
+  const isRunOver = isGameOver || isVictory;
 
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined" && window.matchMedia) {
@@ -120,7 +124,7 @@ const App = () => {
   useEffect(() => {
     if (!autoStartNextWave) return;
     if (waveActive) return;
-    if (isGameOver) return;
+    if (isRunOver) return;
     if (quizOpen) return;
     if (pendingWaveResult) return;
     if (!currentWaveData || !currentWaveData.enemies) return;
@@ -131,7 +135,7 @@ const App = () => {
     } catch {
       /* swallow */
     }
-  }, [autoStartNextWave, waveActive, enemies, quizOpen, pendingWaveResult, currentWaveData, startWave, isGameOver]);
+  }, [autoStartNextWave, waveActive, enemies, quizOpen, pendingWaveResult, currentWaveData, startWave, isRunOver]);
 
   useEffect(() => {
     if (!isGameOver || !waveActive) return;
@@ -146,6 +150,7 @@ const App = () => {
     setSpellCooldown(0);
     setIsPaused(false);
     setGameSpeed(1);
+    setEndlessMode(false);
     setTowers([]);
     handleSelectShopTower(null);
     clearEnemies();
@@ -208,7 +213,7 @@ const App = () => {
               <WaveManager
                 wave={wave}
                 onStartWave={() => {
-                  if (isGameOver) return;
+                  if (isRunOver) return;
                   startWave(currentWaveData);
                 }} 
                 waveActive={waveActive}
@@ -221,7 +226,7 @@ const App = () => {
                 onPauseToggle={() => setIsPaused((p) => !p)}
                 autoStartNextWave={autoStartNextWave}
                 onAutoStartChange={setAutoStartNextWave}
-                gameOver={isGameOver}
+                gameOver={isRunOver}
                 farmIncome={currentFarmIncome}
               />
             </div>
@@ -312,6 +317,15 @@ const App = () => {
             baseReward={pendingWaveResult?.baseWaveReward}
             onClose={handleQuizClose}
           />
+
+          {isVictory && (
+            <GameOverOverlay
+              title="Zwycięstwo!"
+              message={`Obroniłeś się przez wszystkie ${FINAL_WAVE} fal.`}
+              onPlayAgain={handleResetGame}
+              secondaryAction={{ label: "Graj dalej (tryb nieskończony)", onClick: () => setEndlessMode(true) }}
+            />
+          )}
 
           {isGameOver && (
             <GameOverOverlay
