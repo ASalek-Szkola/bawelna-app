@@ -1,10 +1,17 @@
 import { useState, useMemo } from 'react';
-import PropTypes from 'prop-types';
+import { useGameContext } from '../../context/gameContext';
+import { PHASE, quizBonusFor } from '../../engine/gameReducer';
 import '../../styles/Quiz.css';
 
 const shuffle = (arr) => arr.slice().sort(() => Math.random() - 0.5);
 
-const Quiz = ({ open, questionData, baseReward, onClose }) => {
+const Quiz = () => {
+  const { state, actions } = useGameContext();
+  const open = state.phase === PHASE.QUIZ;
+  const questionData = state.quizQuestion;
+  const baseReward = state.pendingReward?.base ?? 0;
+  const onClose = actions.answerQuiz;
+
   const[selected, setSelected] = useState(null);
   const [input, setInput] = useState('');
   const[result, setResult] = useState(null);
@@ -22,7 +29,7 @@ const Quiz = ({ open, questionData, baseReward, onClose }) => {
   }, [questionData]);
 
   const hasChoices = choices.length > 0;
-  const bonus = baseReward ? Math.floor(baseReward * 0.25) : 0;
+  const bonus = quizBonusFor(baseReward);
 
   if (!open) return null;
 
@@ -135,17 +142,6 @@ const Quiz = ({ open, questionData, baseReward, onClose }) => {
       </div>
     </div>
   );
-};
-
-Quiz.propTypes = {
-  open: PropTypes.bool,
-  questionData: PropTypes.object,
-  baseReward: PropTypes.number,
-  onClose: PropTypes.func,
-};
-
-Quiz.defaultProps = {
-  open: false,
 };
 
 export default Quiz;

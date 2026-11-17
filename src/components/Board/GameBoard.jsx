@@ -1,6 +1,5 @@
-// \components\Board\GameBoard.jsx
 import { useRef, useMemo, useCallback } from 'react';
-import PropTypes from 'prop-types';
+import { useGameContext } from '../../context/gameContext';
 import Tower from './Tower';
 import Enemy from './Enemy';
 import towerConfig from '../../config/towerConfig.json';
@@ -9,19 +8,13 @@ import GameImage from '../common/GameImage';
 import { TOWER_SIZE } from '../../config/gameConstants';
 import '../../styles/GameBoard.css';
 
-const GameBoard = ({ 
-  towers, 
-  onTowerClick, 
-  onBoardClick, 
-  shopSelectedType,
-  snapshot,
-  selectedTower,              
-  onBoardRightClick,         
-  onTowerRightClick,
-  scale = 1,
-  mapData,
-  altGraphics = false,
-}) => {
+const GameBoard = ({ snapshot, scale = 1, mapData, altGraphics = false }) => {
+  const { state, selectedTower, shopSelectedType, actions } = useGameContext();
+  const { towers } = state;
+  const onTowerClick = actions.selectTower;
+  const onBoardClick = actions.placeTower;
+  const onBoardRightClick = actions.cancelSelection;
+  const onTowerRightClick = actions.sellTower;
   // Preview is positioned via a ref and direct style writes to avoid re-renders on mouse move
   const previewRef = useRef(null);
   const path = mapData?.path;
@@ -197,20 +190,6 @@ const GameBoard = ({
       )}
     </div>
   );
-};
-
-GameBoard.propTypes = {
-  towers: PropTypes.array.isRequired,
-  onTowerClick: PropTypes.func,
-  onBoardClick: PropTypes.func,
-  shopSelectedType: PropTypes.string,
-  snapshot: PropTypes.object,
-  selectedTower: PropTypes.object,
-  onBoardRightClick: PropTypes.func,
-  onTowerRightClick: PropTypes.func,
-  scale: PropTypes.number,
-  mapData: PropTypes.object,
-  altGraphics: PropTypes.bool,
 };
 
 export default GameBoard;

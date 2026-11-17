@@ -1,13 +1,19 @@
-// \components\HUD\WaveManager.jsx
-import { memo } from 'react';
-import PropTypes from 'prop-types';
+import { useGameContext } from '../../context/gameContext';
+import { PHASE, farmIncome as getFarmIncome } from '../../engine/gameReducer';
 import enemyConfig from '../../config/enemyConfig.json';
 import { FINAL_WAVE } from '../../config/gameConstants';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
-const WaveManager = ({ wave, onStartWave, waveActive, snapshot, currentWaveData, nextWaveData, gameSpeed, onGameSpeedChange, isPaused, onPauseToggle, autoStartNextWave, onAutoStartChange, gameOver = false, farmIncome = 0 }) => {
-  const waveData = currentWaveData;
+const WaveManager = ({ snapshot, autoStartNextWave, onAutoStartChange }) => {
+  const { state, waveData, nextWaveData, gameSpeed, isPaused, actions } = useGameContext();
+  const { wave, phase } = state;
+  const waveActive = phase === PHASE.WAVE;
+  const gameOver = phase === PHASE.GAME_OVER || phase === PHASE.VICTORY;
+  const farmIncome = getFarmIncome(state);
+  const onStartWave = actions.startWave;
+  const onPauseToggle = actions.togglePause;
+  const onGameSpeedChange = actions.setGameSpeed;
 
   if (!waveData) return <div className="wave-manager panel">Brak danych fali</div>;
 
@@ -68,7 +74,7 @@ const WaveManager = ({ wave, onStartWave, waveActive, snapshot, currentWaveData,
 
       <div className="panel wave-section actions-section">
         <div className="wave-actions">
-          <button className="primary-btn" onClick={onStartWave} disabled={waveActive || gameOver} aria-label={waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}>
+          <button className="primary-btn" onClick={onStartWave} disabled={phase !== PHASE.BUILD} aria-label={waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}>
             {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
           </button>
 
@@ -86,33 +92,4 @@ const WaveManager = ({ wave, onStartWave, waveActive, snapshot, currentWaveData,
   );
 };
 
-WaveManager.propTypes = {
-  wave: PropTypes.number.isRequired,
-  onStartWave: PropTypes.func.isRequired,
-  waveActive: PropTypes.bool,
-  snapshot: PropTypes.object,
-  currentWaveData: PropTypes.object,
-  nextWaveData: PropTypes.object,
-  gameSpeed: PropTypes.number,
-  onGameSpeedChange: PropTypes.func,
-  isPaused: PropTypes.bool,
-  onPauseToggle: PropTypes.func,
-  autoStartNextWave: PropTypes.bool,
-  onAutoStartChange: PropTypes.func,
-  gameOver: PropTypes.bool,
-  farmIncome: PropTypes.number,
-};
-
-WaveManager.defaultProps = {
-  waveActive: false,
-  currentWaveData: { enemies:[], reward: 0 },
-  nextWaveData: { enemies:[], reward: 0 },
-  gameSpeed: 1,
-  isPaused: false,
-  autoStartNextWave: false,
-  onAutoStartChange: () => {},
-  gameOver: false,
-  farmIncome: 0,
-};
-
-export default memo(WaveManager);
+export default WaveManager;

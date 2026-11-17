@@ -1,7 +1,6 @@
-// \components\HUD\GameInfo.jsx
-import { useState, memo } from 'react';
-import PropTypes from 'prop-types';
 import { useGameContext } from '../../context/gameContext';
+import { canCastNuke } from '../../engine/gameReducer';
+import { ECONOMY_BALANCE } from '../../utils/economyUtils';
 import '../../styles/GameInfo.css';
 
 const IconHeart = () => (
@@ -30,22 +29,20 @@ const StatLine = ({ label, value, icon: IconComponent }) => (
   </div>
 );
 
-StatLine.propTypes = {
-  label: PropTypes.string.isRequired,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
-  icon: PropTypes.func.isRequired,
-};
+const SUMMARY_ROWS = [
+  ['killReward', 'Eliminacje wrogów'],
+  ['waveReward', 'Nagroda za falę'],
+  ['farm', 'Dochód farm'],
+  ['quizBonus', 'Bonus quizu'],
+  ['refunded', 'Sprzedaż wież'],
+];
 
-const GameInfo = ({ onCastNuke, spellCooldown = 0, nukeCost = 650 }) => {
-  // Consume slow-changing state from GameContext
-  const { health, wave, money, moneyLedger } = useGameContext();
-  const [ledgerExpanded, setLedgerExpanded] = useState(false);
-
-  // Zawsze odwracamy, by najnowsze były na górze
-  const reversedLedger = [...moneyLedger].reverse();
-  // Jeśli zwinięte = max 2, w przeciwnym razie max 10
-  const visibleCount = ledgerExpanded ? Math.min(10, reversedLedger.length) : 2;
-  const displayedLedger = reversedLedger.slice(0, visibleCount);
+const GameInfo = () => {
+  const { state, actions } = useGameContext();
+  const { health, wave, money, summary, lastSummary, nukeCooldownMs } = state;
+  const cooldownSeconds = Math.ceil(nukeCooldownMs / 1000);
+  const nukeDisabled = !canCastNuke(state);
+  const shown = lastSummary ?? summary;
 
   return (
     <div className="game-info">
@@ -56,51 +53,40 @@ const GameInfo = ({ onCastNuke, spellCooldown = 0, nukeCost = 650 }) => {
         <StatLine label="Fala" value={wave} icon={IconWave} />
         <StatLine label="Monety" value={money} icon={IconCoin} />
       </div>
-      
+
       <div className="skills-section panel-sm" style={{ marginTop: '12px' }}>
-         <h4 className="section-subtitle">Umiejętności</h4>
-         <button 
-            className="nuke-btn" 
-            onClick={onCastNuke}
-            disabled={spellCooldown > 0 || money < nukeCost}
-         >
-            Nuke ({nukeCost}) {spellCooldown > 0 ? `[${spellCooldown}s]` : ''}
-         </button>
+        <h4 className="section-subtitle">Umiejętności</h4>
+        <button
+          className="nuke-btn"
+          onClick={actions.castNuke}
+          disabled={nukeDisabled}
+          title={`Zadaje ${ECONOMY_BALANCE.nukeDamage} obrażeń wszystkim wrogom na planszy`}
+        >
+          Bomba ({ECONOMY_BALANCE.nukeCost}) {cooldownSeconds > 0 ? `[${cooldownSeconds}s]` : ''}
+        </button>
       </div>
 
       <div className="ledger-section panel-sm" style={{ marginTop: '12px' }}>
-        <h4 className="ledger-title">
-          Źródła monet
-          {reversedLedger.length > 2 && (
-            <button 
-              className="ledger-expand-btn" 
-              onClick={() => setLedgerExpanded(!ledgerExpanded)}
-            >
-              {ledgerExpanded ? 'Zwiń' : 'Rozwiń'}
-            </button>
-          )}
-        </h4>
-        {displayedLedger.length === 0 ? (
-          <div className="ledger-empty">Brak transakcji</div>
-        ) : (
-          displayedLedger.map((entry) => (
-            <div key={entry.id} className="ledger-row">
-              <span className="ledger-label">{entry.label}</span>
-              <span className={`ledger-amount ${entry.amount >= 0 ? 'ledger-amount--gain' : 'ledger-amount--cost'}`}>
-                {entry.amount >= 0 ? '+' : ''}{entry.amount}
-              </span>
-            </div>
-          ))
+        <h4 className="ledger-title">{lastSummary ? `Podsumowanie fali ${wave - 1}` : 'Bieżąca fala'}</h4>
+        <div className="ledger-row">
+          <span className="ledger-label">Pokonani wrogowie</span>
+          <span className="ledger-amount">{shown.kills}</span>
+        </div>
+        {SUMMARY_ROWS.filter(([key]) => shown[key] > 0).map(([key, label]) => (
+          <div key={key} className="ledger-row">
+            <span className="ledger-label">{label}</span>
+            <span className="ledger-amount ledger-amount--gain">+{shown[key]}</span>
+          </div>
+        ))}
+        {shown.spent > 0 && (
+          <div className="ledger-row">
+            <span className="ledger-label">Wydatki</span>
+            <span className="ledger-amount ledger-amount--cost">-{shown.spent}</span>
+          </div>
         )}
       </div>
     </div>
   );
 };
 
-GameInfo.propTypes = {
-  onCastNuke: PropTypes.func,
-  spellCooldown: PropTypes.number,
-  nukeCost: PropTypes.number,
-};
-
-export default memo(GameInfo);
+export default GameInfo;

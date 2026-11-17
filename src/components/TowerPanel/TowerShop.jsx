@@ -1,13 +1,12 @@
-import { memo } from 'react';
-import PropTypes from 'prop-types';
 import towerConfig from '../../config/towerConfig.json';
 import { useGameContext } from '../../context/gameContext';
 import GameImage from '../common/GameImage';
 import '../../styles/TowerShop.css';
 
-const TowerShop = ({ selectedType, onSelectType, altGraphics = false }) => {
-  // Consume money from GameContext
-  const { money } = useGameContext();
+const TowerShop = ({ altGraphics = false }) => {
+  const { state, shopSelectedType: selectedType, actions } = useGameContext();
+  const { money } = state;
+  const onSelectType = actions.selectShopType;
 
   return (
     <div className="tower-shop panel">
@@ -55,14 +54,4 @@ const TowerShop = ({ selectedType, onSelectType, altGraphics = false }) => {
   );
 };
 
-TowerShop.propTypes = {
-  selectedType: PropTypes.string,
-  onSelectType: PropTypes.func.isRequired,
-  altGraphics: PropTypes.bool,
-};
-
-TowerShop.defaultProps = {
-  selectedType: null,
-};
-
-export default memo(TowerShop);
+export default TowerShop;

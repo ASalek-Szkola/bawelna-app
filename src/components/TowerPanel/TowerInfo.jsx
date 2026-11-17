@@ -1,10 +1,16 @@
-import { memo } from 'react';
-import PropTypes from 'prop-types';
+import { useGameContext } from '../../context/gameContext';
+import { sellValue as getSellValue } from '../../engine/gameReducer';
 import towerConfig from '../../config/towerConfig.json';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/TowerInfo.css';
 
-const TowerInfo = ({ type, level, onUpgrade, onSell, onTargetingChange, targetingMode }) => {
+const TowerInfo = () => {
+  const { selectedTower, actions } = useGameContext();
+  const { id, type, level, targetingMode = 'first' } = selectedTower;
+  const onUpgrade = () => actions.upgradeTower(id);
+  const onSell = () => actions.sellTower(id);
+  const onTargetingChange = (mode) => actions.setTargeting(id, mode);
+
   const towerData = towerConfig[type];
   if (!towerData) return <p>Nieznany typ wieży</p>;
 
@@ -12,10 +18,7 @@ const TowerInfo = ({ type, level, onUpgrade, onSell, onTargetingChange, targetin
   const current = towerData.levels[currentLevel] || {};
   const next = towerData.levels[currentLevel + 1] || null;
 
-  const paidSum = towerData.levels
-    .slice(0, currentLevel + 1)
-    .reduce((s, lvl) => s + (lvl.cost || 0), 0);
-  const sellValue = Math.floor(paidSum / 2);
+  const sellValue = getSellValue(selectedTower);
 
   const handleToggleTargeting = () => {
     const newMode = targetingMode === 'first' ? 'strongest' : 'first';
@@ -69,17 +72,4 @@ const TowerInfo = ({ type, level, onUpgrade, onSell, onTargetingChange, targetin
   );
 };
 
-TowerInfo.propTypes = {
-  type: PropTypes.string.isRequired,
-  level: PropTypes.number.isRequired,
-  onUpgrade: PropTypes.func.isRequired,
-  onSell: PropTypes.func.isRequired,
-  onTargetingChange: PropTypes.func.isRequired,
-  targetingMode: PropTypes.string,
-};
-
-TowerInfo.defaultProps = {
-  targetingMode: 'first',
-};
-
-export default memo(TowerInfo);
+export default TowerInfo;

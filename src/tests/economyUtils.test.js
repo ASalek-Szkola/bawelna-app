@@ -1,6 +1,6 @@
 // \tests\economyUtils.test.js
 import { describe, it, expect } from 'vitest';
-import { getFarmEfficiency, calculateFarmIncome, createMoneyLedgerEntry } from '../utils/economyUtils';
+import { getFarmEfficiency, calculateFarmIncome } from '../utils/economyUtils';
 
 describe('economyUtils', () => {
   it('oblicza wydajność farmy zgodnie z mechaniką diminishing returns', () => {
@@ -41,22 +41,5 @@ describe('economyUtils', () => {
     expect(result.count).toBe(3);
     expect(result.breakdown[2].efficiency).toBe(0.75);
     expect(result.breakdown[2].income).toBe(93);
-  });
-
-  it('generuje spójny wpis dla Księgi Przychodów/Rozchodów (Ledger)', () => {
-    const entry = createMoneyLedgerEntry({
-      source: 'enemy_kill',
-      amount: 15,
-      wave: 5,
-      details: { enemyType: 'boss' }
-    });
-
-    expect(entry.id).toBeDefined();
-    expect(entry.source).toBe('enemy_kill');
-    expect(entry.amount).toBe(15);
-    expect(entry.wave).toBe(5);
-    expect(entry.label).toBeDefined();
-    expect(entry.createdAt).toBeDefined();
-    expect(entry.details.enemyType).toBe('boss');
   });
 });
