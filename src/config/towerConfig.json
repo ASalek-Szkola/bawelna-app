@@ -56,9 +56,9 @@
     "description": "Nie strzela. Daje monety po każdej fali.",
     "image": "cotton-picker.webp",
     "levels": [
-      { "cost": 500, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 30 },
-      { "cost": 900, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 65 },
-      { "cost": 1600, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 125 }
+      { "cost": 300, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 45 },
+      { "cost": 450, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 100 },
+      { "cost": 700, "range": 0, "damage": 0, "fireRate": 999999, "incomePerWave": 180 }
     ]
   }
 }

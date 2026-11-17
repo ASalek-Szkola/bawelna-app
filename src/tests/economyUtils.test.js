@@ -1,6 +1,7 @@
 // \tests\economyUtils.test.js
 import { describe, it, expect } from 'vitest';
 import { getFarmEfficiency, calculateFarmIncome } from '../utils/economyUtils';
+import realTowerConfig from '../config/towerConfig.json';
 
 describe('economyUtils', () => {
   it('oblicza wydajność farmy zgodnie z mechaniką diminishing returns', () => {
@@ -41,5 +42,23 @@ describe('economyUtils', () => {
     expect(result.count).toBe(3);
     expect(result.breakdown[2].efficiency).toBe(0.75);
     expect(result.breakdown[2].income).toBe(93);
+  });
+});
+
+describe('farm balance', () => {
+  const levels = realTowerConfig['farm-tower'].levels;
+
+  it('pays back a level 1 farm in 6 to 8 waves', () => {
+    const payback = levels[0].cost / levels[0].incomePerWave;
+    expect(payback).toBeGreaterThanOrEqual(6);
+    expect(payback).toBeLessThanOrEqual(8);
+  });
+
+  it('makes every upgrade pay back within 9 waves', () => {
+    for (let i = 1; i < levels.length; i++) {
+      const extraIncome = levels[i].incomePerWave - levels[i - 1].incomePerWave;
+      expect(extraIncome).toBeGreaterThan(0);
+      expect(levels[i].cost / extraIncome).toBeLessThanOrEqual(9);
+    }
   });
 });
