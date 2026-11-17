@@ -1,6 +1,7 @@
 export const ECONOMY_BALANCE = Object.freeze({
   nukeCost: 650,
   nukeCooldownSeconds: 75,
+  nukeDamage: 50,
   maxFarmTowers: 3,
   farmFullEfficiencyCount: 2,
   farmEfficiencyStep: 0.25,

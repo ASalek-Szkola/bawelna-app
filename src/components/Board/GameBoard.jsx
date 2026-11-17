@@ -14,7 +14,7 @@ const GameBoard = ({
   onTowerClick, 
   onBoardClick, 
   shopSelectedType,
-  enemies = [],               
+  snapshot,
   selectedTower,              
   onBoardRightClick,         
   onTowerRightClick,
@@ -113,7 +113,7 @@ const GameBoard = ({
           y={tower.y} 
           type={tower.type} 
           level={tower.level || 0}
-          isShooting={tower.isShooting}
+          shotAt={snapshot?.lastShotAt?.[tower.id]}
           onClick={() => onTowerClick && onTowerClick(tower.id)}
           onRightClick={() => onTowerRightClick && onTowerRightClick(tower.id)}
           isPlacingNewTower={!!shopSelectedType}
@@ -121,8 +121,8 @@ const GameBoard = ({
         />
       ))}
 
-      {enemies.filter(enemy => enemy.health > 0).map((enemy) => (
-        <Enemy key={enemy.id} type={enemy.type} position={enemy.position} health={enemy.health} maxHealth={enemy.maxHealth} spawned={enemy.spawned} />
+      {snapshot?.enemies.map((enemy) => (
+        <Enemy key={enemy.id} type={enemy.type} x={enemy.x} y={enemy.y} health={enemy.health} maxHealth={enemy.maxHealth} />
       ))}
 
       {/* Tower placement preview — positioned via direct DOM manipulation, not state */}
@@ -204,7 +204,7 @@ GameBoard.propTypes = {
   onTowerClick: PropTypes.func,
   onBoardClick: PropTypes.func,
   shopSelectedType: PropTypes.string,
-  enemies: PropTypes.array,
+  snapshot: PropTypes.object,
   selectedTower: PropTypes.object,
   onBoardRightClick: PropTypes.func,
   onTowerRightClick: PropTypes.func,

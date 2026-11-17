@@ -4,7 +4,7 @@ import towerConfig from '../../config/towerConfig.json';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/TowerInfo.css';
 
-const TowerInfo = ({ type, level, onUpgrade, onSell, cooldown, onTargetingChange, targetingMode }) => {
+const TowerInfo = ({ type, level, onUpgrade, onSell, onTargetingChange, targetingMode }) => {
   const towerData = towerConfig[type];
   if (!towerData) return <p>Nieznany typ wieży</p>;
 
@@ -50,7 +50,6 @@ const TowerInfo = ({ type, level, onUpgrade, onSell, cooldown, onTargetingChange
           {statRow('Fire rate (ms)', current.fireRate, next?.fireRate, ' ms')}
           {statRow('Upgrade cost', current.cost, next?.cost, ' ₿')}
 
-          <div className="cooldown">Cooldown: {cooldown > 0 ? `${(cooldown / 1000).toFixed(1)}s` : 'Gotowa do strzału'}</div>
         </div>
       </div>
 
@@ -75,13 +74,11 @@ TowerInfo.propTypes = {
   level: PropTypes.number.isRequired,
   onUpgrade: PropTypes.func.isRequired,
   onSell: PropTypes.func.isRequired,
-  cooldown: PropTypes.number,
   onTargetingChange: PropTypes.func.isRequired,
   targetingMode: PropTypes.string,
 };
 
 TowerInfo.defaultProps = {
-  cooldown: 0,
   targetingMode: 'first',
 };
 

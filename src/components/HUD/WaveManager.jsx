@@ -6,16 +6,14 @@ import { FINAL_WAVE } from '../../config/gameConstants';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/WaveManager.css';
 
-const WaveManager = ({ wave, onStartWave, waveActive, enemies =[], currentWaveData, nextWaveData, gameSpeed, onGameSpeedChange, isPaused, onPauseToggle, autoStartNextWave, onAutoStartChange, gameOver = false, farmIncome = 0 }) => {
+const WaveManager = ({ wave, onStartWave, waveActive, snapshot, currentWaveData, nextWaveData, gameSpeed, onGameSpeedChange, isPaused, onPauseToggle, autoStartNextWave, onAutoStartChange, gameOver = false, farmIncome = 0 }) => {
   const waveData = currentWaveData;
 
   if (!waveData) return <div className="wave-manager panel">Brak danych fali</div>;
 
-  const computedTotal = waveData.enemies.reduce((s, e) => s + (e.count || 0), 0);
-  const totalInWave = enemies && enemies.length ? (enemies[0]?.totalInWave || computedTotal) : computedTotal;
-
-  const aliveCount = enemies.filter(e => e.health > 0).length;
-  const percentComplete = totalInWave ? Math.round(((totalInWave - aliveCount) / totalInWave) * 100) : 0;
+  const totalInWave = snapshot?.total || 0;
+  const remaining = snapshot?.remaining || 0;
+  const percentComplete = totalInWave ? Math.round(((totalInWave - remaining) / totalInWave) * 100) : 0;
   const totalReward = waveData.reward + farmIncome;
 
   return (
@@ -92,7 +90,7 @@ WaveManager.propTypes = {
   wave: PropTypes.number.isRequired,
   onStartWave: PropTypes.func.isRequired,
   waveActive: PropTypes.bool,
-  enemies: PropTypes.array,
+  snapshot: PropTypes.object,
   currentWaveData: PropTypes.object,
   nextWaveData: PropTypes.object,
   gameSpeed: PropTypes.number,
@@ -106,7 +104,6 @@ WaveManager.propTypes = {
 };
 
 WaveManager.defaultProps = {
-  enemies: [],
   waveActive: false,
   currentWaveData: { enemies:[], reward: 0 },
   nextWaveData: { enemies:[], reward: 0 },

@@ -49,16 +49,13 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
 
   const loopControls = useRef({ setWaveActive: null, clearEnemies: null });
 
-  const syncLoopState = useCallback((enemies =[], waveActive = false, setWaveActive = null, clearEnemies = null, towers =[]) => {
+  const syncLoopState = useCallback((allDead = false, waveActive = false, setWaveActive = null, clearEnemies = null, towers =[]) => {
     loopControls.current.setWaveActive = setWaveActive;
     loopControls.current.clearEnemies = clearEnemies;
 
     if (!waveActive) return;
     // Dying ends the run: no quiz, no wave reward, no wave increment.
     if (health <= 0) return;
-
-    // Ponieważ usunięci wrogowie nie są brani pod uwagę, wszyscy "pozostali" muszą nie mieć życia.
-    const allDead = enemies.length === 0 || enemies.every((e) => e.health <= 0);
 
     if (!currentWaveData) {
       console.warn("Brak danych dla bieżącej fali. Możliwy błąd w generowaniu fal.");

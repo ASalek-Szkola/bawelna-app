@@ -56,15 +56,11 @@ const App = () => {
     nextWaveData,
   } = useGameState(difficulty, disableQuiz, selectedMapId); 
 
-  const handleEnemyEscape = useCallback((damage) => {
-    const parsedDamage = Number(damage) || 0;
-    setHealth((prev) => Math.max(0, prev - parsedDamage));
-  }, [setHealth]);
-
-  const handleEnemyKilled = useCallback((reward = 0) => {
-    if (reward <= 0) return;
-    applyMoneyDelta(reward, 'enemy_kill');
-  }, [applyMoneyDelta]);
+  // Applied once per engine step, so rewards and damage can never be paid twice.
+  const handleEngineEvents = useCallback((events) => {
+    if (events.killReward > 0) applyMoneyDelta(events.killReward, 'enemy_kill');
+    if (events.escapeDamage > 0) setHealth((prev) => Math.max(0, prev - events.escapeDamage));
+  }, [applyMoneyDelta, setHealth]);
 
   const {
     towers,
@@ -80,12 +76,10 @@ const App = () => {
     handleTargetingChange,
   } = useTowers({ money, applyMoneyDelta, mapData: currentMapData });
 
-  const { enemies, waveActive, startWave, setWaveActive, clearEnemies, castNuke } =
+  const { snapshot, waveActive, startWave, setWaveActive, clearEnemies, castNuke } =
     useGameLoop({
       towers,
-      setTowers,
-      onEnemyEscape: handleEnemyEscape,
-      onEnemyKilled: handleEnemyKilled,
+      onEngineEvents: handleEngineEvents,
       mapData: currentMapData,
       gameSpeed,
       isPaused,
@@ -118,8 +112,8 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    syncLoopState(enemies, waveActive, setWaveActive, clearEnemies, towers);
-  }, [enemies, waveActive, syncLoopState, setWaveActive, clearEnemies, towers]);
+    syncLoopState(snapshot.cleared, waveActive, setWaveActive, clearEnemies, towers);
+  }, [snapshot.cleared, waveActive, syncLoopState, setWaveActive, clearEnemies, towers]);
 
   useEffect(() => {
     if (!autoStartNextWave) return;
@@ -128,14 +122,14 @@ const App = () => {
     if (quizOpen) return;
     if (pendingWaveResult) return;
     if (!currentWaveData || !currentWaveData.enemies) return;
-    if (enemies && enemies.length > 0) return;
+    if (snapshot.remaining > 0) return;
 
     try {
       startWave(currentWaveData);
     } catch {
       /* swallow */
     }
-  }, [autoStartNextWave, waveActive, enemies, quizOpen, pendingWaveResult, currentWaveData, startWave, isRunOver]);
+  }, [autoStartNextWave, waveActive, snapshot.remaining, quizOpen, pendingWaveResult, currentWaveData, startWave, isRunOver]);
 
   useEffect(() => {
     if (!isGameOver || !waveActive) return;
@@ -181,7 +175,7 @@ const App = () => {
         if (spellCooldown > 0 || money < ECONOMY_BALANCE.nukeCost) return;
         applyMoneyDelta(-ECONOMY_BALANCE.nukeCost, 'nuke_cast', { waveNumber: wave });
         setSpellCooldown(ECONOMY_BALANCE.nukeCooldownSeconds);
-      castNuke();
+      castNuke(ECONOMY_BALANCE.nukeDamage);
   };
 
   const currentFarmIncome = useMemo(() => calculateFarmIncome(towers, towerConfig, ECONOMY_BALANCE).total, [towers]);
@@ -217,7 +211,7 @@ const App = () => {
                   startWave(currentWaveData);
                 }} 
                 waveActive={waveActive}
-                enemies={enemies}
+                snapshot={snapshot}
                 currentWaveData={currentWaveData} 
                 nextWaveData={nextWaveData}
                 gameSpeed={gameSpeed}
@@ -273,7 +267,7 @@ const App = () => {
                       onBoardRightClick={handleBoardRightClick}
                       onTowerRightClick={handleSellTower}
                       shopSelectedType={shopSelectedType}
-                      enemies={enemies}
+                      snapshot={snapshot}
                       selectedTower={selectedTower}
                       scale={boardScale}
                       altGraphics={altGraphics}
@@ -293,7 +287,6 @@ const App = () => {
               <TowerInfo
                 type={selectedTower.type}
                 level={selectedTower.level}
-                cooldown={selectedTower.cooldown || 0}
                 targetingMode={selectedTower.targetingMode || "first"}
                 onTargetingChange={(mode) =>
                   handleTargetingChange(selectedTower.id, mode)

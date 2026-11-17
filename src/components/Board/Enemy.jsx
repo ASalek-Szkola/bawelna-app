@@ -6,13 +6,13 @@ import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import { ENEMY_SIZE } from '../../config/gameConstants';
 import '../../styles/Enemy.css';
 
-const Enemy = ({ type, position, health, maxHealth: maxHealthProp, spawned }) => {
+const Enemy = ({ type, x, y, health, maxHealth: maxHealthProp }) => {
   const enemyData = enemyConfig[type];
   if (!enemyData) return null;
 
   const { image } = enemyData;
 
-  if (!spawned || !position || health <= 0) return null;
+  if (health <= 0) return null;
 
   const SIZE = ENEMY_SIZE;
 
@@ -24,8 +24,8 @@ const Enemy = ({ type, position, health, maxHealth: maxHealthProp, spawned }) =>
       className="enemy"
       style={{
         position: 'absolute',
-        left: `${position.x}px`,
-        top: `${position.y}px`,
+        left: `${x}px`,
+        top: `${y}px`,
         width: `${SIZE}px`,
         height: `${SIZE}px`,
         transform: 'translate(-50%, -50%)',
@@ -46,22 +46,22 @@ const Enemy = ({ type, position, health, maxHealth: maxHealthProp, spawned }) =>
 
 Enemy.propTypes = {
   type: PropTypes.string.isRequired,
-  position: PropTypes.shape({ x: PropTypes.number, y: PropTypes.number }),
+  x: PropTypes.number.isRequired,
+  y: PropTypes.number.isRequired,
   health: PropTypes.number,
-  spawned: PropTypes.bool,
+  maxHealth: PropTypes.number,
 };
 
 Enemy.defaultProps = {
-  position: { x: 0, y: 0 },
   health: 0,
-  spawned: false,
 };
 
 function areEqual(prev, next) {
   return prev.type === next.type &&
     prev.health === next.health &&
-    (!prev.position && !next.position || (prev.position && next.position && prev.position.x === next.position.x && prev.position.y === next.position.y)) &&
-    prev.spawned === next.spawned;
+    prev.maxHealth === next.maxHealth &&
+    prev.x === next.x &&
+    prev.y === next.y;
 }
 
 export default memo(Enemy, areEqual);

@@ -1,223 +1,88 @@
-// \hooks\useGameLoop.js
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { createRuntimeId } from '../utils/idUtils';
-import { getEnemyConfig } from '../utils/configUtils';
-import { findTarget, applyDamage } from '../utils/combatUtils';
-import { TICK_MS, SHOOTING_TIMER_MS, TOWER_SIZE, getSpawnSpacing } from '../config/gameConstants';
+import { createWaveState, step, applyNuke, isWaveCleared } from '../engine/step';
+import { TICK_MS, MAX_STEPS_PER_FRAME } from '../config/gameConstants';
 import towerConfig from '../config/towerConfig.json';
+import enemyConfig from '../config/enemyConfig.json';
 
-export default function useGameLoop({ towers = [], setTowers = () => {}, onEnemyEscape = () => {}, onEnemyKilled = () => {}, mapData, gameSpeed = 1, isPaused = false } = {}) {
-  const [enemies, setEnemies] = useState([]);
-  const enemiesRef = useRef(enemies);
+const EMPTY_SNAPSHOT = Object.freeze({ enemies: [], remaining: 0, total: 0, cleared: false, lastShotAt: {} });
+
+function snapshotOf(engine) {
+  if (!engine) return EMPTY_SNAPSHOT;
+  return {
+    enemies: engine.enemies,
+    remaining: engine.enemies.length + engine.spawnQueue.length,
+    total: engine.totalInWave,
+    cleared: isWaveCleared(engine),
+    lastShotAt: engine.lastShotAt,
+  };
+}
+
+/**
+ * Drives the pure engine with a fixed timestep. The engine state lives in a ref
+ * and is the only authoritative copy; React gets one snapshot per frame.
+ */
+export default function useGameLoop({ towers = [], onEngineEvents, mapData, gameSpeed = 1, isPaused = false } = {}) {
+  const engineRef = useRef(null);
   const towersRef = useRef(towers);
-
-  useEffect(() => { enemiesRef.current = enemies; }, [enemies]);
-  useEffect(() => { towersRef.current = towers; }, [towers]);
-
+  const onEventsRef = useRef(onEngineEvents);
+  const [snapshot, setSnapshot] = useState(EMPTY_SNAPSHOT);
   const [waveActive, setWaveActive] = useState(false);
 
+  // Towers are only changed by the player, never by the loop, so syncing after render is safe.
+  useEffect(() => { towersRef.current = towers; }, [towers]);
+  useEffect(() => { onEventsRef.current = onEngineEvents; }, [onEngineEvents]);
+
   const startWave = useCallback((waveData) => {
-    if (!waveData || !waveData.enemies) {
-      console.warn(`Brak danych dla fali. Nie można rozpocząć.`);
-      setWaveActive(false);
-      return;
-    }
-
-    let totalCount = 0;
-    waveData.enemies.forEach(({ count }) => (totalCount += count));
-
-    const healthScale = waveData.healthScale ?? 1;
-    const newEnemies = [];
-    let orderIndex = 0;
-    waveData.enemies.forEach(({ type, count }) => {
-      const cfg = getEnemyConfig(type);
-      const maxHealth = cfg.health * healthScale;
-      for (let i = 0; i < count; i++) {
-        newEnemies.push({
-          id: createRuntimeId(type, orderIndex),
-          type,
-          health: maxHealth,
-          maxHealth,
-          speed: cfg.speed,
-          pathIndex: null,
-          position: null,
-          spawned: false,
-          order: orderIndex,
-          totalInWave: totalCount,
-        });
-        orderIndex++;
-      }
-    });
-
-    setEnemies(newEnemies);
+    engineRef.current = createWaveState(waveData, enemyConfig);
+    setSnapshot(snapshotOf(engineRef.current));
     setWaveActive(true);
   }, []);
 
   useEffect(() => {
-    if (!waveActive) return undefined;
+    if (!waveActive || isPaused || !mapData?.path) return undefined;
 
-    const interval = setInterval(() => {
-      if (isPaused) return;
+    let frameId;
+    let last = performance.now();
+    let accumulator = 0;
 
-      const prevEnemies = enemiesRef.current || [];
-      const prevTowers = towersRef.current || [];
+    const frame = (now) => {
+      // Clamp long gaps (tab in background) so we do not try to replay them.
+      accumulator += Math.min(now - last, 250) * gameSpeed;
+      last = now;
 
-      if (!mapData || !mapData.path) return;
-      const path = mapData.path;
-      const spawnPoint = path[0];
-
-      const totalInWave = prevEnemies[0]?.totalInWave || prevEnemies.length;
-      const spacing = getSpawnSpacing(totalInWave);
-
-      let minDist = Infinity;
-      for (const e of prevEnemies) {
-        if (!e.spawned || !e.position) continue;
-        const d = Math.hypot(e.position.x - spawnPoint.x, e.position.y - spawnPoint.y);
-        if (d < minDist) minDist = d;
+      let steps = 0;
+      while (accumulator >= TICK_MS && engineRef.current && steps < MAX_STEPS_PER_FRAME) {
+        const result = step(engineRef.current, TICK_MS, {
+          path: mapData.path,
+          towers: towersRef.current,
+          towerConfig,
+          enemyConfig,
+        });
+        engineRef.current = result.state;
+        onEventsRef.current?.(result.events);
+        accumulator -= TICK_MS;
+        steps++;
       }
-      const firstNotSpawnedIndex = prevEnemies.findIndex((e) => !e.spawned);
+      if (steps >= MAX_STEPS_PER_FRAME) accumulator = Math.min(accumulator, TICK_MS);
 
-      let spawnedThisTick = false;
-      let escapeDamageTotal = 0;
-      const speedScale = (TICK_MS / 100) * gameSpeed;
+      setSnapshot(snapshotOf(engineRef.current));
+      frameId = requestAnimationFrame(frame);
+    };
 
-      let movedEnemies = prevEnemies.map((enemy, idx) => {
-        let currentSlowTimer = (enemy.slowTimer || 0) > 0 ? (enemy.slowTimer || 0) - (TICK_MS * gameSpeed) : 0;
-        let slowFactorMul = 1;
-        if (currentSlowTimer > 0) {
-          slowFactorMul = 1 - (enemy.slowFactor || 0.5);
-        }
+    frameId = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(frameId);
+  }, [waveActive, isPaused, mapData, gameSpeed]);
 
-        if (!enemy.spawned) {
-          if (!spawnedThisTick && idx === firstNotSpawnedIndex && minDist >= spacing) {
-            spawnedThisTick = true;
-            return { ...enemy, spawned: true, position: { ...spawnPoint }, pathIndex: 0 };
-          }
-          return enemy;
-        }
-
-        if (enemy.health <= 0) return enemy;
-
-        const currentIndex = enemy.pathIndex ?? 0;
-        const nextIndex = Math.min(currentIndex + 1, path.length - 1);
-        const current = enemy.position ?? path[currentIndex];
-        const next = path[nextIndex];
-
-        const dx = next.x - current.x;
-        const dy = next.y - current.y;
-        const distance = Math.hypot(dx, dy);
-
-        const step = (enemy.speed || 0) * speedScale * slowFactorMul;
-
-        if (distance === 0) {
-          const newPathIndex = nextIndex;
-          if (newPathIndex >= path.length - 1) {
-            escapeDamageTotal += getEnemyConfig(enemy.type).damageOnEscape || 0;
-            return null;
-          }
-          return { ...enemy, position: { ...next }, pathIndex: newPathIndex };
-        }
-
-        const ratio = Math.min(1, step / distance);
-        const newX = current.x + dx * ratio;
-        const newY = current.y + dy * ratio;
-        const reachedNext = ratio >= 1 || (Math.abs(newX - next.x) < 1 && Math.abs(newY - next.y) < 1);
-
-        const newPathIndex = reachedNext ? nextIndex : currentIndex;
-        const newPosition = reachedNext ? { ...next } : { x: newX, y: newY };
-
-        if (newPathIndex >= path.length - 1) {
-          escapeDamageTotal += getEnemyConfig(enemy.type).damageOnEscape || 0;
-          return null;
-        }
-
-        return { ...enemy, position: newPosition, pathIndex: newPathIndex, slowTimer: Math.max(0, currentSlowTimer) };
-      }).filter(Boolean);
-
-      // --- Tower targeting & damage ---
-      let updatedEnemies = movedEnemies.slice();
-      let towersChanged = false;
-
-      const updatedTowers = prevTowers.map((tower) => {
-        const towerData = towerConfig[tower.type];
-        if (!towerData) return tower;
-
-        const level = Math.min(tower.level, towerData.levels.length - 1);
-        const levelData = towerData.levels[level];
-        const { fireRate } = levelData;
-
-        let newCooldown = (tower.cooldown ?? 0) - (TICK_MS * gameSpeed);
-        let newShootingTimer = (tower.shootingTimer ?? 0) - (TICK_MS * gameSpeed);
-        let isShooting = newShootingTimer > 0;
-
-        if (newCooldown <= 0) {
-          const target = findTarget(updatedEnemies, tower, levelData.range);
-
-          if (target) {
-            updatedEnemies = applyDamage(updatedEnemies, target, tower, levelData);
-            newCooldown = fireRate;
-            newShootingTimer = SHOOTING_TIMER_MS;
-            isShooting = true;
-          }
-        }
-
-        const normalizedCooldown = Math.max(0, newCooldown);
-        const normalizedShootingTimer = Math.max(0, newShootingTimer);
-
-        if (
-          (tower.cooldown ?? 0) === normalizedCooldown &&
-          (tower.shootingTimer ?? 0) === normalizedShootingTimer &&
-          !!tower.isShooting === isShooting
-        ) {
-          return tower;
-        }
-
-        towersChanged = true;
-        return {
-          ...tower,
-          cooldown: normalizedCooldown,
-          shootingTimer: normalizedShootingTimer,
-          isShooting
-        };
-      });
-
-      // --- Rewards for defeated enemies ---
-      const defeatedEnemies = updatedEnemies.filter((e) => e.health <= 0);
-      if (defeatedEnemies.length > 0) {
-        let rewardTotal = 0;
-        const killsByType = {};
-
-        for (const enemy of defeatedEnemies) {
-          const killReward = getEnemyConfig(enemy.type).killReward || 0;
-          rewardTotal += killReward;
-          killsByType[enemy.type] = (killsByType[enemy.type] || 0) + 1;
-        }
-
-        if (rewardTotal > 0) {
-          try { onEnemyKilled(rewardTotal, killsByType); } catch { /* swallow callback errors */ }
-        }
-      }
-
-      updatedEnemies = updatedEnemies.filter(e => e.health > 0);
-
-      if (escapeDamageTotal !== 0) {
-        try { onEnemyEscape(escapeDamageTotal); } catch { /* swallow callback errors */ }
-      }
-
-      setEnemies(updatedEnemies);
-      if (towersChanged) {
-        try { setTowers(updatedTowers); } catch { /* swallow */ }
-      }
-    }, TICK_MS);
-
-    return () => clearInterval(interval);
-  }, [waveActive, setTowers, onEnemyEscape, onEnemyKilled, mapData, gameSpeed, isPaused]);
-
-  const clearEnemies = useCallback(() => setEnemies([]), []);
-
-  const castNuke = useCallback(() => {
-    setEnemies(prev => prev.map(e => ({ ...e, health: e.type === 'boss' ? Math.max(0, e.health - 50) : 0 })));
+  const clearEnemies = useCallback(() => {
+    engineRef.current = null;
+    setSnapshot(EMPTY_SNAPSHOT);
   }, []);
 
-  return { enemies, setEnemies, waveActive, setWaveActive, startWave, clearEnemies, castNuke };
+  const castNuke = useCallback((damage) => {
+    if (!engineRef.current) return;
+    engineRef.current = applyNuke(engineRef.current, damage);
+    setSnapshot(snapshotOf(engineRef.current));
+  }, []);
+
+  return { snapshot, waveActive, setWaveActive, startWave, clearEnemies, castNuke };
 }

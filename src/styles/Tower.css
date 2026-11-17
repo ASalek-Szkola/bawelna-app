@@ -1,6 +1,17 @@
 .tower { display: block; }
+.tower-shot-flash {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 240, 180, 0.7), transparent 70%);
+  animation: tower-shot 0.15s ease-out forwards;
+}
+@keyframes tower-shot {
+  from { opacity: 1; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(1.2); }
+}
 .tower img { display: block; width: 100%; height: 100%; }
-.tower-shooting { animation: flash 0.15s ease-out; }
 
 .tower-lvl-0 { box-sizing: border-box; }
 .tower-lvl-1 { box-sizing: border-box; border: 2px solid silver; border-radius: 4px; box-shadow: 0 0 5px silver; }

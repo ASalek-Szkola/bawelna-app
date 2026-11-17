@@ -70,7 +70,6 @@ export default function useTowers({ money = 0, applyMoneyDelta = () => {}, mapDa
       y: Math.round(y - TOWER_SIZE / 2),
       type: shopSelectedType,
       level: 0,
-      cooldown: 0,
       targetingMode: 'first'
     };
 

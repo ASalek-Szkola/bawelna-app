@@ -16,33 +16,29 @@ export const MAX_ENEMIES_PER_WAVE = 120;
 /** Clearing this wave wins the game; the player may continue in endless mode. */
 export const FINAL_WAVE = 20;
 
-/** Game loop tick interval in milliseconds */
+/** Fixed simulation step in milliseconds */
 export const TICK_MS = 33;
 
-/** Duration of shooting animation in milliseconds */
-export const SHOOTING_TIMER_MS = 150;
-
 /**
- * Spawn spacing thresholds — controls how far apart enemies spawn.
- * Key = minimum totalInWave count, Value = spacing in pixels.
- * Evaluated from highest to lowest; first match wins.
+ * Time between spawns, by wave size. Larger waves arrive faster.
+ * Evaluated top to bottom; first match wins.
  */
-export const SPAWN_SPACING = [
-  { minCount: 50, spacing: 8 },
-  { minCount: 20, spacing: 16 },
-  { minCount: 10, spacing: 24 },
-  { minCount: 0, spacing: 35 },
+export const SPAWN_INTERVALS = [
+  { minCount: 50, intervalMs: 300 },
+  { minCount: 20, intervalMs: 500 },
+  { minCount: 10, intervalMs: 700 },
+  { minCount: 0, intervalMs: 1000 },
 ];
 
-/**
- * Get spawn spacing for the given wave size.
- */
-export function getSpawnSpacing(totalInWave) {
-  for (const { minCount, spacing } of SPAWN_SPACING) {
-    if (totalInWave > minCount) return spacing;
+export function getSpawnInterval(totalInWave) {
+  for (const { minCount, intervalMs } of SPAWN_INTERVALS) {
+    if (totalInWave > minCount) return intervalMs;
   }
-  return 35;
+  return SPAWN_INTERVALS[SPAWN_INTERVALS.length - 1].intervalMs;
 }
+
+/** Most fixed steps the loop will run in one frame before dropping time (avoids a spiral after a stall). */
+export const MAX_STEPS_PER_FRAME = 5;
 
 /**
  * Damage modifiers: maps [towerType][enemyType] → multiplier.

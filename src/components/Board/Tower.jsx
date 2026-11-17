@@ -6,13 +6,13 @@ import GameImage from '../common/GameImage';
 import { TOWER_SIZE } from '../../config/gameConstants';
 import '../../styles/Tower.css';
 
-const Tower = ({ x, y, type, level, onClick, isShooting, onRightClick, isPlacingNewTower, altGraphics }) => { 
+const Tower = ({ x, y, type, level, onClick, shotAt, onRightClick, isPlacingNewTower, altGraphics }) => {
   const towerData = towerConfig[type];
   if (!towerData) return null;
 
   return (
     <div
-      className={`tower tower-lvl-${level} ${isShooting ? 'tower-shooting' : ''}`}
+      className={`tower tower-lvl-${level}`}
       style={{
         left: `${x}px`,
         top: `${y}px`,
@@ -40,6 +40,8 @@ const Tower = ({ x, y, type, level, onClick, isShooting, onRightClick, isPlacing
         altGraphics={altGraphics}
         size={`${TOWER_SIZE}px`}
       />
+      {/* Remounts on every shot (new key), which replays the CSS flash. */}
+      {shotAt != null && <span key={shotAt} className="tower-shot-flash" aria-hidden="true" />}
     </div>
   );
 };
@@ -50,14 +52,13 @@ Tower.propTypes = {
   type: PropTypes.string.isRequired,
   level: PropTypes.number,
   onClick: PropTypes.func,
-  isShooting: PropTypes.bool,
+  shotAt: PropTypes.number,
   onRightClick: PropTypes.func,
   isPlacingNewTower: PropTypes.bool,
   altGraphics: PropTypes.bool,
 };
 
 Tower.defaultProps = {
-  isShooting: false,
   isPlacingNewTower: false,
   level: 0,
   altGraphics: false,
@@ -68,7 +69,7 @@ function areEqual(prev, next) {
          prev.y === next.y && 
          prev.type === next.type && 
          prev.level === next.level &&
-         prev.isShooting === next.isShooting &&
+         prev.shotAt === next.shotAt &&
          prev.isPlacingNewTower === next.isPlacingNewTower &&
          prev.altGraphics === next.altGraphics; 
 }
