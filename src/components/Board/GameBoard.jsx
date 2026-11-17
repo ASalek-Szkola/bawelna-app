@@ -130,7 +130,7 @@ const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
         isPlacing={!!shopSelectedType}
         altGraphics={altGraphics}
         onSelect={actions.selectTower}
-        onContextSelect={actions.sellTower}
+        onContextSelect={actions.selectTower}
       />
 
       <EnemyLayer />
@@ -164,7 +164,7 @@ const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
           <div style={{ width: `${TOWER_SIZE}px`, height: `${TOWER_SIZE}px`, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20, position: 'relative' }}>
             <GameImage 
               src={previewData.towerData?.image}
-              alt="preview"
+              alt=""
               altGraphics={altGraphics}
               size={TOWER_SIZE}
               style={{ opacity: 0.98 }}

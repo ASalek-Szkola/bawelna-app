@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './SettingsMenu.css';
 
-const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, altGraphics, onAltGraphicsToggle, disableQuiz, onDisableQuizToggle }) => {
+const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle }) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingChange, setPendingChange] = useState(null);
 
@@ -158,20 +158,20 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
           </div>
 
           <div className="settings-section">
-            <label htmlFor="disable-quiz-toggle">Quiz i ciekawostki</label>
+            <label htmlFor="quiz-toggle">Quiz i ciekawostki</label>
             <div className="toggle-row">
               <button
-                id="disable-quiz-toggle"
+                id="quiz-toggle"
                 role="switch"
-                aria-checked={disableQuiz}
-                className={`pill-toggle ${disableQuiz ? 'pill-toggle--on' : ''}`}
-                onClick={onDisableQuizToggle}
-                title={disableQuiz ? 'Włącz quiz i ciekawostki' : 'Wyłącz quiz i ciekawostki'}
+                aria-checked={quizEnabled}
+                className={`pill-toggle ${quizEnabled ? 'pill-toggle--on' : ''}`}
+                onClick={onQuizToggle}
+                title={quizEnabled ? 'Wyłącz quiz i ciekawostki' : 'Włącz quiz i ciekawostki'}
               >
                 <span className="pill-toggle__thumb" />
               </button>
               <span className="toggle-label-hint">
-                {disableQuiz ? 'Wyłączone' : 'Włączone'}
+                {quizEnabled ? 'Włączone' : 'Wyłączone'}
               </span>
             </div>
           </div>

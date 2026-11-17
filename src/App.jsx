@@ -30,13 +30,13 @@ const App = () => {
   const [difficulty, setDifficulty] = useState("Easy");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [altGraphics, setAltGraphics] = useState(false);
-  const [disableQuiz, setDisableQuiz] = useState(false);
+  const [quizEnabled, setQuizEnabled] = useState(true);
   const [autoStartNextWave, setAutoStartNextWave] = useState(false);
 
   const game = useGame({
     mapData: currentMapData,
     difficulty,
-    quizEnabled: !disableQuiz,
+    quizEnabled,
     autoStart: autoStartNextWave,
   });
   const { state, actions } = game;
@@ -132,7 +132,7 @@ const App = () => {
             </div>
 
             <div className="bottom-ticker">
-              {!disableQuiz && <QuizFacts />}
+              {quizEnabled && <QuizFacts />}
             </div>
           </div>
         </main>
@@ -176,8 +176,8 @@ const App = () => {
           onMapChange={handleMapChange}
           altGraphics={altGraphics}
           onAltGraphicsToggle={() => setAltGraphics((v) => !v)}
-          disableQuiz={disableQuiz}
-          onDisableQuizToggle={() => setDisableQuiz((v) => !v)}
+          quizEnabled={quizEnabled}
+          onQuizToggle={() => setQuizEnabled((v) => !v)}
         />
       </div>
     </GameContext.Provider>

@@ -1,6 +1,6 @@
 [{
     "id": "map_classic",
-    "name": "Classic",
+    "name": "Klasyczna",
     "board": {
       "width": 1000,
       "height": 700
@@ -22,7 +22,7 @@
   },
   {
     "id": "map_meadow",
-    "name": "The Meadow",
+    "name": "Łąka",
     "board": {
       "width": 1000,
       "height": 700
@@ -39,7 +39,7 @@
   },
   {
     "id": "map_river",
-    "name": "Winding River",
+    "name": "Kręta rzeka",
     "board": {
       "width": 1000,
       "height": 700
@@ -58,7 +58,7 @@
   },
   {
     "id": "map_loop",
-    "name": "The Loop",
+    "name": "Pętla",
     "board": {
       "width": 1000,
       "height": 700
@@ -79,7 +79,7 @@
   },
   {
     "id": "map_zigzag",
-    "name": "Zig-Zag Alley",
+    "name": "Zygzak",
     "board": {
       "width": 1000,
       "height": 700

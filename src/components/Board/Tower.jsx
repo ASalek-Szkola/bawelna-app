@@ -29,11 +29,11 @@ const Tower = ({ id, x, y, type, level, shotAt, onSelect, onContextSelect, isPla
         e.stopPropagation();
         if (!isPlacingNewTower) onContextSelect(id);
       }}
-      aria-label={`Wieżyczka ${type}`}
+      aria-label={`Wieżyczka: ${towerData.name}`}
     >
       <GameImage
         src={towerData.image}
-        alt={`${type} tower`}
+        alt=""
         altGraphics={altGraphics}
         size={`${TOWER_SIZE}px`}
       />
