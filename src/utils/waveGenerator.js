@@ -8,10 +8,10 @@ const ENEMY_POWER_VALUES = Object.fromEntries(
 
 export const DIFFICULTY_SETTINGS = {
   "Easy": {
-    baseWavePower: 80,
-    wavePowerGrowth: 1.25,
-    rewardBase: 100,
-    rewardPerWave: 50,
+    baseWavePower: 65,
+    waveScale: 0.8,
+    rewardBase: 80,
+    rewardPerWave: 25,
     rewardMultiplier: 1.0,
     enemyDistribution: {
       early: ["basic", "fast"],
@@ -22,11 +22,11 @@ export const DIFFICULTY_SETTINGS = {
     bossWaveFrequency: 6
   },
   "Normal": {
-    baseWavePower: 120,
-    wavePowerGrowth: 1.30,
-    rewardBase: 100,
-    rewardPerWave: 50,
-    rewardMultiplier: 0.9,
+    baseWavePower: 90,
+    waveScale: 0.8,
+    rewardBase: 80,
+    rewardPerWave: 22,
+    rewardMultiplier: 1.0,
     enemyDistribution: {
       early: ["basic", "fast", "swarm"],
       mid: ["basic", "fast", "swarm", "tank"],
@@ -36,11 +36,11 @@ export const DIFFICULTY_SETTINGS = {
     bossWaveFrequency: 4
   },
   "Hard": {
-    baseWavePower: 180,
-    wavePowerGrowth: 1.35,
-    rewardBase: 80,
-    rewardPerWave: 60,
-    rewardMultiplier: 0.8,
+    baseWavePower: 130,
+    waveScale: 0.8,
+    rewardBase: 70,
+    rewardPerWave: 20,
+    rewardMultiplier: 1.0,
     enemyDistribution: {
       early: ["fast", "swarm", "tank"],
       mid:["fast", "swarm", "tank", "boss"],
@@ -81,7 +81,12 @@ function shuffleArray(array, random) {
   return newArray;
 }
 
-export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
+/**
+ * @param seedScope usually the map id, so each map gets its own waves
+ * @param mapStrength multiplier from the map config; longer paths give towers
+ *   more time to shoot, so they need stronger waves to be equally hard
+ */
+export function generateSingleWaveData(difficulty, waveNumber, seedScope = '', mapStrength = 1) {
   let actualDifficulty = difficulty;
   let settings = DIFFICULTY_SETTINGS[actualDifficulty];
   if (!settings) {
@@ -92,7 +97,10 @@ export function generateSingleWaveData(difficulty, waveNumber, seedScope = '') {
 
   const random = createSeededRandom(hashSeed(`${actualDifficulty}|${waveNumber}|${seedScope}`));
 
-  let currentWavePower = settings.baseWavePower * Math.pow(settings.wavePowerGrowth, waveNumber - 1);
+  // Quadratic growth tracks the player's cumulative income, so late waves get
+  // about 10% harder each time instead of 25-35%, and a losing run declines
+  // over several waves rather than in one. Early waves ramp gently.
+  let currentWavePower = mapStrength * settings.baseWavePower * (1 + settings.waveScale * (waveNumber - 1) ** 2);
   let waveEnemies =[];
   let currentPowerSpent = 0;
 

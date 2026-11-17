@@ -41,12 +41,12 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
   useEffect(() => { towersRef.current = state.towers; }, [state.towers]);
 
   const waveData = useMemo(
-    () => generateSingleWaveData(difficulty, state.wave, mapData.id),
-    [difficulty, state.wave, mapData.id],
+    () => generateSingleWaveData(difficulty, state.wave, mapData.id, mapData.waveStrength),
+    [difficulty, state.wave, mapData.id, mapData.waveStrength],
   );
   const nextWaveData = useMemo(
-    () => generateSingleWaveData(difficulty, state.wave + 1, mapData.id),
-    [difficulty, state.wave, mapData.id],
+    () => generateSingleWaveData(difficulty, state.wave + 1, mapData.id, mapData.waveStrength),
+    [difficulty, state.wave, mapData.id, mapData.waveStrength],
   );
 
   const running = state.phase === PHASE.WAVE && !isPaused;

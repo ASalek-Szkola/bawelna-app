@@ -4,7 +4,7 @@
     "image": "bawelna1.webp",
     "health": 3,
     "speed": 3,
-    "damageOnEscape": 10,
+    "damageOnEscape": 2,
     "killReward": 2,
     "power": 10
   },
@@ -13,7 +13,7 @@
     "image": "fast-enemy.webp",
     "health": 2,
     "speed": 6,
-    "damageOnEscape": 15,
+    "damageOnEscape": 3,
     "killReward": 3,
     "power": 15
   },
@@ -22,7 +22,7 @@
     "image": "bawelna2.webp",
     "health": 15,
     "speed": 1.5,
-    "damageOnEscape": 25,
+    "damageOnEscape": 5,
     "killReward": 9,
     "power": 50
   },
@@ -31,7 +31,7 @@
     "image": "bawelna3.webp",
     "health": 50,
     "speed": 1,
-    "damageOnEscape": 50,
+    "damageOnEscape": 15,
     "killReward": 28,
     "power": 200
   },
@@ -40,7 +40,7 @@
     "image": "fast-enemy.webp",
     "health": 1,
     "speed": 4,
-    "damageOnEscape": 5,
+    "damageOnEscape": 1,
     "killReward": 1,
     "power": 5
   }
