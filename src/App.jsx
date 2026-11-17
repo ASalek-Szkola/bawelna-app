@@ -1,4 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from "react";
+import useSettings from "./hooks/useSettings";
+import { loadBestWaves, recordBestWave, bestWaveKey } from "./utils/storage";
 import GameInfo from "./components/HUD/GameInfo";
 import GameBoard from "./components/Board/GameBoard";
 import TowerInfo from "./components/TowerPanel/TowerInfo";
@@ -18,61 +20,50 @@ import useBoardScaling from "./hooks/useBoardScaling";
 import useGame from "./hooks/useGame";
 
 const App = () => {
-  const [selectedMapId, setSelectedMapId] = useState(mapsConfig[0].id);
+  const { settings, updateSettings, theme, themeFollowsSystem } = useSettings();
+  const { difficulty, altGraphics, quizEnabled, autoStart } = settings;
+
   const currentMapData = useMemo(
-    () => mapsConfig.find((m) => m.id === selectedMapId) || mapsConfig[0],
-    [selectedMapId],
+    () => mapsConfig.find((m) => m.id === settings.mapId) || mapsConfig[0],
+    [settings.mapId],
   );
 
   const boardAreaRef = useRef(null);
   const boardScale = useBoardScaling(currentMapData.board, boardAreaRef);
-
-  const [difficulty, setDifficulty] = useState("Easy");
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [altGraphics, setAltGraphics] = useState(false);
-  const [quizEnabled, setQuizEnabled] = useState(true);
-  const [autoStartNextWave, setAutoStartNextWave] = useState(false);
 
-  const game = useGame({
-    mapData: currentMapData,
-    difficulty,
-    quizEnabled,
-    autoStart: autoStartNextWave,
-  });
+  const game = useGame({ mapData: currentMapData, difficulty, quizEnabled, autoStart });
   const { state, actions } = game;
 
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-    return "light";
-  });
-
+  // Best results: the stored table, plus the run in progress for this map and difficulty.
+  const [storedBest, setStoredBest] = useState(() => loadBestWaves());
+  const wavesCleared = state.wave - 1;
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = (e) => setTheme(e.matches ? "dark" : "light");
-    if (mq.addEventListener) mq.addEventListener("change", handler);
-    else mq.addListener(handler);
-    return () => {
-      if (mq.removeEventListener) mq.removeEventListener("change", handler);
-      else mq.removeListener(handler);
-    };
-  }, []);
+    if (wavesCleared > 0) recordBestWave(currentMapData.id, difficulty, wavesCleared);
+  }, [wavesCleared, currentMapData.id, difficulty]);
+  const bestFor = (mapId, diff) => {
+    const stored = storedBest[bestWaveKey(mapId, diff)] ?? 0;
+    return mapId === currentMapData.id && diff === difficulty ? Math.max(stored, wavesCleared) : stored;
+  };
 
   const hasProgress = state.wave > 1 || state.towers.length > 0;
 
-  const handleDifficultyChange = (newDifficulty) => {
-    setDifficulty(newDifficulty);
+  const restart = () => {
+    setStoredBest(loadBestWaves());
     actions.reset();
   };
 
-  const handleMapChange = (newMapId) => {
-    setSelectedMapId(newMapId);
-    actions.reset();
+  const handleDifficultyChange = (newDifficulty) => {
+    updateSettings({ difficulty: newDifficulty });
+    restart();
   };
+
+  const handleMapChange = (newMapId) => {
+    updateSettings({ mapId: newMapId });
+    restart();
+  };
+
+  const bestLine = `Rekord na tej mapie: ${bestFor(currentMapData.id, difficulty)} fal.`;
 
   return (
     <GameContext.Provider value={game}>
@@ -83,8 +74,8 @@ const App = () => {
           </div>
           <div className="panel-section">
             <WaveManager
-              autoStartNextWave={autoStartNextWave}
-              onAutoStartChange={setAutoStartNextWave}
+              autoStartNextWave={autoStart}
+              onAutoStartChange={(value) => updateSettings({ autoStart: value })}
             />
           </div>
           <div className="sidebar-footer">
@@ -146,8 +137,8 @@ const App = () => {
         {state.phase === PHASE.VICTORY && (
           <GameOverOverlay
             title="Zwycięstwo!"
-            message={`Obroniłeś się przez wszystkie ${FINAL_WAVE} fal.`}
-            onPlayAgain={actions.reset}
+            message={`Udało się odeprzeć wszystkie ${FINAL_WAVE} fal. ${bestLine}`}
+            onPlayAgain={restart}
             secondaryAction={{ label: "Graj dalej (tryb nieskończony)", onClick: actions.continueEndless }}
           />
         )}
@@ -155,8 +146,8 @@ const App = () => {
         {state.phase === PHASE.GAME_OVER && (
           <GameOverOverlay
             title="Przegrana"
-            message={`Bawełna przedarła się na fali ${state.wave}.`}
-            onPlayAgain={actions.reset}
+            message={`Bawełna przedarła się na fali ${state.wave}. ${bestLine}`}
+            onPlayAgain={restart}
           />
         )}
 
@@ -168,16 +159,19 @@ const App = () => {
           difficulty={difficulty}
           onDifficultyChange={handleDifficultyChange}
           theme={theme}
-          onThemeToggle={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+          onThemeToggle={() => updateSettings({ theme: theme === "dark" ? "light" : "dark" })}
+          themeFollowsSystem={themeFollowsSystem}
+          onUseSystemTheme={() => updateSettings({ theme: null })}
           hasProgress={hasProgress}
-          onRestart={actions.reset}
+          onRestart={restart}
           maps={mapsConfig}
-          selectedMapId={selectedMapId}
+          selectedMapId={currentMapData.id}
           onMapChange={handleMapChange}
+          bestFor={bestFor}
           altGraphics={altGraphics}
-          onAltGraphicsToggle={() => setAltGraphics((v) => !v)}
+          onAltGraphicsToggle={() => updateSettings({ altGraphics: !altGraphics })}
           quizEnabled={quizEnabled}
-          onQuizToggle={() => setQuizEnabled((v) => !v)}
+          onQuizToggle={() => updateSettings({ quizEnabled: !quizEnabled })}
         />
       </div>
     </GameContext.Provider>

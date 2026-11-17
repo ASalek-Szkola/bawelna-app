@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './SettingsMenu.css';
 
-const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle }) => {
+const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, themeFollowsSystem, onUseSystemTheme, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, bestFor = () => 0, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle }) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingChange, setPendingChange] = useState(null);
 
@@ -77,7 +77,7 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
               >
                 {maps.map((map) => (
                   <option key={map.id} value={map.id}>
-                    {map.name}
+                    {map.name}{bestFor(map.id, difficulty) > 0 ? ` (rekord: ${bestFor(map.id, difficulty)} fal)` : ''}
                   </option>
                 ))}
               </select>
@@ -135,6 +135,11 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
                   </svg>
                 )}
               </button>
+              {themeFollowsSystem ? (
+                <span className="toggle-label-hint">Systemowy</span>
+              ) : (
+                <button className="link-btn" onClick={onUseSystemTheme}>Użyj motywu systemowego</button>
+              )}
             </div>
           </div>
 

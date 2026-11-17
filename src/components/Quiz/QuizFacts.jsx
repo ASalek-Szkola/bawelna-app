@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import quizConfig from '../../config/quizConfig.json';
-import { FACTS_HISTORY_KEY, loadFactsHistory } from '../../utils/factsHistory';
+import { loadFactsHistory, saveFactsHistory } from '../../utils/factsHistory';
 import '../../styles/QuizFacts.css';
 
 const facts = Array.isArray(quizConfig.questions)
@@ -34,11 +34,7 @@ const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
 
       const next = [...currentHistory, { ...pick, shownAt: Date.now() }].slice(-maxHistory);
       setHistory(next);
-      try {
-        localStorage.setItem(FACTS_HISTORY_KEY, JSON.stringify(next));
-      } catch {
-        // Storage full or blocked: keep the history in memory only.
-      }
+      saveFactsHistory(next);
       if (onHistoryUpdate) onHistoryUpdate(next);
     };
 

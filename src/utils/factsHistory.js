@@ -1,27 +1,23 @@
-export const FACTS_HISTORY_KEY = 'quizFactsHistory';
+import { load, save } from './storage';
 
-/**
- * Parse the stored fact history. Anything that is not an array of objects with
- * a string `fact` is treated as corrupt and replaced with an empty history.
- */
-export function parseFactsHistory(raw) {
-  if (raw == null) return { history: [], corrupt: false };
-  try {
-    const value = JSON.parse(raw);
-    const valid = Array.isArray(value)
-      && value.every((item) => item && typeof item === 'object' && typeof item.fact === 'string');
-    return valid ? { history: value, corrupt: false } : { history: [], corrupt: true };
-  } catch {
-    return { history: [], corrupt: true };
-  }
+// Older versions kept the history under its own key.
+const LEGACY_KEY = 'quizFactsHistory';
+
+/** An array of objects with a string `fact`; anything else is treated as corrupt. */
+export function isValidFactsHistory(value) {
+  return Array.isArray(value)
+    && value.every((item) => item && typeof item === 'object' && typeof item.fact === 'string');
 }
 
-export function loadFactsHistory(storage = globalThis.localStorage) {
+export function loadFactsHistory(storage) {
   try {
-    const { history, corrupt } = parseFactsHistory(storage.getItem(FACTS_HISTORY_KEY));
-    if (corrupt) storage.removeItem(FACTS_HISTORY_KEY);
-    return history;
+    (storage ?? globalThis.localStorage)?.removeItem(LEGACY_KEY);
   } catch {
-    return [];
+    // storage blocked
   }
+  return load('factsHistory', isValidFactsHistory, [], storage);
+}
+
+export function saveFactsHistory(history, storage) {
+  save('factsHistory', history, storage);
 }
