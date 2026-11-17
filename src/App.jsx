@@ -10,7 +10,7 @@ import Quiz from "./components/Quiz/Quiz";
 import QuizFacts from "./components/Quiz/QuizFacts";
 import SettingsMenu from "./components/Settings/SettingsMenu";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { GameProvider } from "./context/GameContext";
+import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
 import towerConfig from "./config/towerConfig.json";
 
@@ -196,7 +196,7 @@ const App = () => {
 
   return (
     <ErrorBoundary onReset={handleResetGame}>
-      <GameProvider value={gameContextValue}>
+      <GameContext.Provider value={gameContextValue}>
         <div className={`app ${theme === "dark" ? "dark-theme" : "light-theme"}`}>
           <aside className="left-panel panel">
             <div className="panel-section">
@@ -308,6 +308,7 @@ const App = () => {
           </aside>
 
           <Quiz
+            key={quizQuestion?._originalIndex ?? 'none'}
             open={quizOpen}
             questionData={quizQuestion}
             baseReward={pendingWaveResult?.baseWaveReward}
@@ -331,7 +332,7 @@ const App = () => {
             onDisableQuizToggle={() => setDisableQuiz((v) => !v)}
           />
         </div>
-      </GameProvider>
+      </GameContext.Provider>
     </ErrorBoundary>
   );
 };

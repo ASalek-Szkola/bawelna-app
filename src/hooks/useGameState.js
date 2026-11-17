@@ -1,5 +1,5 @@
 // \hooks\useGameState.js
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useRef, useCallback, useMemo } from 'react';
 import quizConfig from '../config/quizConfig.json';
 import { generateSingleWaveData } from '../utils/waveGenerator';
 import towerConfig from '../config/towerConfig.json';
@@ -36,13 +36,10 @@ export default function useGameState(difficulty, disableQuiz = false, seedScope 
     setMoneyLedger((prev) => pushMoneyLedgerEntry(prev, entry));
   }, [wave]);
 
-  const [currentWaveData, setCurrentWaveData] = useState(() =>
-    generateSingleWaveData(difficulty, 1, seedScope) 
+  const currentWaveData = useMemo(
+    () => generateSingleWaveData(difficulty, wave, seedScope),
+    [difficulty, wave, seedScope]
   );
-
-  useEffect(() => {
-    setCurrentWaveData(generateSingleWaveData(difficulty, wave, seedScope));
-  },[difficulty, wave, seedScope]); 
 
   const nextWaveData = useMemo(
     () => generateSingleWaveData(difficulty, wave + 1, seedScope),

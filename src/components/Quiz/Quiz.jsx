@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import '../../styles/Quiz.css';
 
@@ -15,22 +15,14 @@ const Quiz = ({ open, questionData, baseReward, onClose }) => {
   const correct_answer = options[correctIndex] ?? null;
   const fact = questionData?.fact ?? null;
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Parent remounts this component per question (key), so shuffling once per question is enough.
   const choices = useMemo(() => {
-    if (!questionData) return [];
-    const opts = Array.isArray(options) ? options : [];
-    const uniqueChoices = Array.from(new Set(opts));
-    return shuffle(uniqueChoices);
-  }, [questionData?.question]);
+    const opts = Array.isArray(questionData?.options) ? questionData.options : [];
+    return shuffle(Array.from(new Set(opts)));
+  }, [questionData]);
 
   const hasChoices = choices.length > 0;
   const bonus = baseReward ? Math.floor(baseReward * 0.25) : 0;
-
-  useEffect(() => {
-    setSelected(null);
-    setInput('');
-    setResult(null);
-  }, [questionData, open]);
 
   if (!open) return null;
 

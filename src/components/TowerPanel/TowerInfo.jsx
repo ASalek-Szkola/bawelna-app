@@ -1,43 +1,10 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { memo } from 'react';
 import PropTypes from 'prop-types';
 import towerConfig from '../../config/towerConfig.json';
 import { resolveConfiguredAssetPath } from '../../utils/assetUtils';
 import '../../styles/TowerInfo.css';
 
 const TowerInfo = ({ type, level, onUpgrade, onSell, cooldown, onTargetingChange, targetingMode }) => {
-  const [cooldownTime, setCooldownTime] = useState(cooldown);
-  const intervalRef = useRef(null);
-
-  useEffect(() => {
-    setCooldownTime(cooldown);
-
-    // Clear any existing interval
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-
-    if (cooldown > 0) {
-      intervalRef.current = setInterval(() => {
-        setCooldownTime((prev) => {
-          const next = Math.max(0, prev - 100);
-          if (next <= 0 && intervalRef.current) {
-            clearInterval(intervalRef.current);
-            intervalRef.current = null;
-          }
-          return next;
-        });
-      }, 100);
-    }
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    };
-  }, [cooldown]);
-
   const towerData = towerConfig[type];
   if (!towerData) return <p>Nieznany typ wieży</p>;
 
@@ -83,7 +50,7 @@ const TowerInfo = ({ type, level, onUpgrade, onSell, cooldown, onTargetingChange
           {statRow('Fire rate (ms)', current.fireRate, next?.fireRate, ' ms')}
           {statRow('Upgrade cost', current.cost, next?.cost, ' ₿')}
 
-          <div className="cooldown">Cooldown: {cooldownTime > 0 ? `${(cooldownTime / 1000).toFixed(1)}s` : 'Gotowa do strzału'}</div>
+          <div className="cooldown">Cooldown: {cooldown > 0 ? `${(cooldown / 1000).toFixed(1)}s` : 'Gotowa do strzału'}</div>
         </div>
       </div>
 
@@ -118,4 +85,4 @@ TowerInfo.defaultProps = {
   targetingMode: 'first',
 };
 
-export default React.memo(TowerInfo);
+export default memo(TowerInfo);

@@ -1,7 +1,7 @@
 // \components\HUD\GameInfo.jsx
 import { useState, memo } from 'react';
 import PropTypes from 'prop-types';
-import { useGameContext } from '../../context/GameContext';
+import { useGameContext } from '../../context/gameContext';
 import '../../styles/GameInfo.css';
 
 const IconHeart = () => (

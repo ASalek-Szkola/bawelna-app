@@ -42,7 +42,9 @@ const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
       setHistory(next);
       try {
         localStorage.setItem('quizFactsHistory', JSON.stringify(next));
-      } catch {}
+      } catch {
+        // Storage full or blocked: keep the history in memory only.
+      }
       if (onHistoryUpdate) onHistoryUpdate(next);
     };
 

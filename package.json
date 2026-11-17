@@ -3,13 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://schAKura.github.io/td-bawelna-app",
   "scripts": {
-    "predeploy": "vite build",
-    "deploy": "gh-pages -d dist",
-    "dev": "vite --host",
+    "dev": "vite",
+    "dev:lan": "vite --host",
     "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -19,15 +17,14 @@
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
-    "@types/react": "^18.2.15",
-    "@types/react-dom": "^18.2.7",
+    "@eslint/js": "^9.39.5",
     "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^8.45.0",
-    "eslint-plugin-react": "^7.32.2",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "jsdom": "^29.0.2",
     "vite": "^8.0.9",
-    "vitest": "^4.1.5",
-    "jsdom": "^29.0.2"
+    "vitest": "^5.1.0"
   }
 }

@@ -22,14 +22,10 @@ const GameBoard = ({
   mapData,
   altGraphics = false,
 }) => {
-  if (!mapData) return null;
-  const { width, height } = mapData.board;
-  const { path, pathWidth } = mapData;
-
-  // Use ref + CSS vars for preview position to avoid re-renders on mouse move
+  // Preview is positioned via a ref and direct style writes to avoid re-renders on mouse move
   const previewRef = useRef(null);
-  const previewPosRef = useRef(null);
-  const validityRef = useRef(false);
+  const path = mapData?.path;
+  const pathWidth = mapData?.pathWidth;
 
   const updatePreviewValidity = useCallback((x, y) => {
     if (!shopSelectedType) return false;
@@ -49,16 +45,12 @@ const GameBoard = ({
   const handleMouseMove = (e) => {
     if (!shopSelectedType) {
       if (previewRef.current) previewRef.current.style.display = 'none';
-      previewPosRef.current = null;
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = Math.round((e.clientX - rect.left) / scale);
     const y = Math.round((e.clientY - rect.top) / scale);
-    previewPosRef.current = { x, y };
-
     const isValid = updatePreviewValidity(x, y);
-    validityRef.current = isValid;
 
     if (previewRef.current) {
       previewRef.current.style.display = 'block';
@@ -85,10 +77,7 @@ const GameBoard = ({
 
   const handleMouseLeave = () => {
     if (previewRef.current) previewRef.current.style.display = 'none';
-    previewPosRef.current = null;
   };
-
-  const pathD = path.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
 
   // Pre-compute preview data (only when shopSelectedType changes)
   const previewData = useMemo(() => {
@@ -97,6 +86,10 @@ const GameBoard = ({
     const range = towerData?.levels?.[0]?.range ?? 100;
     return { towerData, range, diameter: range * 2 };
   }, [shopSelectedType]);
+
+  if (!mapData) return null;
+  const { width, height } = mapData.board;
+  const pathD = path.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
 
   return (
     <div

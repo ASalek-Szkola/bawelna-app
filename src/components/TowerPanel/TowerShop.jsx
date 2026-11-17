@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import PropTypes from 'prop-types';
 import towerConfig from '../../config/towerConfig.json';
-import { useGameContext } from '../../context/GameContext';
+import { useGameContext } from '../../context/gameContext';
 import GameImage from '../common/GameImage';
 import '../../styles/TowerShop.css';
 
