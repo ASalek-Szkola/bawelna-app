@@ -15,7 +15,9 @@ export const PHASE = Object.freeze({
   VICTORY: 'victory',
 });
 
-export const QUESTIONS = (quizConfig.questions ?? []).map((q, index) => ({ ...q, id: q.id ?? String(index) }));
+export const QUESTIONS = quizConfig.questions ?? [];
+
+const RECENT_FACTS = 10;
 
 export function emptySummary() {
   return { kills: 0, killReward: 0, waveReward: 0, farm: 0, quizBonus: 0, spent: 0, refunded: 0 };
@@ -35,6 +37,7 @@ export function createInitialState() {
     pendingReward: null,
     quizQuestion: null,
     usedQuestionIds: [],
+    seenFactIds: [],
     answers: [],
     nukeReadyAt: 0,
     summary: emptySummary(),
@@ -84,7 +87,10 @@ function spend(state, amount) {
 
 function pickQuestion(state, random) {
   const unused = QUESTIONS.filter((q) => !state.usedQuestionIds.includes(q.id));
-  const pool = unused.length > 0 ? unused : QUESTIONS;
+  const fresh = unused.length > 0 ? unused : QUESTIONS;
+  // Prefer a question about a fact the ticker showed recently.
+  const seen = fresh.filter((q) => state.seenFactIds.includes(q.id));
+  const pool = seen.length > 0 ? seen : fresh;
   if (pool.length === 0) return null;
   const index = Math.min(pool.length - 1, Math.floor((random ?? 0) * pool.length));
   return pool[index];
@@ -229,12 +235,19 @@ export function gameReducer(state, action) {
       return { ...spend(state, ECONOMY_BALANCE.nukeCost), nukeReadyAt: action.now + ECONOMY_BALANCE.nukeCooldownSeconds * 1000 };
     }
 
+    case 'FACT_SHOWN': {
+      if (!QUESTIONS.some((q) => q.id === action.id)) return state;
+      const seenFactIds = [...state.seenFactIds.filter((id) => id !== action.id), action.id].slice(-RECENT_FACTS);
+      return { ...state, seenFactIds };
+    }
+
     case 'CONTINUE_ENDLESS':
       if (state.phase !== PHASE.VICTORY) return state;
       return { ...state, phase: PHASE.BUILD, endless: true };
 
     case 'RESET':
-      return createInitialState();
+      // The facts the player has read stay relevant for the next run.
+      return { ...createInitialState(), seenFactIds: state.seenFactIds };
 
     default:
       return state;

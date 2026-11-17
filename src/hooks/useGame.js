@@ -161,6 +161,7 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
     upgradeTower: (id) => dispatch({ type: 'UPGRADE_TOWER', id }),
     setTargeting: (id, mode) => dispatch({ type: 'SET_TARGETING', id, mode }),
     answerQuiz: (correct) => dispatch({ type: 'QUIZ_ANSWERED', correct }),
+    factShown: (id) => dispatch({ type: 'FACT_SHOWN', id }),
     continueEndless: () => dispatch({ type: 'CONTINUE_ENDLESS' }),
   }), [startWave, castNuke, placeTower, selectShopType, selectTower, cancelSelection, sellTower, reset]);
 

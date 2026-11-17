@@ -54,3 +54,16 @@
   background: var(--button-bg);
   color: var(--button-text);
 }
+
+.quiz-summary {
+  text-align: left;
+  border-top: 1px solid var(--border-ui);
+  padding-top: 12px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.quiz-summary-score { margin: 0 0 8px; text-align: center; }
+.quiz-summary-heading { margin: 8px 0 4px; font-weight: 700; }
+.quiz-summary-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.4; }
+.quiz-summary-list li { margin-bottom: 6px; }

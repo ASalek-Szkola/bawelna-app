@@ -1,1 +1,3 @@
-.quiz-facts { width: 100%; }
+.quiz-facts { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-width: 0; }
+.quiz-facts-label { font-weight: 700; white-space: nowrap; }
+.quiz-facts-text { color: var(--text); word-break: break-word; line-height: 1.4; }

@@ -9,6 +9,7 @@ import TowerShop from "./components/TowerPanel/TowerShop";
 import "./styles/layout.css";
 import Quiz from "./components/Quiz/Quiz";
 import QuizFacts from "./components/Quiz/QuizFacts";
+import QuizSummary from "./components/Quiz/QuizSummary";
 import SettingsMenu from "./components/Settings/SettingsMenu";
 import GameOverOverlay from "./components/HUD/GameOverOverlay";
 import Toast from "./components/common/Toast";
@@ -140,7 +141,9 @@ const App = () => {
             message={`Udało się odeprzeć wszystkie ${FINAL_WAVE} fal. ${bestLine}`}
             onPlayAgain={restart}
             secondaryAction={{ label: "Graj dalej (tryb nieskończony)", onClick: actions.continueEndless }}
-          />
+          >
+            <QuizSummary answers={state.answers} />
+          </GameOverOverlay>
         )}
 
         {state.phase === PHASE.GAME_OVER && (
@@ -148,7 +151,9 @@ const App = () => {
             title="Przegrana"
             message={`Bawełna przedarła się na fali ${state.wave}. ${bestLine}`}
             onPlayAgain={restart}
-          />
+          >
+            <QuizSummary answers={state.answers} />
+          </GameOverOverlay>
         )}
 
         <Toast notice={state.notice} />

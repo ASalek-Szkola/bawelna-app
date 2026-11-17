@@ -108,6 +108,17 @@ describe('gameReducer phases', () => {
     const state = reduce(inWave(), cleared(), { type: 'RESET' });
     expect(state).toEqual(createInitialState());
   });
+
+  it('prefers a question whose fact was shown recently', () => {
+    const target = QUESTIONS[QUESTIONS.length - 1];
+    const state = reduce(createInitialState(), { type: 'FACT_SHOWN', id: target.id }, { type: 'START_WAVE', waveReward: 1, quizEnabled: true }, cleared({ random: 0 }));
+    expect(state.quizQuestion.id).toBe(target.id);
+  });
+
+  it('ignores unknown fact ids', () => {
+    const state = createInitialState();
+    expect(gameReducer(state, { type: 'FACT_SHOWN', id: 'nope' })).toBe(state);
+  });
 });
 
 describe('gameReducer towers', () => {

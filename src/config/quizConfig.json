@@ -1,6 +1,9 @@
 {
   "questions": [
     {
+      "id": "cotton-banknotes",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/United_States_dollar",
       "question": "Z czego w większości składają się amerykańskie banknoty dolarowe?",
       "options": [
         "Z papieru drzewnego",
@@ -11,6 +14,9 @@
       "correctIndex": 1
     },
     {
+      "id": "cotton-domestication",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Cotton",
       "question": "Z którego kontynentu, pod kątem historycznym, pochodzi uprawa bawełny?",
       "options": [
         "Wyłącznie z Azji (Indie)",
@@ -21,6 +27,9 @@
       "correctIndex": 2
     },
     {
+      "id": "cotton-gin",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Cotton_gin",
       "question": "Kiedy została wynaleziona pierwsza nowoczesna odziarniarka bawełny (tzw. cotton gin), która zrewolucjonizowała produkcję?",
       "options": [
         "1793 r. przez Eliego Whitneya",
@@ -31,6 +40,9 @@
       "correctIndex": 0
     },
     {
+      "id": "cotton-water",
+      "topic": "cotton",
+      "source": "https://www.worldwildlife.org/stories/the-impact-of-a-cotton-t-shirt",
       "question": "Ile litrów wody potrzeba przeciętnie do wyprodukowania jednej bawełnianej koszulki (t-shirtu)?",
       "options": [
         "Około 250 litrów",
@@ -41,6 +53,9 @@
       "correctIndex": 1
     },
     {
+      "id": "cottonseed-oil",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Cottonseed_oil",
       "question": "W jakich popularnych produktach codziennego użytku można znaleźć jadalny olej wytwarzany z nasion bawełny?",
       "options": [
         "W margarynach i przekąskach/chipsach",
@@ -51,6 +66,9 @@
       "correctIndex": 0
     },
     {
+      "id": "carter-woodson",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Carter_G._Woodson",
       "question": "Kim był słynny amerykański badacz, nazywany \"Ojcem Czarnej Historii\" (tzw. Black History Month)?",
       "options": [
         "Martin Luther King Jr.",
@@ -61,6 +79,9 @@
       "correctIndex": 1
     },
     {
+      "id": "underground-railroad",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Underground_Railroad",
       "question": "Jak nazywała się uformowana w XIX wieku najsłynniejsza sieć tajnych kryjówek do ucieczki z plantacji na wolną Północ?",
       "options": [
         "Freedom Trail (Szlak Wolności)",
@@ -71,6 +92,9 @@
       "correctIndex": 1
     },
     {
+      "id": "colored-cotton",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Cotton",
       "question": "Jaki naturalny kolor ma najczęściej bawełna historycznych dzikich odmian rosnąca prosto z krzewu?",
       "options": [
         "Od początku jest śnieżnobiała",
@@ -81,6 +105,9 @@
       "correctIndex": 1
     },
     {
+      "id": "dred-scott",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Dred_Scott_v._Sandford",
       "question": "Dred Scott w 1857 wytoczył przełomowy amerykański proces sądowy swojemu właścicielowi. O co on walczył?",
       "options": [
         "O sprawiedliwą zapłatę za przymusowy zbiór z wielu lat pracy",
@@ -91,6 +118,9 @@
       "correctIndex": 1
     },
     {
+      "id": "denim",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Denim",
       "question": "Z którego zakątka świata pochodzi zgrabne określenie \"Denim\", wytrzymała bawełniana odzież – znana masowo głównie jako dżinsy?",
       "options": [
         "Od kopalni i pociągów Teksasu (USA)",
@@ -101,6 +131,9 @@
       "correctIndex": 1
     },
     {
+      "id": "cotton-fiber",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Cotton",
       "question": "Powszechnie przyjęto, że bawełna to włókno pochodzenia... jakiego konkretnie organu botanicznego?",
       "options": [
         "Z twardych liści okrywowych rośliny",
@@ -111,6 +144,9 @@
       "correctIndex": 2
     },
     {
+      "id": "cotton-production",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Cotton",
       "question": "Jaki kraj produkuje współcześnie najwięcej gęstej bawełny i jednocześnie najwięcej na świecie z niej w swoich granicach konsumuje/przetwarza?",
       "options": [
         "Chiny",
@@ -121,6 +157,9 @@
       "correctIndex": 0
     },
     {
+      "id": "great-migration",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Great_Migration_(African_American)",
       "question": "Historyczny 'Wielki Ruch Z Północy', jakiego dokonało ok 6 milionów czarnoskórych ludzi po ewolucji rolnictwa, miał wpływ na upadek jakiego zjawiska?",
       "options": [
         "Uwięzienie niewolników na plantacjach z racji rozwoju pociągów północnych",
@@ -131,6 +170,9 @@
       "correctIndex": 2
     },
     {
+      "id": "silk-vs-cotton",
+      "topic": "cotton",
+      "source": "https://en.wikipedia.org/wiki/Silk",
       "question": "Zastanawiałeś się kiedyś dlaczego uważa się jedwab za ekskluzywniejszy od bawełny pod kątem wytrzymałości w rozciągających się napięciach?",
       "options": [
         "Ze względu na mocno zbitą celulozę przewodu liściowego u bawełny",
@@ -141,6 +183,9 @@
       "correctIndex": 2
     },
     {
+      "id": "thurgood-marshall",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Thurgood_Marshall",
       "question": "Kto został mianowany pierwszym czarnoskórym mężem stanu do prestiżowego fotela w amerykańskim Sądzie Najwyższym?",
       "options": [
         "Thurgood Marshall",
@@ -151,6 +196,9 @@
       "correctIndex": 0
     },
     {
+      "id": "rosa-parks",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Montgomery_bus_boycott",
       "question": "Pojedynczy gest oporu jakiej kobiety w autobusie w 1955 roku stał się iskrą, która rozpaliła na dobre Ruch Praw Obywatelskich w USA?",
       "options": [
         "Harriet Tubman",
@@ -161,6 +209,9 @@
       "correctIndex": 1
     },
     {
+      "id": "mlk-nonviolence",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
       "question": "W jaki sposób najsłynniejszy aktywista i pastor, Martin Luther King Jr., skutecznie i podziwianie prowadził swoją rewolucyjną walkę o równouprawnienie i lepsze jutro Afroamerykanów?",
       "options": [
         "Poprzez wysoce rygorystyczne ale i pokojowe protesty i masowe obywatelskie nieposłuszeństwo",
@@ -171,6 +222,9 @@
       "correctIndex": 0
     },
     {
+      "id": "harriet-tubman",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Harriet_Tubman",
       "question": "Niezwykle bohaterska uciekinierka z plantacji, Harriet Tubman, odbyła kilkanaście śmiertelnie niebezpiecznych i trudnych misji z powrotem na gnębiące Południe. W jakim celu ryzykowała swoim życiem o powrót tam?",
       "options": [
         "Poufnej zemsty na bogatych politykach Południa",
@@ -181,6 +235,9 @@
       "correctIndex": 1
     },
     {
+      "id": "brown-v-board",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education",
       "question": "Słynną decyzją Sądu Najwyższego USA rządom wszystkich oburzonych wschodnich i południowych stanów w 1954 nakazano pilnie zlikwidować krzywdzący i rygorystyczny dyskryminujący zabytek. Co nakazano zdelegalizować w pierwszej kolejności?",
       "options": [
         "Tradycyjną i chłodną w odbiorze segregację rasową w zrównanym dostępie do sal szkolnych w nowo budowanych szkołach",
@@ -191,6 +248,9 @@
       "correctIndex": 0
     },
     {
+      "id": "i-have-a-dream",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
       "question": "Kultowy już do dziś cytat rzeki ludzkich obietnic: \"Znam dobrze ten trud... I Have a Dream! Oby moje czworo dzieci żyło kiedś tam w narodzie wolnym tak by osądzano je za to, kim są pod sercem, a nie za kolor ich skóry.\", padł w ikonicznym w historii obrony praw mniejszości przemówieniu. Przez kogo mianowicie pod Pomnikiem Lincolna z 1963 został wypowiedziany?",
       "options": [
         "Długu wyczekujący swej amnestii bojownik Malcolm X żarliwie przemówił tak na połączonym i otwartym zjednoczeniu muzułmanów z czarnymi amerykanami",

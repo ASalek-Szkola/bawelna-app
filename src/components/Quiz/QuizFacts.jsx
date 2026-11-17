@@ -1,64 +1,54 @@
 import { useEffect, useState, useRef } from 'react';
-import PropTypes from 'prop-types';
-import quizConfig from '../../config/quizConfig.json';
+import { useGameContext } from '../../context/gameContext';
+import { QUESTIONS } from '../../engine/gameReducer';
 import { loadFactsHistory, saveFactsHistory } from '../../utils/factsHistory';
 import '../../styles/QuizFacts.css';
 
-const facts = Array.isArray(quizConfig.questions)
-  ? quizConfig.questions.map((q, i) => ({ id: i, fact: q.fact || null })).filter((f) => f.fact)
-  : [];
+const FACTS = QUESTIONS.filter((q) => q.fact).map((q) => ({ id: q.id, fact: q.fact }));
+const INTERVAL_MS = 8000;
+const MAX_HISTORY = 50;
 
-const QuizFacts = ({ onHistoryUpdate, intervalMs = 8000, maxHistory = 50 }) => {
+function pickNext(lastId) {
+  const candidates = FACTS.length > 1 ? FACTS.filter((f) => f.id !== lastId) : FACTS;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+/** Rotating fact ticker. Reports each fact it shows, so the quiz can ask about it. */
+const QuizFacts = () => {
+  const { actions } = useGameContext();
   const [history, setHistory] = useState(() => loadFactsHistory());
-
-  // Use ref to avoid stale closure in the interval
   const historyRef = useRef(history);
-  useEffect(() => { historyRef.current = history; }, [history]);
-
-  const lastFact = history.length ? history[history.length - 1] : null;
+  const reportRef = useRef(actions.factShown);
+  useEffect(() => { reportRef.current = actions.factShown; }, [actions.factShown]);
 
   useEffect(() => {
-    const tick = () => {
-      if (!facts.length) return;
-      
-      const currentHistory = historyRef.current;
-      const currentLast = currentHistory.length ? currentHistory[currentHistory.length - 1] : null;
-      
-      let pick = facts[Math.floor(Math.random() * facts.length)];
-      
-      // Unikaj powtórzenia tego samego faktu pod rząd, jeśli mamy ich więcej niż 1
-      if (facts.length > 1 && currentLast && pick.id === currentLast.id) {
-        const otherFacts = facts.filter(f => f.id !== currentLast.id);
-        pick = otherFacts[Math.floor(Math.random() * otherFacts.length)];
-      }
-
-      const next = [...currentHistory, { ...pick, shownAt: Date.now() }].slice(-maxHistory);
+    const show = () => {
+      const current = historyRef.current;
+      const pick = pickNext(current.at(-1)?.id);
+      if (!pick) return;
+      const next = [...current, { ...pick, shownAt: Date.now() }].slice(-MAX_HISTORY);
+      historyRef.current = next;
       setHistory(next);
       saveFactsHistory(next);
-      if (onHistoryUpdate) onHistoryUpdate(next);
+      reportRef.current(pick.id);
     };
 
-    if (!historyRef.current.length) tick();
+    const last = historyRef.current.at(-1);
+    if (last) reportRef.current(last.id);
+    else show();
 
-    const id = setInterval(tick, intervalMs);
-    return () => clearInterval(id);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [intervalMs, maxHistory]);
+    const timer = setInterval(show, INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, []);
+
+  const lastFact = history.at(-1);
 
   return (
-    <div className="quiz-facts" style={{ display: 'flex', alignItems: 'flex-start', gap: 16, width: '100%', justifyContent: 'space-between' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, minWidth: 0, flex: 1 }}>
-        <div style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Ciekawostka:</div>
-        <div style={{ color: 'var(--text)', wordBreak: 'break-word', lineHeight: 1.4 }}>{lastFact ? lastFact.fact : 'Brak ciekawostek'}</div>
-      </div>
+    <div className="quiz-facts">
+      <div className="quiz-facts-label">Ciekawostka:</div>
+      <div className="quiz-facts-text">{lastFact ? lastFact.fact : 'Brak ciekawostek'}</div>
     </div>
   );
-};
-
-QuizFacts.propTypes = {
-  onHistoryUpdate: PropTypes.func,
-  intervalMs: PropTypes.number,
-  maxHistory: PropTypes.number,
 };
 
 export default QuizFacts;
