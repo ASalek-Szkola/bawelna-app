@@ -36,7 +36,7 @@
 }
 .tower-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); z-index: 50; }
 .tower-card.selected { box-shadow: 0 0 18px var(--accent); border-color: var(--accent); }
-.tower-card .cost-badge { position: absolute; right: 10px; top: 10px; background: var(--accent); color: #fff; padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+.tower-card .cost-badge { position: absolute; right: 10px; top: 10px; background: var(--accent); color: var(--accent-fg); padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
 .tower-card-image { width: 64px; height: 64px; object-fit: contain; max-width: 100%; }
 .tower-name { font-weight: 700; text-align: center; }
 .tower-stats { font-size: 13px; color: var(--text-muted); }

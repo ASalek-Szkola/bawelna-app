@@ -79,7 +79,9 @@
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .speed-btn:hover {
@@ -95,7 +97,7 @@
 
 .speed-btn.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
   border-color: var(--accent);
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);

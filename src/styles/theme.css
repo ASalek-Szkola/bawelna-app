@@ -24,7 +24,10 @@
   --button-text: var(--text);
   --button-border: transparent;
   --button-selected-bg: var(--accent);
-  --button-selected-text: #fff;
+  --button-selected-text: var(--accent-fg);
+  /* Text on an accent background. */
+  --accent-fg: #ffffff;
+  --toggle-off-bg: rgba(0,0,0,0.18);
   --btn-bg: var(--button-bg);
   --btn-text: var(--button-text);
   --accent-color: var(--accent);
@@ -97,6 +100,11 @@
   /* Variables defined as var(--text) on :root resolve there, so they must be
      repeated here or they keep the light theme's dark text. */
   --modal-text: var(--text);
+  --button-selected-bg: var(--accent);
+  --button-selected-text: var(--accent-fg);
+  --accent-fg: #1a1a1a;
+  --border-ui: rgba(255,255,255,0.1);
+  --toggle-off-bg: rgba(255,255,255,0.22);
   --button-bg: #333333;
   --button-text: var(--text);
   --bg-hover: #333333;

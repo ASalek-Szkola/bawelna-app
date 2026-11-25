@@ -68,6 +68,20 @@ const WaveManager = () => {
   );
 };
 
+// Icons instead of ⏸/▶ glyphs, which render thin and in different fonts per system.
+const PauseIcon = () => (
+  <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true">
+    <rect x="2" y="1.5" width="3" height="9" rx="0.5" />
+    <rect x="7" y="1.5" width="3" height="9" rx="0.5" />
+  </svg>
+);
+
+const PlayIcon = () => (
+  <svg viewBox="0 0 12 12" width="11" height="12" fill="currentColor" aria-hidden="true">
+    <path d="M2.5 1.5v9l8-4.5z" />
+  </svg>
+);
+
 /** Start button and speed controls. Kept apart so they sit in a fixed spot. */
 export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
   const { state, gameSpeed, isPaused, actions } = useGameContext();
@@ -84,7 +98,7 @@ export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
       </button>
 
       <div className="speed-controls speed-controls--below">
-        <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza">⏸</button>
+        <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza"><PauseIcon /></button>
         {[1, 2, 3].map((speed) => (
           <button
             key={speed}
@@ -93,7 +107,7 @@ export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
             title={`Prędkość ×${speed}`}
             aria-label={`Prędkość ×${speed}`}
           >
-            {'▶'.repeat(speed)}
+            {Array.from({ length: speed }, (_, i) => <PlayIcon key={i} />)}
           </button>
         ))}
       </div>

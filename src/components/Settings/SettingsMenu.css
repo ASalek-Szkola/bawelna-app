@@ -285,7 +285,7 @@
   height: 28px;
   border-radius: 14px;
   border: none;
-  background: var(--border-ui);
+  background: var(--toggle-off-bg);
   cursor: pointer;
   padding: 0;
   transition: background 0.25s ease, box-shadow 0.25s ease;
