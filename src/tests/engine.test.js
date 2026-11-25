@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createWaveState, step, isWaveCleared, applyNuke } from '../engine/step';
+import { createWaveState, step, isWaveCleared, applyNuke, KILL_EFFECT_MS } from '../engine/step';
 import { TOWER_SIZE, TICK_MS } from '../config/gameConstants';
 import realTowerConfig from '../config/towerConfig.json';
 import realEnemyConfig from '../config/enemyConfig.json';
@@ -49,6 +49,16 @@ function run(state, totalMs, dtMs, ctx) {
 }
 
 describe('engine step', () => {
+  it('remembers where each tower shot and where kills happened, then forgets the kills', () => {
+    const ctx = { path: straightPath, towers: [towerAt('t1', 'gun', 100, 0)], towerConfig, enemyConfig };
+    const first = step(stateWith([enemyAt(1, 'fragile', 120)]), TICK_MS, ctx).state;
+    expect(first.lastShots.t1).toMatchObject({ time: TICK_MS, x: 120, y: 0 });
+    expect(first.recentKills).toEqual([{ id: 1, x: 120, y: 0, reward: 4, time: TICK_MS }]);
+
+    const later = run(first, KILL_EFFECT_MS + TICK_MS, TICK_MS, ctx).state;
+    expect(later.recentKills).toEqual([]);
+  });
+
   it('walks an enemy along the whole path and charges escape damage exactly once', () => {
     const path = [{ x: 0, y: 0 }, { x: 50, y: 0 }, { x: 50, y: 50 }];
     const start = createWaveState({ enemies: [{ type: 'walker', count: 1 }] }, enemyConfig);

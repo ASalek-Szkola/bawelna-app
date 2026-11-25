@@ -11,7 +11,7 @@ import '../../styles/GameBoard.css';
 
 // These two layers are the only parts of the board that update every frame.
 const TowerLayer = ({ towers, isPlacing, altGraphics, onSelect, onContextSelect }) => {
-  const { lastShotAt } = useSnapshot();
+  const { lastShots } = useSnapshot();
   return towers.map((tower) => (
     <Tower
       key={tower.id}
@@ -20,13 +20,46 @@ const TowerLayer = ({ towers, isPlacing, altGraphics, onSelect, onContextSelect 
       y={tower.y}
       type={tower.type}
       level={tower.level}
-      shotAt={lastShotAt[tower.id]}
+      shotAt={lastShots[tower.id]?.time}
       onSelect={onSelect}
       onContextSelect={onContextSelect}
       isPlacingNewTower={isPlacing}
       altGraphics={altGraphics}
     />
   ));
+};
+
+// Shots stay drawn this long in simulated time; the CSS animation fades them sooner.
+const SHOT_EFFECT_MS = 150;
+
+/** Shot lines from towers to their targets, and the coins each kill paid. */
+const EffectsLayer = ({ towers, width, height }) => {
+  const { lastShots, recentKills, time } = useSnapshot();
+  return (
+    <>
+      <svg className="effects-layer" width={width} height={height} aria-hidden="true">
+        {towers.map((tower) => {
+          const shot = lastShots[tower.id];
+          if (!shot || time - shot.time > SHOT_EFFECT_MS) return null;
+          return (
+            <line
+              key={`${tower.id}-${shot.time}`}
+              className={`shot-line shot-line--${tower.type}`}
+              x1={tower.x + TOWER_SIZE / 2}
+              y1={tower.y + TOWER_SIZE / 2}
+              x2={shot.x}
+              y2={shot.y}
+            />
+          );
+        })}
+      </svg>
+      {recentKills.map((kill) => kill.reward > 0 && (
+        <span key={kill.id} className="kill-reward" style={{ left: kill.x, top: kill.y }} aria-hidden="true">
+          +{kill.reward}
+        </span>
+      ))}
+    </>
+  );
 };
 
 const EnemyLayer = () => {
@@ -134,6 +167,8 @@ const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
       />
 
       <EnemyLayer />
+
+      <EffectsLayer towers={towers} width={mapData.board.width} height={mapData.board.height} />
 
       {/* Tower placement preview — positioned via direct DOM manipulation, not state */}
       {previewData && (

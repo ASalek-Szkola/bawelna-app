@@ -9,7 +9,7 @@ import { isPointOnPath, isOverlappingTower } from '../utils/pathUtils';
 import towerConfig from '../config/towerConfig.json';
 import enemyConfig from '../config/enemyConfig.json';
 
-const EMPTY_SNAPSHOT = Object.freeze({ enemies: [], remaining: 0, total: 0, lastShotAt: {}, clock: 0 });
+const EMPTY_SNAPSHOT = Object.freeze({ enemies: [], remaining: 0, total: 0, lastShots: {}, recentKills: [], time: 0, clock: 0 });
 
 function snapshotOf(engine, clock) {
   if (!engine) return { ...EMPTY_SNAPSHOT, clock };
@@ -18,7 +18,9 @@ function snapshotOf(engine, clock) {
     enemies: engine.enemies,
     remaining: engine.enemies.length + engine.spawnQueue.length,
     total: engine.totalInWave,
-    lastShotAt: engine.lastShotAt,
+    lastShots: engine.lastShots,
+    recentKills: engine.recentKills,
+    time: engine.time,
   };
 }
 

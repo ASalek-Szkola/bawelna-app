@@ -13,6 +13,8 @@ import {
 } from '../config/gameConstants.js';
 
 const SPEED_UNIT_MS = 100;
+/** How long a kill stays in recentKills, in simulated ms. */
+export const KILL_EFFECT_MS = 1500;
 
 /** Build the engine state for a wave from generator output. */
 export function createWaveState(waveData, enemyConfig) {
@@ -35,7 +37,8 @@ export function createWaveState(waveData, enemyConfig) {
     spawnInterval: getSpawnInterval(spawnQueue.length),
     spawnTimer: 0,
     towerRuntime: {},
-    lastShotAt: {},
+    lastShots: {},
+    recentKills: [],
   };
 }
 
@@ -107,7 +110,7 @@ export function step(state, dtMs, { path, towers = [], towerConfig, enemyConfig 
   const enemies = state.enemies.map((e) => ({ ...e }));
   const spawnQueue = state.spawnQueue.slice();
   const towerRuntime = { ...state.towerRuntime };
-  const lastShotAt = { ...state.lastShotAt };
+  const lastShots = { ...state.lastShots };
 
   // 1. Spawn on a timer, so slowing towers near the entrance do not delay the wave.
   let spawnTimer = state.spawnTimer - dtMs;
@@ -156,27 +159,31 @@ export function step(state, dtMs, { path, towers = [], towerConfig, enemyConfig 
       }
       fire(alive, target, levelData, towerConfig[tower.type].damageModifiers);
       cooldown += levelData.fireRate;
-      lastShotAt[tower.id] = time;
+      lastShots[tower.id] = { time, x: target.x, y: target.y };
       events.shots.push(tower.id);
     }
     towerRuntime[tower.id] = cooldown;
   }
 
-  // 4. Remove the dead and pay for each exactly once.
+  // 4. Remove the dead and pay for each exactly once. Recent kills are kept
+  //    briefly so the board can show where the coins came from.
+  const recentKills = (state.recentKills ?? []).filter((k) => time - k.time < KILL_EFFECT_MS);
   const survivors = [];
   for (const e of alive) {
     if (e.health > 0) {
       survivors.push(e);
       continue;
     }
-    events.killReward += enemyConfig[e.type]?.killReward ?? 0;
+    const reward = enemyConfig[e.type]?.killReward ?? 0;
+    events.killReward += reward;
+    recentKills.push({ id: e.id, x: e.x, y: e.y, reward, time });
     events.kills[e.type] = (events.kills[e.type] ?? 0) + 1;
     events.killCount += 1;
   }
   alive = survivors;
 
   return {
-    state: { ...state, time, enemies: alive, spawnQueue, spawnTimer, towerRuntime, lastShotAt },
+    state: { ...state, time, enemies: alive, spawnQueue, spawnTimer, towerRuntime, lastShots, recentKills },
     events,
   };
 }
