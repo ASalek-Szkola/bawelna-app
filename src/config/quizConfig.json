@@ -17,13 +17,13 @@
       "id": "cotton-domestication",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Cotton",
-      "question": "Z którego kontynentu, pod kątem historycznym, pochodzi uprawa bawełny?",
+      "question": "Gdzie zaczęto uprawiać bawełnę?",
       "options": [
-        "Wyłącznie z Azji (Indie)",
-        "Z Ameryki Północnej",
-        "Została udomowiona niezależnie w obu Amerykach, Indiach i Afryce"
+        "Wyłącznie w Azji (w Indiach)",
+        "W Ameryce Północnej",
+        "Niezależnie w kilku miejscach: w obu Amerykach, Indiach i Afryce"
       ],
-      "fact": "Fascynujący fakt: uprawa bawełny została udomowiona całkowicie niezależnie i o różnym czasie w kilku niespokrewnionych ze sobą regionach m.in. w dolinie Indusu, w starożytnym Peru, a także w Afryce!",
+      "fact": "Bawełnę udomowiono niezależnie w kilku miejscach świata: w dolinie Indusu, w Meksyku, w Peru oraz w Afryce lub na Półwyspie Arabskim.",
       "correctIndex": 2
     },
     {
@@ -36,7 +36,7 @@
         "1850 r. przez Thomasa Edisona",
         "1901 r. przez Henry'ego Forda"
       ],
-      "fact": "Odziarniarka bawełny wynaleziona w 1793 roku przyspieszyła oddzielanie włókien od nasion o 50 razy! Niestety spowodowało to drastyczny wręcz wzrost popytu na niewolniczą pracę, ponieważ sam plon trzeba było ręcznie zbierać.",
+      "fact": "Odziarniarka Eliego Whitneya z 1793 roku oddzielała włókna od nasion nawet 50 razy szybciej niż praca ręczna. Uprawa bawełny stała się bardzo opłacalna, więc plantatorzy zmuszali do ręcznego zbioru coraz więcej zniewolonych ludzi.",
       "correctIndex": 0
     },
     {
@@ -49,7 +49,7 @@
         "Ponad 2700 litrów",
         "Poniżej 50 litrów"
       ],
-      "fact": "Uprawa bawełny jest niezwykle wodożerna. Do wytworzenia jednej koszulki potrzeba około 2700 litrów wody, czyli tyle, ile dorosły człowiek, pijąc codziennie wodę, spożywa przez 3 lata!",
+      "fact": "Uprawa bawełny zużywa bardzo dużo wody. Na jedną koszulkę potrzeba około 2700 litrów, czyli tyle, ile jedna osoba wypija przez mniej więcej dwa i pół roku.",
       "correctIndex": 1
     },
     {
@@ -62,202 +62,202 @@
         "Prawie wyłącznie w kosmetykach samochodowych",
         "Wcale, roślina w całości jest niejadalna"
       ],
-      "fact": "Nasiona bawełny – po zneutralizowaniu toksycznego gossypolu dla ludzi – są tłoczone na relatywnie tani olej z wysokim punktem dymienia, często używany do smażenia frytek i w masowych przegryzkach.",
+      "fact": "Nasiona bawełny zawierają trujący gossypol, który usuwa się podczas rafinacji. Olej z nich jest tani i dobrze znosi wysoką temperaturę, dlatego często smaży się na nim frytki i chipsy.",
       "correctIndex": 0
     },
     {
       "id": "carter-woodson",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Carter_G._Woodson",
-      "question": "Kim był słynny amerykański badacz, nazywany \"Ojcem Czarnej Historii\" (tzw. Black History Month)?",
+      "question": "Kogo nazywa się „ojcem historii czarnoskórych Amerykanów” i twórcą obchodów, z których wyrósł Black History Month?",
       "options": [
         "Martin Luther King Jr.",
         "Carter G. Woodson",
         "Frederick Douglass"
       ],
-      "fact": "Carter G. Woodson, harwardzki historyk, w 1926 roku zainicjował Tydzień Historii Murzynów, który z biegiem dekad przekształcił się w celebrowany na świecie Black History Month, dając głos czarnoskórym badaczom.",
+      "fact": "Carter G. Woodson, historyk z doktoratem Harvardu, w 1926 roku zapoczątkował Negro History Week, czyli Tydzień Historii Czarnoskórych. W 1976 roku obchody rozszerzono do całego miesiąca, znanego dziś jako Black History Month.",
       "correctIndex": 1
     },
     {
       "id": "underground-railroad",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Underground_Railroad",
-      "question": "Jak nazywała się uformowana w XIX wieku najsłynniejsza sieć tajnych kryjówek do ucieczki z plantacji na wolną Północ?",
+      "question": "Jak nazywano XIX-wieczną sieć tajnych kryjówek, dzięki której zniewoleni ludzie uciekali z Południa na Północ?",
       "options": [
         "Freedom Trail (Szlak Wolności)",
         "Underground Railroad (Kolej Podziemna)",
         "The Midnight Express (Północny Ekspres)"
       ],
-      "fact": "Kolej Podziemna to tylko szyfr! Nie była fizycznym pociągiem. Bezpieczne domy nazywano stacjami, przewodników konduktorami, a ładunek uciekającymi w pocie czoła pasażerami.",
+      "fact": "Kolej Podziemna nie była prawdziwą koleją, tylko nazwą umowną. Kryjówki nazywano stacjami, przewodników konduktorami, a uciekinierów pasażerami.",
       "correctIndex": 1
     },
     {
       "id": "colored-cotton",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Cotton",
-      "question": "Jaki naturalny kolor ma najczęściej bawełna historycznych dzikich odmian rosnąca prosto z krzewu?",
+      "question": "Jakie kolory ma bawełna prosto z krzewu?",
       "options": [
-        "Od początku jest śnieżnobiała",
-        "Występuje też naturalnie jako kremowa, brązowa, a nawet zielonkawa",
-        "Zawsze jest intensywnie szara i bez zapachu"
+        "Zawsze jest śnieżnobiała",
+        "Bywa też kremowa, brązowa, a nawet zielonkawa",
+        "Zawsze jest szara"
       ],
-      "fact": "Choć biały kolor stał się powszechnym wymogiem by ułatwić masowe farbowanie w przemyśle odzieżowym, przed modyfikacjami powszechne były odmiany bawełny barwy brązowej (khaki) i oliwkowozielonej!",
+      "fact": "Bawełna naturalnie bywa kremowa, brązowa albo zielonkawa. Przemysł wybrał odmiany białe, bo najłatwiej farbować je na dowolny kolor.",
       "correctIndex": 1
     },
     {
       "id": "dred-scott",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Dred_Scott_v._Sandford",
-      "question": "Dred Scott w 1857 wytoczył przełomowy amerykański proces sądowy swojemu właścicielowi. O co on walczył?",
+      "question": "O co walczył w sądzie Dred Scott, którego sprawę Sąd Najwyższy USA rozstrzygnął w 1857 roku?",
       "options": [
-        "O sprawiedliwą zapłatę za przymusowy zbiór z wielu lat pracy",
-        "O prawowitą wolność własną i całej swojej rodziny",
-        "O prawo powrotu statkiem wstecz do Afryki"
+        "O zapłatę za lata przymusowej pracy",
+        "O wolność dla siebie i swojej rodziny",
+        "O prawo powrotu do Afryki"
       ],
-      "fact": "W kuriozalnym dla tych czasów procesie zniewolony Dred Scott argumentował, że sam fakt pobytu z \"panem\" przez 3 lata w \"wolnym stanie\" czyni go automatycznie wolnym. Przeprawa ta jednak, niestety z negatywnym skutkiem, zaostrzyła nastroje do wybuchu Wojny.",
+      "fact": "Scott twierdził, że lata spędzone z właścicielem na terenach, gdzie niewolnictwo było zakazane, uczyniły go wolnym. Przegrał: sąd orzekł, że czarnoskórzy nie mogą być obywatelami USA. Wyrok zaostrzył spory, które doprowadziły do wojny secesyjnej.",
       "correctIndex": 1
     },
     {
       "id": "denim",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Denim",
-      "question": "Z którego zakątka świata pochodzi zgrabne określenie \"Denim\", wytrzymała bawełniana odzież – znana masowo głównie jako dżinsy?",
+      "question": "Skąd pochodzi nazwa „denim”, czyli materiału, z którego szyje się dżinsy?",
       "options": [
-        "Od kopalni i pociągów Teksasu (USA)",
-        "Z nadmorskiej Genui we Włoszech, ale to w Nîmes we Francji uszyto 'Sarge de Nimes' pieszczotliwie nazywając the Denim",
-        "Z mroźnego Londynu, od fabryk dżinsowych"
+        "Od teksańskiego miasteczka Denim",
+        "Od francuskiego miasta Nîmes",
+        "Od londyńskiej fabryki tkanin"
       ],
-      "fact": "Słowo 'denim' de facto wywodzi się od miasteczka we Francji z którego kupowano materiał, mianowicie z Serge de Nîmes („serża z Nîmes”). Kolor niebieskowyblakły stał się popkulturą dopiero, gdy gorączka złota dotarła do USA w późnych rekreacjach robotniczych.",
+      "fact": "„Denim” to skrót od „serge de Nîmes”, czyli serży z Nîmes we Francji. Słowo „dżinsy” wywodzi się z kolei od Genui, skąd pochodziło inne mocne płótno.",
       "correctIndex": 1
     },
     {
       "id": "cotton-fiber",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Cotton",
-      "question": "Powszechnie przyjęto, że bawełna to włókno pochodzenia... jakiego konkretnie organu botanicznego?",
+      "question": "Z której części rośliny pochodzi włókno bawełny?",
       "options": [
-        "Z twardych liści okrywowych rośliny",
-        "Są to bardzo wyciągnięte korzenie powiewające na wietrze",
-        "Jest to owoc, a dokładnie okrywowe włókna wyrastające na nasionach."
+        "Z liści",
+        "Z korzeni",
+        "Z włosków rosnących na nasionach"
       ],
-      "fact": "Bawełna rosnąca w twardym i pękającym pąku jest z botanicznego punktu widzenia formą ewolucyjnej kłębistej łuski... To gąbczaste eteryczne włókno otaczające drobne nasionko po po rozkwitnięciu chroni samo nasiono i w skali natury pozwala mu podróżować na wietrze!",
+      "fact": "Włókna bawełny to wydłużone komórki okrywy nasion, ukryte w owocu zwanym torebką. Gdy torebka dojrzeje, pęka i odsłania puszysty kłębek włókien z nasionami w środku.",
       "correctIndex": 2
     },
     {
       "id": "cotton-production",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Cotton",
-      "question": "Jaki kraj produkuje współcześnie najwięcej gęstej bawełny i jednocześnie najwięcej na świecie z niej w swoich granicach konsumuje/przetwarza?",
+      "question": "Który kraj przerabia w przędzalniach najwięcej bawełny na świecie?",
       "options": [
         "Chiny",
         "Stany Zjednoczone",
         "Indie"
       ],
-      "fact": "Chiny oraz Indie trzymają miano dominujących potęg w królestwie bawełnianym, rocznie przędąc tysiące ton do masowej azjatyckiej maszynerii odzieżowej, przy czym Indie w roku 2022 o krok przejęły pałeczkę pod kątem samego plonu.",
+      "fact": "Chiny przerabiają najwięcej bawełny na świecie. W samej uprawie Chiny i Indie od lat wymieniają się pierwszym miejscem, a Stany Zjednoczone i Brazylia należą do największych eksporterów.",
       "correctIndex": 0
     },
     {
       "id": "great-migration",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Great_Migration_(African_American)",
-      "question": "Historyczny 'Wielki Ruch Z Północy', jakiego dokonało ok 6 milionów czarnoskórych ludzi po ewolucji rolnictwa, miał wpływ na upadek jakiego zjawiska?",
+      "question": "Dokąd przenosili się czarnoskórzy Amerykanie w czasie Wielkiej Migracji (ok. 1910–1970)?",
       "options": [
-        "Uwięzienie niewolników na plantacjach z racji rozwoju pociągów północnych",
-        "Przedłużające się zdominowanie rynku bawełny przez uprawy ręczne",
-        "Powstanie silnych jazzowych nurtów w Chicago i Detroit z racji opuszczenia rolniczego południa"
+        "Z miast Północy na plantacje Południa",
+        "Z powrotem do Afryki",
+        "Z wiejskiego Południa do miast Północy i Zachodu"
       ],
-      "fact": "Masywna i nieformalna migracja na północne, wielkie miejskie rynki w XIX i XX wieku drastycznie odwróciła środek ciężkości rolniczej dominacji. Dała też ogromny pop i nową duszę stającym na nogach rynkom pracowniczym w ośrodkach miłujących R&B, Soul oraz Blues!",
+      "fact": "Około 6 milionów osób wyjechało z Południa, uciekając przed segregacją, przemocą i biedą. Razem z nimi do Chicago, Detroit czy Nowego Jorku trafił blues, a w tych miastach rozwijały się jazz, R&B i soul.",
       "correctIndex": 2
     },
     {
       "id": "silk-vs-cotton",
       "topic": "cotton",
       "source": "https://en.wikipedia.org/wiki/Silk",
-      "question": "Zastanawiałeś się kiedyś dlaczego uważa się jedwab za ekskluzywniejszy od bawełny pod kątem wytrzymałości w rozciągających się napięciach?",
+      "question": "Czym różni się jedwab od bawełny?",
       "options": [
-        "Ze względu na mocno zbitą celulozę przewodu liściowego u bawełny",
-        "Związane to jest z obniżeniem wody – u jedwabiu odciągamy jej do poziomu 20%",
-        "Jedwab to wytrzymała przędza z wydzielin pająków i gąsienic jako ciągłe i mocniejsze włókno. Bawełna to roślina!"
+        "Oba włókna pochodzą z tej samej rośliny",
+        "Jedwab jest sztuczny, a bawełna naturalna",
+        "Jedwab to włókno zwierzęce z kokonów, a bawełna roślinne"
       ],
-      "fact": "Jedwab pochodzi z obśliniania przez maleήkie larwy! Natomiast naturalne włókna bawełniane to pasma o wiele lżejszej i o 50% gąbczastszej struktury, łatwo przepuszczające pot u człowieka - dlatego tak kochamy ubierać w nią się w słoneczne popołudnie.",
+      "fact": "Jedwab to białkowa nić, z której gąsienica jedwabnika buduje kokon. Bawełna to celuloza z włosków na nasionach rośliny, dlatego dobrze chłonie wilgoć i przepuszcza powietrze.",
       "correctIndex": 2
     },
     {
       "id": "thurgood-marshall",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Thurgood_Marshall",
-      "question": "Kto został mianowany pierwszym czarnoskórym mężem stanu do prestiżowego fotela w amerykańskim Sądzie Najwyższym?",
+      "question": "Kto był pierwszym czarnoskórym sędzią Sądu Najwyższego USA?",
       "options": [
         "Thurgood Marshall",
         "Clarence Thomas",
         "Hiram Revels"
       ],
-      "fact": "Genialny w retoryce sędzia Thurgood Marshall to legenda walki z prawną segregacją (znana sprawa delegalizacji segregacji w szkołach). Za owocną działalność i wstawiennictwo za ubogimi spędził ponad dwadzieścia lat aktywnie w ławach Sądu Najwyższego!",
+      "fact": "Thurgood Marshall jako adwokat wygrał sprawę Brown przeciwko Radzie Edukacji, która zakończyła legalną segregację w szkołach. W 1967 roku trafił do Sądu Najwyższego i orzekał w nim 24 lata.",
       "correctIndex": 0
     },
     {
       "id": "rosa-parks",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Montgomery_bus_boycott",
-      "question": "Pojedynczy gest oporu jakiej kobiety w autobusie w 1955 roku stał się iskrą, która rozpaliła na dobre Ruch Praw Obywatelskich w USA?",
+      "question": "Która kobieta w 1955 roku odmówiła ustąpienia miejsca w autobusie i dała tym początek bojkotowi w Montgomery?",
       "options": [
         "Harriet Tubman",
         "Rosa Parks",
         "Sojourner Truth"
       ],
-      "fact": "Gdy znużona po pracy Rosa Parks pewnego czwartku odmówiła ustąpienia miejsca białemu pasażerowi w miejskim autobusie w Montgomery, została krótko po tym aresztowana. Zdarzenie to doprowadziło do bezprecedensowego 381-dniowego bojkotu komunikacji przez czarnych obywateli, wymuszając historyczne dla miasta zniesienie segregacji pasażerów transportu.",
+      "fact": "1 grudnia 1955 roku Rosa Parks odmówiła ustąpienia miejsca białemu pasażerowi i została aresztowana. Czarnoskórzy mieszkańcy Montgomery bojkotowali potem miejskie autobusy przez 381 dni, aż sąd zakazał segregacji w komunikacji.",
       "correctIndex": 1
     },
     {
       "id": "mlk-nonviolence",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
-      "question": "W jaki sposób najsłynniejszy aktywista i pastor, Martin Luther King Jr., skutecznie i podziwianie prowadził swoją rewolucyjną walkę o równouprawnienie i lepsze jutro Afroamerykanów?",
+      "question": "Jakimi metodami Martin Luther King Jr. walczył o równe prawa dla czarnoskórych Amerykanów?",
       "options": [
-        "Poprzez wysoce rygorystyczne ale i pokojowe protesty i masowe obywatelskie nieposłuszeństwo",
-        "Poprzez zbrojne powstania w mniejszych przemysłowych miastach",
-        "Poprzez tworzenie alternatywnych rad politycznych na oddzielnych terytoriach"
+        "Pokojowymi protestami i obywatelskim nieposłuszeństwem",
+        "Zbrojnymi powstaniami",
+        "Tworzeniem osobnego państwa"
       ],
-      "fact": "Inspirowany naukami Mahatmy Gandhiego, Martin Luther King autentycznie wierzył, że tylko stanowcza \"non-violence\" (nieagresja i wytrwała praca) może udowodnić moralną wyższość i złamać od wewnątrz szkodliwy ustrojowo-rasistowski system.",
+      "fact": "Martin Luther King Jr. inspirował się Mahatmą Gandhim. Organizował marsze, bojkoty i protesty bez użycia przemocy, a w 1964 roku otrzymał Pokojową Nagrodę Nobla.",
       "correctIndex": 0
     },
     {
       "id": "harriet-tubman",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Harriet_Tubman",
-      "question": "Niezwykle bohaterska uciekinierka z plantacji, Harriet Tubman, odbyła kilkanaście śmiertelnie niebezpiecznych i trudnych misji z powrotem na gnębiące Południe. W jakim celu ryzykowała swoim życiem o powrót tam?",
+      "question": "Po co Harriet Tubman po ucieczce z niewoli wielokrotnie wracała na Południe?",
       "options": [
-        "Poufnej zemsty na bogatych politykach Południa",
-        "Wyprowadzenia, po osłoną nocy, na wolność ponad 70 innych niewolników",
-        "Zdobycia w ukryciu map tras konfederackich by zniszczyć stacje metra"
+        "Żeby zemścić się na plantatorach",
+        "Żeby wyprowadzić na wolność innych zniewolonych ludzi",
+        "Żeby wykraść mapy armii Konfederacji"
       ],
-      "fact": "Harriet Tubman z powodu swoich perfekcyjnych, brawurowych misji dla potajemnej sieci \"Kolei Podziemnej\" – otrzymała zaszczytny biblijny przydomek \"Mojżesz swoich braci\". Była tak przydatna, że pracowała później także jako uzbrojony szpieg i zwiadowca dla potężnej armii Unii!",
+      "fact": "Harriet Tubman odbyła około 13 wypraw i wyprowadziła na wolność około 70 osób. Nazywano ją „Mojżeszem” swojego ludu. W czasie wojny secesyjnej była zwiadowczynią i szpiegiem armii Unii.",
       "correctIndex": 1
     },
     {
       "id": "brown-v-board",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education",
-      "question": "Słynną decyzją Sądu Najwyższego USA rządom wszystkich oburzonych wschodnich i południowych stanów w 1954 nakazano pilnie zlikwidować krzywdzący i rygorystyczny dyskryminujący zabytek. Co nakazano zdelegalizować w pierwszej kolejności?",
+      "question": "Czego zakazał Sąd Najwyższy USA w 1954 roku w sprawie Brown przeciwko Radzie Edukacji?",
       "options": [
-        "Tradycyjną i chłodną w odbiorze segregację rasową w zrównanym dostępie do sal szkolnych w nowo budowanych szkołach",
-        "Męczące, przymusowe prace na farmach za małe obywatelskie zadłużenia państwowe",
-        "Ostatnie już rygory stanowe zakazujące pod surową karą zawierania państwowych małżeństw międzyrasowych we wszystkich urzędach na południu"
+        "Segregacji rasowej w szkołach publicznych",
+        "Pracy przymusowej za długi",
+        "Zakazu małżeństw międzyrasowych"
       ],
-      "fact": "W historycznej, przełomowej sprawie „Brown vs. Rada Edukacji”, sąd USA odrzucił pożerającą do tamtej pory życie Afroamerykanów starą doktrynę \"oddzielni i w efekcie zawsze nierówni\". Postanowiono natychmiast zmieszać społeczeństwa, łącząc ławki oraz dostęp dzieci każdej rasy do porządnej amereykańskiej domeny oświatowej!",
+      "fact": "Sąd jednogłośnie uznał, że osobne szkoły dla czarnych i białych dzieci są z natury nierówne, i odrzucił zasadę „oddzielni, ale równi” z 1896 roku. Wprowadzanie wyroku w życie trwało jednak wiele lat.",
       "correctIndex": 0
     },
     {
       "id": "i-have-a-dream",
       "topic": "history",
       "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
-      "question": "Kultowy już do dziś cytat rzeki ludzkich obietnic: \"Znam dobrze ten trud... I Have a Dream! Oby moje czworo dzieci żyło kiedś tam w narodzie wolnym tak by osądzano je za to, kim są pod sercem, a nie za kolor ich skóry.\", padł w ikonicznym w historii obrony praw mniejszości przemówieniu. Przez kogo mianowicie pod Pomnikiem Lincolna z 1963 został wypowiedziany?",
+      "question": "Kto wygłosił przemówienie „I Have a Dream” („Mam marzenie”) pod Pomnikiem Lincolna w 1963 roku?",
       "options": [
-        "Długu wyczekujący swej amnestii bojownik Malcolm X żarliwie przemówił tak na połączonym i otwartym zjednoczeniu muzułmanów z czarnymi amerykanami",
-        "Spokojna ale stanowczo wyrażająca się w swym buncie Rosa Parks tuż po swoim ostatecznym wyjściu na wolność",
-        "Porażający charyzmą pastor Martin Luther King Jr w czasie finałowych dni wiecu - wielkiego Marszu Nadziei na Waszyngton o zjednoczenie pracy z godnością!"
+        "Malcolm X",
+        "Rosa Parks",
+        "Martin Luther King Jr."
       ],
-      "fact": "Tak potępianie dające nadzieję we wzniosłej wręcz tonacji historycznej improwizowane przemówienie Martina Luthera zaistniało w samym sercu Waszyngtonu przed liczącą 250 tysięcy ludzi masą wiernych, co było jednym z ostatnich impulsów nakazujących w Kongresie Amerykańskim przepchnąć niezwłocznie \"Akt o Prawach Obywatelskich\"!",
+      "fact": "Martin Luther King Jr. wygłosił je 28 sierpnia 1963 roku podczas Marszu na Waszyngton przed około 250 tysiącami ludzi. Część słynnego fragmentu improwizował. Rok później Kongres uchwalił ustawę o prawach obywatelskich.",
       "correctIndex": 2
     }
   ]
