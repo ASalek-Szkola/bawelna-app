@@ -14,6 +14,7 @@ import QuizSummary from "./components/Quiz/QuizSummary";
 import SettingsMenu from "./components/Settings/SettingsMenu";
 import GameOverOverlay from "./components/HUD/GameOverOverlay";
 import Toast from "./components/common/Toast";
+import Tutorial from "./components/HUD/Tutorial";
 import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
 import { FINAL_WAVE } from "./config/gameConstants";
@@ -105,6 +106,7 @@ const App = () => {
         <main className="center-panel">
           <div className="center-inner">
             <div className="center-board-area" ref={boardAreaRef}>
+              <Tutorial />
               <div
                 className="game-board-wrapper"
                 style={{

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   ROOT_KEY, STORAGE_VERSION, load, save, loadSettings, saveSettings, DEFAULT_SETTINGS,
-  loadBestWaves, recordBestWave,
+  loadBestWaves, recordBestWave, loadTutorialDone, saveTutorialDone,
 } from '../utils/storage';
 import { loadFactsHistory, saveFactsHistory } from '../utils/factsHistory';
 
@@ -93,5 +93,15 @@ describe('facts history', () => {
     saveFactsHistory(history, storage);
     expect(loadFactsHistory(storage)).toEqual(history);
     expect('quizFactsHistory' in storage.store).toBe(false);
+  });
+});
+
+describe('tutorial flag', () => {
+  it('defaults to not done, ignores junk and remembers completion', () => {
+    expect(loadTutorialDone(memoryStorage())).toBe(false);
+    expect(loadTutorialDone(withRoot({ version: STORAGE_VERSION, tutorialDone: 'yes' }))).toBe(false);
+    const storage = memoryStorage();
+    saveTutorialDone(true, storage);
+    expect(loadTutorialDone(storage)).toBe(true);
   });
 });

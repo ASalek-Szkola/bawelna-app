@@ -1,0 +1,40 @@
+.tutorial {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(640px, 90%);
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-ui);
+  background: var(--modal-bg);
+  color: var(--text);
+  box-shadow: var(--panel-shadow);
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: auto;
+}
+.tutorial-step {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tutorial-skip {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--border-ui);
+  color: var(--text-muted);
+}
+.tutorial-skip:hover { color: var(--text); }

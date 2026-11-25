@@ -100,3 +100,13 @@ export function recordBestWave(mapId, difficulty, wave, storage) {
   save('bestWaves', next, storage);
   return next;
 }
+
+// ---------- tutorial ----------
+
+export function loadTutorialDone(storage) {
+  return load('tutorialDone', (v) => typeof v === 'boolean', false, storage);
+}
+
+export function saveTutorialDone(done, storage) {
+  save('tutorialDone', done, storage);
+}
