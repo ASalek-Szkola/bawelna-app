@@ -3,6 +3,7 @@ import { useGameContext } from '../../context/gameContext';
 import GameImage from '../common/GameImage';
 import CoinIcon from '../common/CoinIcon';
 import { towerStatRows, damageModifierLines } from '../../utils/towerStats';
+import { HOTKEY_HELP } from '../../hooks/useHotkeys';
 import '../../styles/TowerShop.css';
 
 const TowerShop = ({ altGraphics = false }) => {
@@ -13,7 +14,7 @@ const TowerShop = ({ altGraphics = false }) => {
     <div className="tower-shop panel">
       <h3>Sklep wieżyczek</h3>
       <div className="tower-shop-grid">
-        {Object.entries(towerConfig).map(([type, data]) => {
+        {Object.entries(towerConfig).map(([type, data], index) => {
           const level1 = data.levels[0];
           const affordable = money >= level1.cost;
           const isSelected = selectedType === type;
@@ -24,12 +25,13 @@ const TowerShop = ({ altGraphics = false }) => {
               key={type}
               role="button"
               tabIndex={0}
-              aria-label={`Wybierz: ${data.name}. Koszt ${level1.cost} monet.`}
+              aria-label={`Wybierz: ${data.name}. Koszt ${level1.cost} monet. Klawisz ${index + 1}.`}
               aria-disabled={!affordable}
               className={`tower-card ${isSelected ? 'selected' : ''} ${!affordable ? 'disabled' : ''}`}
               onClick={select}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } }}
             >
+              <kbd className="hotkey-badge" aria-hidden="true">{index + 1}</kbd>
               <div className="cost-badge">{level1.cost} <CoinIcon size={12} /></div>
               <GameImage
                 src={data.image}
@@ -56,6 +58,14 @@ const TowerShop = ({ altGraphics = false }) => {
       <p className="shop-instructions">
         Wybierz wieżyczkę, a następnie kliknij planszę, aby ją postawić (nie można na ścieżce).
       </p>
+      <dl className="hotkey-help">
+        {HOTKEY_HELP.map(([key, label]) => (
+          <div key={key}>
+            <dt><kbd>{key}</kbd></dt>
+            <dd>{label}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 };

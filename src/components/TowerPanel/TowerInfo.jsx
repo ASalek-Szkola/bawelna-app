@@ -57,11 +57,11 @@ const TowerInfo = () => {
 
       <div className="tower-box tower-actions">
         {next && (
-          <button className="tower-btn" onClick={() => actions.upgradeTower(id)} disabled={state.money < next.cost}>
+          <button className="tower-btn" onClick={() => actions.upgradeTower(id)} disabled={state.money < next.cost} title="Klawisz U">
             Ulepsz ({next.cost} <CoinIcon />)
           </button>
         )}
-        <button className="tower-btn" onClick={() => actions.sellTower(id)}>
+        <button className="tower-btn" onClick={() => actions.sellTower(id)} title="Klawisz S">
           Sprzedaj ({getSellValue(selectedTower)} <CoinIcon />)
         </button>
         {shoots && (

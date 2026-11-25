@@ -93,12 +93,12 @@ export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
 
   return (
     <div className="panel wave-section actions-section">
-      <button className="primary-btn" onClick={actions.startWave} disabled={phase !== PHASE.BUILD}>
+      <button className="primary-btn" onClick={actions.startWave} disabled={phase !== PHASE.BUILD} title="Spacja">
         {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
       </button>
 
       <div className="speed-controls speed-controls--below">
-        <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza"><PauseIcon /></button>
+        <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza (P)" aria-label="Pauza"><PauseIcon /></button>
         {[1, 2, 3].map((speed) => (
           <button
             key={speed}

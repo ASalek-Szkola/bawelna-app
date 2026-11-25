@@ -53,3 +53,19 @@
 .tower-card .tooltip { display: none; position: absolute; left: 50%; top: 105%; transform: translateX(-50%); min-width: 160px; padding: 10px; background: var(--shop-item-bg); color: var(--shop-item-text); border: 1px solid var(--border-ui); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 120; }
 .tower-card:hover .tooltip { display: block; }
 .tower-card.disabled { opacity: 0.6; pointer-events: none; }
+.tower-card .hotkey-badge { position: absolute; left: 10px; top: 10px; }
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-ui);
+  border-bottom-width: 2px;
+  background: var(--bg-app);
+  color: var(--text-muted);
+  font: 600 11px/16px ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-align: center;
+}
+.hotkey-help { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; color: var(--text-muted); }
+.hotkey-help > div { display: flex; align-items: center; gap: 6px; }
+.hotkey-help dt, .hotkey-help dd { margin: 0; }

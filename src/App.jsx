@@ -20,6 +20,7 @@ import { FINAL_WAVE } from "./config/gameConstants";
 import { PHASE } from "./engine/gameReducer";
 import useBoardScaling from "./hooks/useBoardScaling";
 import useGame from "./hooks/useGame";
+import useHotkeys from "./hooks/useHotkeys";
 
 const App = () => {
   const { settings, updateSettings, theme, themeFollowsSystem } = useSettings();
@@ -48,17 +49,7 @@ const App = () => {
     return mapId === currentMapData.id && diff === difficulty ? Math.max(stored, wavesCleared) : stored;
   };
 
-  // Escape closes the settings, or else drops the tower or shop selection.
-  const { cancelSelection } = actions;
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key !== "Escape") return;
-      if (isSettingsOpen) setIsSettingsOpen(false);
-      else cancelSelection();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isSettingsOpen, cancelSelection]);
+  useHotkeys(game, { settingsOpen: isSettingsOpen, closeSettings: () => setIsSettingsOpen(false) });
 
   const hasProgress = state.wave > 1 || state.towers.length > 0;
 
