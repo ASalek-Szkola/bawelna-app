@@ -41,70 +41,76 @@ const WaveProgress = () => {
   );
 };
 
-const WaveManager = ({ autoStartNextWave, onAutoStartChange }) => {
-  const { state, waveData, nextWaveData, gameSpeed, isPaused, actions } = useGameContext();
+const WaveManager = () => {
+  const { state, waveData, nextWaveData } = useGameContext();
   const { wave, phase } = state;
   const waveActive = phase === PHASE.WAVE;
-  const gameOver = phase === PHASE.GAME_OVER || phase === PHASE.VICTORY;
   const farmIncome = getFarmIncome(state);
-  const onStartWave = actions.startWave;
-  const onPauseToggle = actions.togglePause;
-  const onGameSpeedChange = actions.setGameSpeed;
 
   if (!waveData) return <div className="wave-manager panel">Brak danych fali</div>;
 
   const totalReward = waveData.reward + farmIncome;
 
   return (
-    <>
-      <div className="panel wave-section top-section">
-        <h3 className="wave-title">Fala {wave}{wave <= FINAL_WAVE ? ` / ${FINAL_WAVE}` : ''}</h3>
+    <div className="panel wave-section top-section">
+      <h3 className="wave-title">Fala {wave}{wave <= FINAL_WAVE ? ` / ${FINAL_WAVE}` : ''}</h3>
 
-        <WaveProgress />
+      <WaveProgress />
 
-        <WaveComposition label={waveActive ? 'W tej fali:' : 'Ta fala:'} waveData={waveData} />
-        <WaveComposition label="Następna:" waveData={nextWaveData} secondary />
+      <WaveComposition label={waveActive ? 'W tej fali:' : 'Ta fala:'} waveData={waveData} />
+      <WaveComposition label="Następna:" waveData={nextWaveData} secondary />
 
-        <div className="wave-reward">
-          <div className="reward-label">Nagroda (Baza + Farmy)</div>
-          <div className="reward-value"><strong>{totalReward}</strong></div>
-        </div>
+      <div className="wave-reward">
+        <div className="reward-label">Nagroda (Baza + Farmy)</div>
+        <div className="reward-value"><strong>{totalReward}</strong></div>
       </div>
+    </div>
+  );
+};
 
-      <div className="panel wave-section actions-section">
-        <button className="primary-btn" onClick={onStartWave} disabled={phase !== PHASE.BUILD}>
-          {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
-        </button>
+/** Start button and speed controls. Kept apart so they sit in a fixed spot. */
+export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
+  const { state, gameSpeed, isPaused, actions } = useGameContext();
+  const { phase } = state;
+  const waveActive = phase === PHASE.WAVE;
+  const gameOver = phase === PHASE.GAME_OVER || phase === PHASE.VICTORY;
+  const onPauseToggle = actions.togglePause;
+  const onGameSpeedChange = actions.setGameSpeed;
 
-        <div className="speed-controls speed-controls--below">
-          <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza">⏸</button>
-          {[1, 2, 3].map((speed) => (
-            <button
-              key={speed}
-              className={`speed-btn ${gameSpeed === speed && !isPaused ? 'active' : ''}`}
-              onClick={() => { onGameSpeedChange(speed); if (isPaused) onPauseToggle(); }}
-              title={`Prędkość ×${speed}`}
-              aria-label={`Prędkość ×${speed}`}
-            >
-              {'▶'.repeat(speed)}
-            </button>
-          ))}
-        </div>
+  return (
+    <div className="panel wave-section actions-section">
+      <button className="primary-btn" onClick={actions.startWave} disabled={phase !== PHASE.BUILD}>
+        {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
+      </button>
 
-        <div className="auto-start-row">
-          <label htmlFor="auto-start-toggle">Automatyczny start fal</label>
+      <div className="speed-controls speed-controls--below">
+        <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza" aria-label="Pauza">⏸</button>
+        {[1, 2, 3].map((speed) => (
           <button
-            id="auto-start-toggle"
-            role="switch"
-            aria-checked={autoStartNextWave}
-            className={`pill-toggle ${autoStartNextWave ? 'pill-toggle--on' : ''}`}
-            onClick={() => onAutoStartChange(!autoStartNextWave)}
+            key={speed}
+            className={`speed-btn ${gameSpeed === speed && !isPaused ? 'active' : ''}`}
+            onClick={() => { onGameSpeedChange(speed); if (isPaused) onPauseToggle(); }}
+            title={`Prędkość ×${speed}`}
+            aria-label={`Prędkość ×${speed}`}
           >
-            <span className="pill-toggle__thumb" />
+            {'▶'.repeat(speed)}
           </button>
-        </div>
+        ))}
       </div>
-    </>
+
+      <div className="auto-start-row">
+        <label htmlFor="auto-start-toggle">Automatyczny start fal</label>
+        <button
+          id="auto-start-toggle"
+          role="switch"
+          aria-checked={autoStartNextWave}
+          className={`pill-toggle ${autoStartNextWave ? 'pill-toggle--on' : ''}`}
+          onClick={() => onAutoStartChange(!autoStartNextWave)}
+        >
+          <span className="pill-toggle__thumb" />
+        </button>
+      </div>
+    </div>
   );
 };
 

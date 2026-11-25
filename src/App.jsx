@@ -5,7 +5,7 @@ import { loadBestWaves, recordBestWave, bestWaveKey } from "./utils/storage";
 import GameInfo from "./components/HUD/GameInfo";
 import GameBoard from "./components/Board/GameBoard";
 import TowerInfo from "./components/TowerPanel/TowerInfo";
-import WaveManager from "./components/HUD/WaveManager";
+import WaveManager, { WaveControls } from "./components/HUD/WaveManager";
 import TowerShop from "./components/TowerPanel/TowerShop";
 import "./styles/layout.css";
 import Quiz from "./components/Quiz/Quiz";
@@ -75,7 +75,10 @@ const App = () => {
             <GameInfo />
           </div>
           <div className="panel-section">
-            <WaveManager
+            <WaveManager />
+          </div>
+          <div className="wave-controls-slot">
+            <WaveControls
               autoStartNextWave={autoStart}
               onAutoStartChange={(value) => updateSettings({ autoStart: value })}
             />

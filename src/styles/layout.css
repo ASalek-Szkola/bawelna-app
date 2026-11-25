@@ -62,8 +62,11 @@
 
 .bottom-ticker { position: relative; margin-top: auto; margin-bottom: 20px; width: 100%; max-width: 1000px; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); box-shadow: 0 8px 30px rgba(0,0,0,0.18); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; font-size: 14px; }
 
+/* Pinned to the bottom so the start button never moves when rows above appear. */
+.wave-controls-slot { margin-top: auto; padding-top: 10px; }
+
 .sidebar-footer {
-  margin-top: auto;
+  margin-top: 10px;
   display: flex;
   justify-content: center;
   padding: 10px 0 0 0;
@@ -109,6 +112,7 @@
   .app { flex-direction: column; overflow-y: auto; height: auto; min-height: 100vh; }
   .left-panel { flex: none; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 16px; }
   .left-panel > .panel-section { flex: 1; min-width: 250px; margin-bottom: 0; }
+  .wave-controls-slot { flex: 1; min-width: 250px; margin-top: 0; padding-top: 0; }
   .sidebar-footer { width: 100%; margin-top: 0; }
   .center-panel { flex: none; width: 100%; height: auto; padding: 16px; overflow: visible; }
   .right-panel { flex: none; width: 100%; height: auto; overflow: visible; padding: 16px; }
