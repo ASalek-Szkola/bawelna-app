@@ -51,6 +51,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   altGraphics: false,
   quizEnabled: true,
   autoStart: false,
+  sound: true,
 });
 
 const SETTING_VALIDATORS = {
@@ -60,6 +61,7 @@ const SETTING_VALIDATORS = {
   altGraphics: (v) => typeof v === 'boolean',
   quizEnabled: (v) => typeof v === 'boolean',
   autoStart: (v) => typeof v === 'boolean',
+  sound: (v) => typeof v === 'boolean',
 };
 
 /** Field by field, so one bad value does not throw away the rest. */

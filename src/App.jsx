@@ -23,10 +23,11 @@ import { PHASE } from "./engine/gameReducer";
 import useBoardScaling from "./hooks/useBoardScaling";
 import useGame from "./hooks/useGame";
 import useHotkeys from "./hooks/useHotkeys";
+import useSoundEffects from "./hooks/useSoundEffects";
 
 const App = () => {
   const { settings, updateSettings, theme, themeFollowsSystem } = useSettings();
-  const { difficulty, altGraphics, quizEnabled, autoStart } = settings;
+  const { difficulty, altGraphics, quizEnabled, autoStart, sound } = settings;
 
   const currentMapData = useMemo(
     () => mapsConfig.find((m) => m.id === settings.mapId) || mapsConfig[0],
@@ -51,6 +52,8 @@ const App = () => {
     const stored = storedBest[bestWaveKey(mapId, diff)] ?? 0;
     return mapId === currentMapData.id && diff === difficulty ? Math.max(stored, wavesCleared) : stored;
   };
+
+  useSoundEffects(game, sound);
 
   useHotkeys(game, {
     settingsOpen: isSettingsOpen || isFactsOpen,
@@ -84,9 +87,30 @@ const App = () => {
       <div className={`app ${theme === "dark" ? "dark-theme" : "light-theme"}`}>
         <aside className="left-panel panel">
           <div className="left-panel-header">
-            <h3 className="game-info-title">Informacje o grze</h3>
+            <h3 className="game-info-title">Stan gry</h3>
             <button
               className="settings-btn header-btn--push"
+              onClick={() => updateSettings({ sound: !sound })}
+              title={sound ? "Wycisz dźwięk" : "Włącz dźwięk"}
+              aria-label="Dźwięk"
+              aria-pressed={sound}
+            >
+              {sound ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              )}
+            </button>
+            <button
+              className="settings-btn"
               onClick={() => setIsFactsOpen(true)}
               title="Ciekawostki"
               aria-label="Ciekawostki"
