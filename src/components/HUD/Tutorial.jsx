@@ -5,9 +5,9 @@ import { loadTutorialDone, saveTutorialDone } from '../../utils/storage';
 import '../../styles/Tutorial.css';
 
 const STEPS = [
-  'Wybierz wieżyczkę w sklepie po prawej (albo naciśnij 1).',
+  'Wybierz wieżyczkę w sklepie.',
   'Kliknij pole obok ścieżki, żeby ją postawić. Zielone koło to jej zasięg.',
-  'Gotowe? Kliknij „Rozpocznij falę” (albo spacja). Wrogowie idą od START do WYJŚCIA.',
+  'Gotowe? Kliknij „Rozpocznij falę”. Wrogowie idą od START do WYJŚCIA.',
 ];
 
 /** Three hints for a first-time player, shown until the first wave starts. */

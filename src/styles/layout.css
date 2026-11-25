@@ -1,6 +1,7 @@
 /* \styles\layout.css */
 .app {
-  width: 100vw;
+  /* 100% rather than 100vw, which counts the scrollbar and adds a sideways scroll. */
+  width: 100%;
   height: 100vh;
   display: flex;
   overflow: hidden;
@@ -120,14 +121,29 @@
   .left-panel > .panel-section { flex: 1; min-width: 250px; margin-bottom: 0; }
   .wave-controls-slot { flex: 1; min-width: 250px; margin-top: 0; padding-top: 0; }
   .left-panel-header { width: 100%; margin-bottom: 0; }
-  .center-panel { flex: none; width: 100%; height: auto; padding: 16px; overflow: visible; }
-  .right-panel { flex: none; width: 100%; height: auto; overflow: visible; padding: 16px; }
-  .bottom-ticker { margin: 16px auto 0 auto; width: 100%; }
+  /* Board, then shop, then facts: the shop sits right under the board. */
+  .center-panel, .center-inner { display: contents; }
+  .left-panel { order: 1; }
+  .center-board-area { order: 2; flex: none; padding: 0 16px 12px; }
+  .right-panel { order: 3; flex: none; width: 100%; height: auto; overflow: visible; padding: 0 16px 12px; background: transparent; }
+  .bottom-ticker { order: 4; margin: 0 16px 16px; width: auto; max-width: none; }
 }
 
 @media (max-width: 600px) {
-  .left-panel { flex-direction: column; }
+  /* On phones the left panel's parts join the page flow, so the board sits
+     right under the stats instead of below the whole panel. */
+  .left-panel { display: contents; }
+  .left-panel-header { order: 1; width: auto; padding: 12px 16px 8px; }
+  .panel-section--info { order: 2; }
+  .center-board-area { order: 3; flex-direction: column; }
+  .right-panel { order: 4; }
+  .wave-controls-slot { order: 5; }
+  .bottom-ticker { order: 6; margin: 0 16px 12px; }
+  .panel-section--wave { order: 7; }
+  .left-panel > .panel-section,
+  .wave-controls-slot { flex: none; min-width: 0; margin: 0 16px 12px; padding: 0; }
   .tower-top { flex-direction: column; align-items: center; }
   .tower-actions { grid-template-columns: 1fr; }
-  .bottom-ticker { flex-direction: column; text-align: center; gap: 8px; }
+  .bottom-ticker { min-height: 0; }
+  .quiz-facts { flex-direction: column; gap: 4px; }
 }

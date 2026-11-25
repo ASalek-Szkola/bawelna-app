@@ -132,10 +132,10 @@ const App = () => {
               </svg>
             </button>
           </div>
-          <div className="panel-section">
+          <div className="panel-section panel-section--info">
             <GameInfo />
           </div>
-          <div className="panel-section">
+          <div className="panel-section panel-section--wave">
             <WaveManager />
           </div>
           <div className="wave-controls-slot">

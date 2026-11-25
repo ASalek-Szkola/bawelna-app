@@ -69,3 +69,35 @@ kbd {
 .hotkey-help { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; color: var(--text-muted); }
 .hotkey-help > div { display: flex; align-items: center; gap: 6px; }
 .hotkey-help dt, .hotkey-help dd { margin: 0; }
+
+/* Stacked layout: all six towers fit in one row under the board. */
+@media (max-width: 1024px) {
+  .tower-shop-grid { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+}
+
+/* Phones: one scrollable row of compact cards, no keyboard hints. */
+@media (max-width: 600px) {
+  .tower-shop { padding: 0; }
+  .tower-shop h3 { font-size: 15px; margin-bottom: 8px; }
+  .tower-shop-grid {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px 2px 8px;
+    scroll-snap-type: x proximity;
+  }
+  .tower-card { flex: 0 0 96px; padding: 8px 6px; gap: 4px; scroll-snap-align: start; }
+  .tower-card:hover { transform: none; box-shadow: none; }
+  .tower-card .cost-badge { right: 4px; top: 4px; padding: 2px 6px; font-size: 11px; }
+  .tower-card-image { width: 48px; height: 48px; margin-top: 14px; }
+  .tower-card .tower-name { font-size: 12px; text-align: center; }
+  .tower-card .tower-stats,
+  .tower-shop .tower-card .tooltip,
+  .tower-shop .tower-card:hover .tooltip,
+  .tower-card .hotkey-badge,
+  .shop-instructions,
+  .hotkey-help { display: none; }
+}
+@media (hover: none) {
+  .tower-card .hotkey-badge, .hotkey-help { display: none; }
+}
