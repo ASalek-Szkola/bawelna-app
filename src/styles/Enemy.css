@@ -21,3 +21,7 @@
   height: 100%;
   border-radius: 2px;
 }
+
+/* Brief flash when a shot lands, and a cold tint while slowed. */
+.enemy--slowed .enemy-sprite { filter: drop-shadow(0 0 4px #7cc8ff) saturate(0.6); }
+.enemy--hit .enemy-sprite { filter: brightness(1.8) drop-shadow(0 0 3px #fff); }

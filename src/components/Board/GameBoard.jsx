@@ -62,10 +62,22 @@ const EffectsLayer = ({ towers, width, height }) => {
   );
 };
 
+// An enemy flashes for this long after a hit, in simulated time.
+const HIT_FLASH_MS = 100;
+
 const EnemyLayer = () => {
-  const { enemies } = useSnapshot();
+  const { enemies, time } = useSnapshot();
   return enemies.map((enemy) => (
-    <Enemy key={enemy.id} type={enemy.type} x={enemy.x} y={enemy.y} health={enemy.health} maxHealth={enemy.maxHealth} />
+    <Enemy
+      key={enemy.id}
+      type={enemy.type}
+      x={enemy.x}
+      y={enemy.y}
+      health={enemy.health}
+      maxHealth={enemy.maxHealth}
+      hit={enemy.hitAt != null && time - enemy.hitAt < HIT_FLASH_MS}
+      slowed={enemy.slowTimer > 0}
+    />
   ));
 };
 

@@ -75,8 +75,9 @@ function findTarget(enemies, cx, cy, range, mode) {
   return best;
 }
 
-function hit(enemy, levelData, modifiers) {
+function hit(enemy, levelData, modifiers, time) {
   enemy.health -= levelData.damage * (modifiers?.[enemy.type] ?? 1);
+  enemy.hitAt = time;
   if (levelData.slowFactor) {
     const stillSlowed = enemy.slowTimer > 0;
     enemy.slowFactor = stillSlowed ? Math.max(enemy.slowFactor, levelData.slowFactor) : levelData.slowFactor;
@@ -84,10 +85,10 @@ function hit(enemy, levelData, modifiers) {
   }
 }
 
-function fire(enemies, target, levelData, modifiers) {
+function fire(enemies, target, levelData, modifiers, time) {
   const splash = levelData.splashRadius;
   if (!splash) {
-    hit(target, levelData, modifiers);
+    hit(target, levelData, modifiers, time);
     return;
   }
   const splashSq = splash * splash;
@@ -97,7 +98,7 @@ function fire(enemies, target, levelData, modifiers) {
     if (e.health <= 0) continue;
     const dx = e.x - tx;
     const dy = e.y - ty;
-    if (dx * dx + dy * dy <= splashSq) hit(e, levelData, modifiers);
+    if (dx * dx + dy * dy <= splashSq) hit(e, levelData, modifiers, time);
   }
 }
 
@@ -157,7 +158,7 @@ export function step(state, dtMs, { path, towers = [], towerConfig, enemyConfig 
         cooldown = 0;
         break;
       }
-      fire(alive, target, levelData, towerConfig[tower.type].damageModifiers);
+      fire(alive, target, levelData, towerConfig[tower.type].damageModifiers, time);
       cooldown += levelData.fireRate;
       lastShots[tower.id] = { time, x: target.x, y: target.y };
       events.shots.push(tower.id);

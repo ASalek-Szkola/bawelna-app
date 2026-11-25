@@ -8,7 +8,7 @@ const HALF = ENEMY_SIZE / 2;
 
 // Positioned with transform only: no layout per frame, and no transition, so
 // what is drawn is exactly where the towers are aiming.
-const Enemy = ({ type, x, y, health, maxHealth }) => {
+const Enemy = ({ type, x, y, health, maxHealth, hit = false, slowed = false }) => {
   const enemyData = enemyConfig[type];
   if (!enemyData || health <= 0) return null;
 
@@ -19,7 +19,7 @@ const Enemy = ({ type, x, y, health, maxHealth }) => {
 
   return (
     <div
-      className="enemy"
+      className={`enemy${hit ? ' enemy--hit' : ''}${slowed ? ' enemy--slowed' : ''}`}
       aria-hidden="true"
       style={{
         width: `${ENEMY_SIZE}px`,
