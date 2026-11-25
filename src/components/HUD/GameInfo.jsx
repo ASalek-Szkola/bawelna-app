@@ -17,12 +17,6 @@ const IconCoin = () => (
   </svg>
 );
 
-const IconWave = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-    <path d="M2 12c3-6 6 6 10 0s5 6 10 0" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-  </svg>
-);
-
 const StatLine = ({ label, value, icon: IconComponent }) => (
   <div className="stat-line">
     <div className="stat-label">{label}</div>
@@ -59,6 +53,8 @@ const GameInfo = () => {
   const { state } = useGameContext();
   const { health, wave, money, summary, lastSummary } = state;
   const shown = lastSummary ?? summary;
+  // The wave number lives in the wave card; this box only shows money and kills, once there are any.
+  const hasLedger = shown.kills > 0 || shown.spent > 0 || SUMMARY_ROWS.some(([key]) => shown[key] > 0);
 
   return (
     <div className="game-info">
@@ -66,7 +62,6 @@ const GameInfo = () => {
 
       <div className="player-stats panel-sm">
         <StatLine label="Życie" value={health} icon={IconHeart} />
-        <StatLine label="Fala" value={wave} icon={IconWave} />
         <StatLine label="Monety" value={money} icon={IconCoin} />
       </div>
 
@@ -75,25 +70,27 @@ const GameInfo = () => {
         <NukeButton />
       </div>
 
-      <div className="ledger-section panel-sm" style={{ marginTop: '8px' }}>
-        <h4 className="ledger-title">{lastSummary ? `Podsumowanie fali ${wave - 1}` : 'Bieżąca fala'}</h4>
-        <div className="ledger-row">
-          <span className="ledger-label">Pokonani wrogowie</span>
-          <span className="ledger-amount">{shown.kills}</span>
-        </div>
-        {SUMMARY_ROWS.filter(([key]) => shown[key] > 0).map(([key, label]) => (
-          <div key={key} className="ledger-row">
-            <span className="ledger-label">{label}</span>
-            <span className="ledger-amount ledger-amount--gain">+{shown[key]}</span>
-          </div>
-        ))}
-        {shown.spent > 0 && (
+      {hasLedger && (
+        <div className="ledger-section panel-sm" style={{ marginTop: '8px' }}>
+          <h4 className="ledger-title">Bilans fali {lastSummary ? wave - 1 : wave}</h4>
           <div className="ledger-row">
-            <span className="ledger-label">Wydatki</span>
-            <span className="ledger-amount ledger-amount--cost">-{shown.spent}</span>
+            <span className="ledger-label">Pokonani wrogowie</span>
+            <span className="ledger-amount">{shown.kills}</span>
           </div>
-        )}
-      </div>
+          {SUMMARY_ROWS.filter(([key]) => shown[key] > 0).map(([key, label]) => (
+            <div key={key} className="ledger-row">
+              <span className="ledger-label">{label}</span>
+              <span className="ledger-amount ledger-amount--gain">+{shown[key]}</span>
+            </div>
+          ))}
+          {shown.spent > 0 && (
+            <div className="ledger-row">
+              <span className="ledger-label">Wydatki</span>
+              <span className="ledger-amount ledger-amount--cost">-{shown.spent}</span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
