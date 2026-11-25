@@ -16,12 +16,22 @@ const WaveComposition = ({ label, waveData, secondary = false }) => {
         {toughness >= 1.1 && <span className="toughness" title="Wrogowie mają więcej życia niż zwykle"> wytrzymałość ×{toughness.toFixed(1)}</span>}
       </div>
       <div className="upcoming-list">
-        {groups.map(({ type, count }) => (
-          <div key={type} className="enemy-tile" title={enemyConfig[type]?.name ?? type}>
-            <img src={resolveSprite(enemyConfig[type]?.image)} alt={enemyConfig[type]?.name ?? type} className="enemy-img" />
-            <span className="enemy-count">×{count}</span>
-          </div>
-        ))}
+        {groups.map(({ type, count }) => {
+          const cfg = enemyConfig[type] ?? {};
+          const name = cfg.name ?? type;
+          const health = Math.round((cfg.health ?? 0) * toughness * 10) / 10;
+          return (
+            <div key={type} className="enemy-tile" tabIndex={0} aria-label={`${name} ×${count}`}>
+              <img src={resolveSprite(cfg.image)} alt="" className="enemy-img" />
+              <span className="enemy-count">×{count}</span>
+              <span className="enemy-tooltip" role="tooltip">
+                <strong>{name}</strong>
+                <span>Życie {health} · Szybkość {cfg.speed}</span>
+                <span>Za przejście −{cfg.damageOnEscape} życia</span>
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -13,7 +13,7 @@
 .wave-upcoming { margin-top: 6px; }
 .upcoming-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
 .upcoming-list { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-.enemy-tile { height: 28px; padding: 0 6px; gap: 3px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-ui); }
+.enemy-tile { position: relative; height: 28px; padding: 0 6px; gap: 3px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-ui); }
 .enemy-count { font-size: 13px; font-weight: 700; color: var(--text); }
 .toughness { font-weight: 700; color: var(--enemy-health-low); }
 .wave-upcoming--secondary { opacity: 0.7; }
@@ -117,3 +117,29 @@
 
 .top-section { margin-bottom: 10px; }
 .actions-section { margin-bottom: 0px; }
+
+/* Enemy details on hover or keyboard focus. */
+.enemy-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  background: var(--modal-bg);
+  color: var(--text);
+  box-shadow: var(--panel-shadow);
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.enemy-tooltip strong { font-size: 13px; }
+.enemy-tile:hover .enemy-tooltip,
+.enemy-tile:focus-visible .enemy-tooltip { display: flex; }
+.enemy-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
