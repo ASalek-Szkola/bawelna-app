@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useGameContext } from '../../context/gameContext';
 import { QUESTIONS } from '../../engine/gameReducer';
-import { loadFactsHistory, saveFactsHistory } from '../../utils/factsHistory';
+import { loadFactsHistory, saveFactsHistory, markFactSeen } from '../../utils/factsHistory';
 import '../../styles/QuizFacts.css';
 
 const FACTS = QUESTIONS.filter((q) => q.fact).map((q) => ({ id: q.id, fact: q.fact }));
@@ -30,6 +30,7 @@ const QuizFacts = () => {
       historyRef.current = next;
       setHistory(next);
       saveFactsHistory(next);
+      markFactSeen(pick.id);
       reportRef.current(pick.id);
     };
 

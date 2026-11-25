@@ -1,0 +1,15 @@
+.facts-modal { max-width: 640px; max-height: 85vh; }
+.facts-progress { margin-top: 2px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.facts-content { padding: 8px 24px 24px; overflow-y: auto; }
+.facts-topic {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.facts-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.fact-item { font-size: 14px; line-height: 1.5; color: var(--text); }
+.fact-item::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.fact-item--locked { color: var(--text-muted); font-style: italic; }

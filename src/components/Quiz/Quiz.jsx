@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useGameContext } from '../../context/gameContext';
 import { PHASE, quizBonusFor } from '../../engine/gameReducer';
+import { markFactSeen } from '../../utils/factsHistory';
 import '../../styles/Quiz.css';
 
 const shuffle = (arr) => arr.slice().sort(() => Math.random() - 0.5);
@@ -46,6 +47,8 @@ const Quiz = () => {
       : String(input || '').trim().toLowerCase() === String(correct_answer || '').trim().toLowerCase();
 
     setResult(isCorrect ? 'success' : 'fail');
+    // The answer reveals the fact, so it counts towards the collection.
+    markFactSeen(questionData?.id);
   };
 
   const isChecked = result !== null;

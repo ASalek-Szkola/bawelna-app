@@ -3,7 +3,7 @@ import {
   ROOT_KEY, STORAGE_VERSION, load, save, loadSettings, saveSettings, DEFAULT_SETTINGS,
   loadBestWaves, recordBestWave, loadTutorialDone, saveTutorialDone,
 } from '../utils/storage';
-import { loadFactsHistory, saveFactsHistory } from '../utils/factsHistory';
+import { loadFactsHistory, saveFactsHistory, loadSeenFacts, markFactSeen } from '../utils/factsHistory';
 
 function memoryStorage(initial = {}) {
   const store = { ...initial };
@@ -103,5 +103,16 @@ describe('tutorial flag', () => {
     const storage = memoryStorage();
     saveTutorialDone(true, storage);
     expect(loadTutorialDone(storage)).toBe(true);
+  });
+});
+
+describe('seen facts', () => {
+  it('includes facts from the old history and adds new ones once', () => {
+    const storage = memoryStorage();
+    saveFactsHistory([{ id: 'a', fact: 'A' }], storage);
+    markFactSeen('b', storage);
+    markFactSeen('b', storage);
+    expect([...loadSeenFacts(storage)].sort()).toEqual(['a', 'b']);
+    expect(JSON.parse(storage.store[ROOT_KEY]).seenFacts).toEqual(['a', 'b']);
   });
 });

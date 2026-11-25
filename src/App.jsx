@@ -15,6 +15,7 @@ import SettingsMenu from "./components/Settings/SettingsMenu";
 import GameOverOverlay from "./components/HUD/GameOverOverlay";
 import Toast from "./components/common/Toast";
 import Tutorial from "./components/HUD/Tutorial";
+import FactsCollection from "./components/Quiz/FactsCollection";
 import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
 import { FINAL_WAVE } from "./config/gameConstants";
@@ -35,6 +36,7 @@ const App = () => {
   const boardAreaRef = useRef(null);
   const boardScale = useBoardScaling(currentMapData.board, boardAreaRef);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isFactsOpen, setIsFactsOpen] = useState(false);
 
   const game = useGame({ mapData: currentMapData, difficulty, quizEnabled, autoStart });
   const { state, actions } = game;
@@ -50,7 +52,13 @@ const App = () => {
     return mapId === currentMapData.id && diff === difficulty ? Math.max(stored, wavesCleared) : stored;
   };
 
-  useHotkeys(game, { settingsOpen: isSettingsOpen, closeSettings: () => setIsSettingsOpen(false) });
+  useHotkeys(game, {
+    settingsOpen: isSettingsOpen || isFactsOpen,
+    closeSettings: () => {
+      setIsSettingsOpen(false);
+      setIsFactsOpen(false);
+    },
+  });
 
   const hasProgress = state.wave > 1 || state.towers.length > 0;
 
@@ -77,6 +85,17 @@ const App = () => {
         <aside className="left-panel panel">
           <div className="left-panel-header">
             <h3 className="game-info-title">Informacje o grze</h3>
+            <button
+              className="settings-btn header-btn--push"
+              onClick={() => setIsFactsOpen(true)}
+              title="Ciekawostki"
+              aria-label="Ciekawostki"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </button>
             <button
               className="settings-btn"
               onClick={() => setIsSettingsOpen(true)}
@@ -170,6 +189,8 @@ const App = () => {
         )}
 
         <Toast notice={state.notice} />
+
+        {isFactsOpen && <FactsCollection onClose={() => setIsFactsOpen(false)} />}
 
         <SettingsMenu
           isOpen={isSettingsOpen}

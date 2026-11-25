@@ -76,6 +76,7 @@
   margin-bottom: 8px;
 }
 .left-panel-header .game-info-title { margin: 0; }
+.left-panel-header .header-btn--push { margin-left: auto; }
 
 .settings-btn {
   width: 36px;
