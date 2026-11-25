@@ -18,6 +18,9 @@
   --border-color: rgba(0,0,0,0.06);
 
   --path-color: #ffd700;
+  --board-bg: var(--bg-panel);
+  /* Darkens the board behind a selected tower's range. */
+  --selection-dim: rgba(0,0,0,0.45);
 
   /* Interaction & UI */
   --button-bg: rgba(255,255,255,0.85);
@@ -83,6 +86,10 @@
   --text-main: var(--text);
   --panel-bg: rgba(255,255,255,0.9);
   --board-border: rgba(139,69,19,0.08);
+  /* A field with a dirt road reads softer than white with bright yellow. */
+  --board-bg: #e4e8d4;
+  --path-color: #c8a26a;
+  --selection-dim: rgba(40,30,10,0.15);
 }
 
 .dark-theme {

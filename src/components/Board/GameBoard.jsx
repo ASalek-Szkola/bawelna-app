@@ -222,7 +222,7 @@ const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
 
       {selectedTower && selectedTower.x != null && selectedTower.y != null && (
         <>
-          <div style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.45)', zIndex: 30, pointerEvents: 'none', transition: 'opacity 0.3s ease' }} />
+          <div style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', background: 'var(--selection-dim)', zIndex: 30, pointerEvents: 'none', transition: 'opacity 0.3s ease' }} />
           {(() => {
             const towerData = towerConfig[selectedTower.type];
             if (!towerData) return null;
