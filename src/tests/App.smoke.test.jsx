@@ -56,4 +56,17 @@ describe('App smoke test', () => {
     expect(text()).toContain('Fala 2');
     expect(button('Rozpocznij falę').disabled).toBe(false);
   });
+
+  it('picks a tower, starts a wave and cancels with the keyboard', () => {
+    act(() => root.render(<App />));
+    const press = (key) => act(() => window.dispatchEvent(new KeyboardEvent('keydown', { key })));
+
+    press('1');
+    expect(container.querySelector('.tower-card.selected')).not.toBeNull();
+    press('Escape');
+    expect(container.querySelector('.tower-card.selected')).toBeNull();
+
+    press(' ');
+    expect(text()).toContain('Fala trwa');
+  });
 });
