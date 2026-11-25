@@ -28,6 +28,17 @@ const TowerInfo = () => {
           <h3 className="tower-title">{towerData.name}</h3>
           <div className="tower-level">poz. {currentLevel + 1}</div>
         </div>
+        <button
+          className="tower-close"
+          onClick={actions.cancelSelection}
+          aria-label="Zamknij i wróć do sklepu"
+          title="Wróć do sklepu (Esc)"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
       <p className="tower-description">{towerData.description}</p>
 

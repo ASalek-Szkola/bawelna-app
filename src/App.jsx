@@ -48,6 +48,18 @@ const App = () => {
     return mapId === currentMapData.id && diff === difficulty ? Math.max(stored, wavesCleared) : stored;
   };
 
+  // Escape closes the settings, or else drops the tower or shop selection.
+  const { cancelSelection } = actions;
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      if (isSettingsOpen) setIsSettingsOpen(false);
+      else cancelSelection();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSettingsOpen, cancelSelection]);
+
   const hasProgress = state.wave > 1 || state.towers.length > 0;
 
   const restart = () => {

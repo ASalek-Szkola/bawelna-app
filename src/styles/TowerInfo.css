@@ -1,6 +1,21 @@
 .tower-info { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
 
 .tower-header { display: flex; align-items: center; gap: 14px; }
+.tower-close {
+  margin-left: auto;
+  align-self: flex-start;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-ui);
+  background: transparent;
+  color: var(--text-muted);
+}
+.tower-close:hover { color: var(--text); background: var(--bg-hover); }
 .tower-image { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
 .tower-info .tower-title { margin: 0; font-size: 1.05em; }
 .tower-level { font-size: 12px; color: var(--text-muted); }
