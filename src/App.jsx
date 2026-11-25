@@ -20,7 +20,7 @@ import GameContext from "./context/gameContext";
 import mapsConfig from "./config/mapsConfig.json";
 import { FINAL_WAVE } from "./config/gameConstants";
 import { PHASE } from "./engine/gameReducer";
-import useBoardScaling from "./hooks/useBoardScaling";
+import useBoardScaling, { BOARD_BORDER } from "./hooks/useBoardScaling";
 import useGame from "./hooks/useGame";
 import useHotkeys from "./hooks/useHotkeys";
 import useSoundEffects from "./hooks/useSoundEffects";
@@ -153,8 +153,9 @@ const App = () => {
               <div
                 className="game-board-wrapper"
                 style={{
-                  width: currentMapData.board.width * boardScale,
-                  height: currentMapData.board.height * boardScale,
+                  // The wrapper's border sits inside its box, so add it or the board loses its right and bottom edge.
+                  width: currentMapData.board.width * boardScale + BOARD_BORDER,
+                  height: currentMapData.board.height * boardScale + BOARD_BORDER,
                 }}
               >
                 <div

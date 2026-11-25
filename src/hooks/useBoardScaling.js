@@ -3,7 +3,7 @@ import { useState, useLayoutEffect } from 'react';
 // Matches the stacked layout breakpoint in layout.css. Below it the board area
 // grows with its content, so only the width can limit the scale.
 const STACKED_LAYOUT = '(max-width: 1024px)';
-const BOARD_BORDER = 8; // 4px border on each side of .game-board-wrapper
+export const BOARD_BORDER = 8; // 4px border on each side of .game-board-wrapper
 // Sprites are 128 px, so the board can grow past its native size without blurring.
 const MAX_SCALE = 1.6;
 
