@@ -58,8 +58,6 @@ const GameInfo = () => {
 
   return (
     <div className="game-info">
-      <h3 className="game-info-title">Informacje o grze</h3>
-
       <div className="player-stats panel-sm">
         <StatLine label="Życie" value={health} icon={IconHeart} />
         <StatLine label="Monety" value={money} icon={IconCoin} />
