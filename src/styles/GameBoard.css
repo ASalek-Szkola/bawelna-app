@@ -50,3 +50,10 @@
 @media (prefers-reduced-motion: reduce) {
   .shot-line, .kill-reward { animation: none; }
 }
+
+/* Direction arrows and entry/exit labels drawn on the path. */
+.path-arrow { fill: none; stroke: rgba(0, 0, 0, 0.35); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.light-theme .path-arrow { stroke: rgba(80, 50, 10, 0.35); }
+.path-label text { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; fill: #fff; }
+.path-label--start rect { fill: #2e7d4f; }
+.path-label--end rect { fill: #b3261e; }

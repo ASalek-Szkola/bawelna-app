@@ -3,6 +3,7 @@ import { useGameContext } from '../../context/gameContext';
 import useSnapshot from '../../hooks/useSnapshot';
 import Tower from './Tower';
 import Enemy from './Enemy';
+import PathMarkers from './PathMarkers';
 import towerConfig from '../../config/towerConfig.json';
 import { isPointOnPath, isOverlappingTower } from '../../utils/pathUtils';
 import GameImage from '../common/GameImage';
@@ -168,6 +169,7 @@ const GameBoard = ({ scale = 1, mapData, altGraphics = false }) => {
     >
       <svg width={width} height={height} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none', zIndex: 0 }}>
         <path d={pathD} stroke="var(--path-color)" strokeWidth={pathWidth} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.85" />
+        <PathMarkers path={path} />
       </svg>
 
       <TowerLayer
