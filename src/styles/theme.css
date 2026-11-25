@@ -112,6 +112,7 @@
   --accent-fg: #1a1a1a;
   --border-ui: rgba(255,255,255,0.1);
   --toggle-off-bg: rgba(255,255,255,0.22);
+  --board-bg: var(--bg-panel);
   --button-bg: #333333;
   --button-text: var(--text);
   --bg-hover: #333333;
