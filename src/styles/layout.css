@@ -39,6 +39,7 @@
 
 .center-board-area {
   flex: 1;
+  padding: 12px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,7 +62,7 @@
 .panel h3 { margin-top: 0; }
 
 /* Tall enough for the longest fact, so the board above does not jump when the text changes. */
-.bottom-ticker { flex-shrink: 0; min-height: calc(4 * 1.4em + 24px); position: relative; margin-top: auto; margin-bottom: 20px; width: 100%; max-width: 1000px; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); box-shadow: 0 8px 30px rgba(0,0,0,0.18); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.bottom-ticker { flex-shrink: 0; min-height: calc(4 * 1.4em + 24px); position: relative; margin-top: auto; margin-bottom: 12px; width: 100%; max-width: 1000px; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); box-shadow: 0 8px 30px rgba(0,0,0,0.18); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; font-size: 14px; }
 
 /* Pinned to the bottom so the start button never moves when rows above appear. */
 .wave-controls-slot { margin-top: auto; padding-top: 10px; }

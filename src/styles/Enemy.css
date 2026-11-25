@@ -8,10 +8,11 @@
 .enemy-sprite { display: block; width: 100%; height: 100%; }
 .enemy-bar-bg {
   position: absolute;
-  top: -6px;
-  left: 0;
-  width: 100%;
-  height: 3px;
+  top: -4px;
+  /* Narrower than the sprite so bars of enemies walking close together stay apart. */
+  left: 20%;
+  width: 60%;
+  height: 4px;
   background-color: var(--enemy-bar-bg);
   border-radius: 2px;
   overflow: hidden;

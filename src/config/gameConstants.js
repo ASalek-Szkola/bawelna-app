@@ -1,9 +1,9 @@
 
 /** Tower sprite size in pixels */
-export const TOWER_SIZE = 40;
+export const TOWER_SIZE = 48;
 
 /** Enemy sprite size in pixels */
-export const ENEMY_SIZE = 32;
+export const ENEMY_SIZE = 40;
 
 /** Player state at the start of a run */
 export const STARTING_HEALTH = 100;

@@ -4,8 +4,10 @@ import { useState, useLayoutEffect } from 'react';
 // grows with its content, so only the width can limit the scale.
 const STACKED_LAYOUT = '(max-width: 1024px)';
 const BOARD_BORDER = 8; // 4px border on each side of .game-board-wrapper
+// Sprites are 128 px, so the board can grow past its native size without blurring.
+const MAX_SCALE = 1.6;
 
-/** Scale that fits the board into the measured container, never above 1. */
+/** Scale that fits the board into the measured container, up to MAX_SCALE. */
 export default function useBoardScaling(board, containerRef) {
   const [boardScale, setBoardScale] = useState(1);
 
@@ -15,9 +17,13 @@ export default function useBoardScaling(board, containerRef) {
 
     const update = () => {
       const stacked = window.matchMedia?.(STACKED_LAYOUT).matches;
-      const widthScale = (el.clientWidth - BOARD_BORDER) / board.width;
-      const heightScale = stacked ? Infinity : (el.clientHeight - BOARD_BORDER) / board.height;
-      const next = Math.max(0.1, Math.min(1, widthScale, heightScale));
+      // clientWidth/Height include the container's padding, which the board must not cover.
+      const style = getComputedStyle(el);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) || 0;
+      const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) || 0;
+      const widthScale = (el.clientWidth - padX - BOARD_BORDER) / board.width;
+      const heightScale = stacked ? Infinity : (el.clientHeight - padY - BOARD_BORDER) / board.height;
+      const next = Math.max(0.1, Math.min(MAX_SCALE, widthScale, heightScale));
       setBoardScale((prev) => (Math.abs(prev - next) < 0.001 ? prev : next));
     };
 
