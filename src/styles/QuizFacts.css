@@ -3,7 +3,7 @@
 .quiz-facts-text { color: var(--text); word-break: break-word; line-height: 1.4; }
 .quiz-facts { align-items: baseline; }
 .quiz-facts-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

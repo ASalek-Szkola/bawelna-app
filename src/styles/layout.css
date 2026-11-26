@@ -44,7 +44,7 @@
 .stat-chip--money svg { color: var(--text); }
 .stat-chip--health svg { color: var(--accent); }
 .stat-number { font-size: 18px; font-weight: 500; }
-.stat-unit { font-size: 13px; color: var(--text-muted); }
+.stat-unit { font-size: 14px; color: var(--text-muted); }
 
 .topbar-actions { margin-left: auto; display: flex; gap: 6px; }
 .settings-btn {
@@ -103,7 +103,7 @@
 .side-title {
   margin: 0 0 8px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

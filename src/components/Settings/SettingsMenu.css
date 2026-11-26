@@ -87,7 +87,7 @@
 }
 
 .settings-section label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -107,7 +107,7 @@
   border: 1px solid var(--border-ui);
   background: var(--bg-card);
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   appearance: none;
   cursor: pointer;
@@ -218,7 +218,7 @@
 
 .confirm-dialog p {
   margin: 0 0 24px 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -232,7 +232,7 @@
   flex: 1;
   padding: 10px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -313,7 +313,7 @@
 }
 
 .toggle-label-hint {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--text-muted);
   transition: color 0.2s ease;
@@ -323,7 +323,7 @@
   width: 100%;
   padding: 10px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   background: var(--bg-card);
@@ -340,7 +340,7 @@
   border: none;
   padding: 0;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;

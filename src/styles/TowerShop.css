@@ -3,7 +3,7 @@
 .tower-shop h3 {
   margin: 0 0 10px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -42,16 +42,16 @@
   align-items: center;
   gap: 3px;
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text);
 }
 .tower-card-image { width: 56px; height: 56px; margin-top: 10px; object-fit: contain; max-width: 100%; }
-.tower-name { font-weight: 600; font-size: 14px; line-height: 1.2; text-align: center; }
-.tower-stats { font-size: 12px; color: var(--text-muted); text-align: center; }
+.tower-name { font-weight: 600; font-size: 15px; line-height: 1.2; text-align: center; }
+.tower-stats { font-size: 13px; color: var(--text-muted); text-align: center; }
 .tooltip-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
 .tooltip-description { margin-bottom: 6px; color: var(--text-muted); }
-.tooltip-footer { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
-.shop-instructions { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); }
+.tooltip-footer { margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+.shop-instructions { margin: 10px 0 0; font-size: 14px; color: var(--text-muted); }
 .tower-card .tooltip {
   display: none;
   position: absolute;
@@ -65,7 +65,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   box-shadow: var(--float-shadow);
-  font-size: 13px;
+  font-size: 14px;
   text-align: left;
   z-index: 120;
 }
@@ -86,13 +86,13 @@ kbd {
   border-bottom-width: 2px;
   background: var(--bg-app);
   color: var(--text-muted);
-  font: 500 11px/16px var(--font-num);
+  font: 400 11px/16px var(--font-num);
   text-align: center;
 }
-.hotkey-help { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+.hotkey-help { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
 .hotkey-help summary { cursor: pointer; padding: 4px 0; width: max-content; }
 .hotkey-help summary:hover { color: var(--text); }
-.hotkey-help dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; }
+.hotkey-help dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; }
 .hotkey-help dl > div { display: flex; align-items: center; gap: 6px; }
 .hotkey-help dt, .hotkey-help dd { margin: 0; }
 
@@ -112,9 +112,9 @@ kbd {
   }
   .tower-card { flex: 0 0 96px; padding: 8px 6px; gap: 4px; scroll-snap-align: start; }
   .tower-card { min-height: 0; }
-  .tower-card .cost-badge { right: 4px; top: 4px; font-size: 12px; }
+  .tower-card .cost-badge { right: 4px; top: 4px; font-size: 13px; }
   .tower-card-image { width: 48px; height: 48px; margin-top: 14px; }
-  .tower-card .tower-name { font-size: 12px; text-align: center; }
+  .tower-card .tower-name { font-size: 13px; text-align: center; }
   .tower-card .tower-stats,
   .tower-shop .tower-card .tooltip,
   .tower-shop .tower-card:hover .tooltip,

@@ -29,12 +29,12 @@
 .wave-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--wave-todo); }
 .wave-mark--done { background: var(--wave-done); }
 .wave-mark--current { background: var(--wave-current); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
-.wave-endless { margin-bottom: 6px; font-size: 13px; color: var(--text-muted); }
+.wave-endless { margin-bottom: 6px; font-size: 14px; color: var(--text-muted); }
 
 .wave-progress { margin: 0 0 4px auto; display: flex; align-items: center; gap: 8px; min-width: 180px; }
 .progress-track { flex: 1; height: 6px; background: var(--wave-todo); border-radius: 3px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); transition: width 0.3s var(--ease-out); }
-.progress-label { font-size: 13px; color: var(--text-muted); min-width: 4ch; text-align: right; }
+.progress-label { font-size: 14px; color: var(--text-muted); min-width: 4ch; text-align: right; }
 
 /* ---------- Controls under the board ---------- */
 .wave-controls {
@@ -75,13 +75,13 @@
 .speed-btn:disabled { color: var(--text-muted); opacity: 0.6; cursor: not-allowed; }
 
 .auto-start-row { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.auto-start-row label { font-size: 14px; color: var(--text-muted); }
+.auto-start-row label { font-size: 15px; color: var(--text-muted); }
 
 /* ---------- Wave details in the side panel ---------- */
 .wave-section { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-ui); }
 .upcoming-label {
   margin-bottom: 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -100,13 +100,13 @@
   background: var(--bg-card);
   border: 1px solid var(--border-ui);
 }
-.enemy-count { font-family: var(--font-num); font-size: 13px; color: var(--text); }
+.enemy-count { font-family: var(--font-num); font-size: 14px; color: var(--text); }
 .enemy-img { width: 22px; height: 22px; object-fit: contain; }
 .wave-upcoming--secondary .enemy-tile { height: 26px; }
 .wave-upcoming--secondary .enemy-img { width: 18px; height: 18px; }
 .wave-upcoming--secondary .enemy-count { color: var(--text-muted); }
 .wave-reward { display: flex; align-items: baseline; justify-content: space-between; }
-.reward-label { font-size: 14px; color: var(--text-muted); }
+.reward-label { font-size: 15px; color: var(--text-muted); }
 .reward-value { color: var(--success); }
 
 /* Enemy details on hover or keyboard focus. */
@@ -126,11 +126,11 @@
   background: var(--modal-bg);
   color: var(--text);
   box-shadow: var(--float-shadow);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.35;
   pointer-events: none;
 }
-.enemy-tooltip strong { font-size: 14px; }
+.enemy-tooltip strong { font-size: 15px; }
 .enemy-tile:hover .enemy-tooltip,
 .enemy-tile:focus-visible .enemy-tooltip { display: flex; }
 

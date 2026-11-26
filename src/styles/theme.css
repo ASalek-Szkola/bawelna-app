@@ -1,10 +1,10 @@
-@import '@fontsource/spectral/600.css';
-@import '@fontsource/spectral/700.css';
-@import '@fontsource/ibm-plex-sans-condensed/400.css';
-@import '@fontsource/ibm-plex-sans-condensed/500.css';
-@import '@fontsource/ibm-plex-sans-condensed/600.css';
-@import '@fontsource/ibm-plex-sans-condensed/700.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/zilla-slab/600.css';
+@import '@fontsource/zilla-slab/700.css';
+@import '@fontsource/sofia-sans-semi-condensed/400.css';
+@import '@fontsource/sofia-sans-semi-condensed/500.css';
+@import '@fontsource/sofia-sans-semi-condensed/600.css';
+@import '@fontsource/sofia-sans-semi-condensed/700.css';
+@import '@fontsource/martian-mono/400.css';
 
 /*
  * Palette: raw cotton paper, indigo ink and madder red, the dyes cotton was
@@ -132,15 +132,15 @@
 }
 
 :root {
-  --font-display: 'Spectral', Georgia, serif;
-  --font-body: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
-  --font-num: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-display: 'Zilla Slab', Rockwell, serif;
+  --font-body: 'Sofia Sans Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-num: 'Martian Mono', ui-monospace, Consolas, monospace;
   --radius: 8px;
   --radius-sm: 4px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   font-weight: 400;
   color-scheme: light dark;
