@@ -1,84 +1,108 @@
-.tower-shop { 
-  width: 100%; 
-  box-sizing: border-box; 
-  padding: 16px 0; /* 16px top/bottom padding, 0px left/right padding */
-}
+.tower-shop { width: 100%; }
 
 .tower-shop h3 {
-  margin: 0 0 10px 0; /* Only bottom margin to separate from the grid */
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.tower-shop-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
-  gap: 12px; 
-  width: 100%; /* This will correctly be 100% of the 288px available width */
-  box-sizing: border-box; 
-  /* No padding needed here. */
+.tower-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.tower-card { 
-  position: relative; 
-  z-index: 1; 
-  width: 100%; 
-  padding: 12px; /* Internal padding for the card content itself */
-  background: var(--shop-item-bg); 
-  color: var(--shop-item-text); 
-  border-radius: 12px; 
-  border: 1px solid var(--border-ui); 
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
-  gap: 8px; 
-  cursor: pointer; 
-  transition: all 0.25s ease; 
-  box-sizing: border-box; 
+.tower-card {
+  position: relative;
+  min-height: 132px;
+  padding: 10px;
+  background: var(--bg-card);
+  color: var(--text);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
 }
-.tower-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); z-index: 50; }
-.tower-card.selected { box-shadow: 0 0 18px var(--accent); border-color: var(--accent); }
-.tower-card .cost-badge { position: absolute; right: 10px; top: 10px; background: var(--accent); color: var(--accent-fg); padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
-.tower-card-image { width: 64px; height: 64px; object-fit: contain; max-width: 100%; }
-.tower-name { font-weight: 700; text-align: center; }
-.tower-stats { font-size: 13px; color: var(--text-muted); }
-.tooltip-title { font-weight: 800; margin-bottom: 6px; }
-.tooltip-description { font-style: italic; margin-bottom: 4px; }
-.tooltip-footer { margin-top: 6px; font-size: 12px; opacity: 0.8; }
-.shop-instructions { 
-  margin-top: 10px; 
-  font-size: 13px; 
-  width: 100%; 
-  box-sizing: border-box; 
-  /* No padding needed here. */
+.tower-card:hover { border-color: var(--text); z-index: 50; }
+.tower-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tower-card.selected { border: 2px solid var(--accent); padding: 9px; background: rgba(var(--accent-rgb), 0.08); }
+.tower-card .cost-badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-num);
+  font-size: 13px;
+  color: var(--text);
 }
-.tower-card .tooltip { display: none; position: absolute; left: 50%; top: 105%; transform: translateX(-50%); min-width: 160px; padding: 10px; background: var(--shop-item-bg); color: var(--shop-item-text); border: 1px solid var(--border-ui); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 120; }
+.tower-card-image { width: 56px; height: 56px; margin-top: 10px; object-fit: contain; max-width: 100%; }
+.tower-name { font-weight: 600; font-size: 14px; line-height: 1.2; text-align: center; }
+.tower-stats { font-size: 12px; color: var(--text-muted); text-align: center; }
+.tooltip-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.tooltip-description { margin-bottom: 6px; color: var(--text-muted); }
+.tooltip-footer { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+.shop-instructions { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); }
+.tower-card .tooltip {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  min-width: 200px;
+  padding: 10px 12px;
+  background: var(--modal-bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--float-shadow);
+  font-size: 13px;
+  text-align: left;
+  z-index: 120;
+}
 .tower-card:hover .tooltip { display: block; }
-.tower-card.disabled { opacity: 0.6; pointer-events: none; }
-.tower-card .hotkey-badge { position: absolute; left: 10px; top: 10px; }
+/* Two columns in a panel that clips sideways: open each tooltip toward the panel's middle. */
+.tower-card:nth-child(odd) .tooltip { left: 0; transform: none; }
+.tower-card:nth-child(even) .tooltip { left: auto; right: 0; transform: none; }
+.tower-card.disabled { pointer-events: none; }
+.tower-card.disabled .tower-card-image { opacity: 0.45; }
+.tower-card.disabled .tower-name, .tower-card.disabled .cost-badge { color: var(--text-muted); }
+.tower-card .hotkey-badge { position: absolute; left: 8px; top: 8px; }
 kbd {
   display: inline-block;
   min-width: 20px;
   padding: 1px 5px;
-  border-radius: 5px;
+  border-radius: 3px;
   border: 1px solid var(--border-ui);
   border-bottom-width: 2px;
   background: var(--bg-app);
   color: var(--text-muted);
-  font: 600 11px/16px ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 500 11px/16px var(--font-num);
   text-align: center;
 }
-.hotkey-help { margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; color: var(--text-muted); }
-.hotkey-help > div { display: flex; align-items: center; gap: 6px; }
+.hotkey-help { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+.hotkey-help summary { cursor: pointer; padding: 4px 0; width: max-content; }
+.hotkey-help summary:hover { color: var(--text); }
+.hotkey-help dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; }
+.hotkey-help dl > div { display: flex; align-items: center; gap: 6px; }
 .hotkey-help dt, .hotkey-help dd { margin: 0; }
 
 /* Stacked layout: all six towers fit in one row under the board. */
 @media (max-width: 1024px) {
-  .tower-shop-grid { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  .tower-shop-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 }
 
 /* Phones: one scrollable row of compact cards, no keyboard hints. */
 @media (max-width: 600px) {
-  .tower-shop { padding: 0; }
-  .tower-shop h3 { font-size: 15px; margin-bottom: 8px; }
   .tower-shop-grid {
     display: flex;
     gap: 8px;
@@ -87,8 +111,8 @@ kbd {
     scroll-snap-type: x proximity;
   }
   .tower-card { flex: 0 0 96px; padding: 8px 6px; gap: 4px; scroll-snap-align: start; }
-  .tower-card:hover { transform: none; box-shadow: none; }
-  .tower-card .cost-badge { right: 4px; top: 4px; padding: 2px 6px; font-size: 11px; }
+  .tower-card { min-height: 0; }
+  .tower-card .cost-badge { right: 4px; top: 4px; font-size: 12px; }
   .tower-card-image { width: 48px; height: 48px; margin-top: 14px; }
   .tower-card .tower-name { font-size: 12px; text-align: center; }
   .tower-card .tower-stats,

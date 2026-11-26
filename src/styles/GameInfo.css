@@ -1,43 +1,29 @@
-/* \styles\GameInfo.css */
-.game-info-title { margin: 0 0 8px 0; font-size: 1.1em; font-weight: 700; }
+.game-info { display: flex; flex-direction: column; gap: 14px; }
 
-.panel-sm { background: rgba(128, 128, 128, 0.05); padding: 10px 12px; border-radius: 10px; }
-
-.player-stats .stat-line { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; border-bottom: 1px solid var(--border-ui); gap: 8px; }
-.player-stats .stat-line:last-child { border-bottom: none; }
-.stat-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
-.stat-value { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: var(--text); }
-.stat-value .stat-number { margin-left: 4px; }
-
-.section-subtitle { margin: 0 0 10px 0; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-.nuke-btn { 
-  width: 100%; 
-  padding: 10px; 
-  font-size: 13px; 
-  font-weight: 700;
-  border-radius: 8px;
-  background: var(--btn-bg); 
-  color: var(--btn-text);
-  border: 2px solid var(--accent);
-  cursor: pointer;
-  transition: all 0.2s ease;
+.nuke-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--accent);
 }
-.nuke-btn:not(:disabled):hover {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-.nuke-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  border-color: var(--border-ui);
-}
+.nuke-btn:not(:disabled):hover { background: var(--accent); color: var(--accent-fg); }
+.nuke-btn:disabled { color: var(--text-muted); border-color: var(--border-ui); cursor: not-allowed; }
 
-.ledger-title { margin: 0 0 10px 0; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: flex; justify-content: space-between; align-items: center; }
-
-.ledger-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 3px 4px; border-bottom: 1px solid var(--border-ui); }
-.ledger-row:last-child { border-bottom: none; padding-bottom: 2px; }
-.ledger-label { color: var(--text); font-weight: 500; }
-.ledger-amount { font-weight: 700; font-variant-numeric: tabular-nums; }
-.ledger-amount--gain { color: var(--success-green); }
-.ledger-amount--cost { color: var(--enemy-health-low); }
+/* Ruled like a ledger page. */
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border-ui);
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-amount { font-size: 13px; }
+.ledger-amount--gain { color: var(--success); }
+.ledger-amount--cost { color: var(--danger); }

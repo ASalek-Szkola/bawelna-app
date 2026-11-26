@@ -46,7 +46,7 @@ const QuizFacts = () => {
 
   return (
     <div className="quiz-facts">
-      <div className="quiz-facts-label">Ciekawostka:</div>
+      <div className="quiz-facts-label">Ciekawostka</div>
       <div className="quiz-facts-text">{lastFact ? lastFact.fact : 'Brak ciekawostek'}</div>
     </div>
   );

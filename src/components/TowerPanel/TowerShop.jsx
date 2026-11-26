@@ -11,8 +11,8 @@ const TowerShop = ({ altGraphics = false }) => {
   const { money } = state;
 
   return (
-    <div className="tower-shop panel">
-      <h3>Sklep wieżyczek</h3>
+    <div className="tower-shop">
+      <h3>Wieżyczki</h3>
       <div className="tower-shop-grid">
         {Object.entries(towerConfig).map(([type, data], index) => {
           const level1 = data.levels[0];
@@ -58,14 +58,17 @@ const TowerShop = ({ altGraphics = false }) => {
       <p className="shop-instructions">
         Wybierz wieżyczkę, a następnie kliknij planszę, aby ją postawić (nie można na ścieżce).
       </p>
-      <dl className="hotkey-help">
-        {HOTKEY_HELP.map(([key, label]) => (
-          <div key={key}>
-            <dt><kbd>{key}</kbd></dt>
-            <dd>{label}</dd>
-          </div>
-        ))}
-      </dl>
+      <details className="hotkey-help">
+        <summary>Skróty klawiszowe</summary>
+        <dl>
+          {HOTKEY_HELP.map(([key, label]) => (
+            <div key={key}>
+              <dt><kbd>{key}</kbd></dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </div>
   );
 };

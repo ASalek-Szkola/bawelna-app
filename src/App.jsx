@@ -2,10 +2,10 @@ import { useEffect, useState, useMemo, useRef } from "react";
 import useSettings from "./hooks/useSettings";
 import { waves } from "./utils/plural";
 import { loadBestWaves, recordBestWave, bestWaveKey } from "./utils/storage";
-import GameInfo from "./components/HUD/GameInfo";
+import GameInfo, { PlayerStats } from "./components/HUD/GameInfo";
 import GameBoard from "./components/Board/GameBoard";
 import TowerInfo from "./components/TowerPanel/TowerInfo";
-import WaveManager, { WaveControls } from "./components/HUD/WaveManager";
+import WaveManager, { WaveControls, WaveHeader } from "./components/HUD/WaveManager";
 import TowerShop from "./components/TowerPanel/TowerShop";
 import "./styles/layout.css";
 import Quiz from "./components/Quiz/Quiz";
@@ -85,11 +85,12 @@ const App = () => {
   return (
     <GameContext.Provider value={game}>
       <div className={`app ${theme === "dark" ? "dark-theme" : "light-theme"}`}>
-        <aside className="left-panel panel">
-          <div className="left-panel-header">
-            <h3 className="game-info-title">Stan gry</h3>
+        <header className="topbar">
+          <h1 className="brand">Bawełna</h1>
+          <PlayerStats />
+          <div className="topbar-actions">
             <button
-              className="settings-btn header-btn--push"
+              className="settings-btn"
               onClick={() => updateSettings({ sound: !sound })}
               title={sound ? "Wycisz dźwięk" : "Włącz dźwięk"}
               aria-label="Dźwięk"
@@ -132,22 +133,11 @@ const App = () => {
               </svg>
             </button>
           </div>
-          <div className="panel-section panel-section--info">
-            <GameInfo />
-          </div>
-          <div className="panel-section panel-section--wave">
-            <WaveManager />
-          </div>
-          <div className="wave-controls-slot">
-            <WaveControls
-              autoStartNextWave={autoStart}
-              onAutoStartChange={(value) => updateSettings({ autoStart: value })}
-            />
-          </div>
-        </aside>
+        </header>
 
-        <main className="center-panel">
-          <div className="center-inner">
+        <main className="stage">
+          <section className="board-column" aria-label="Plansza">
+            <WaveHeader />
             <div className="center-board-area" ref={boardAreaRef}>
               <Tutorial />
               <div
@@ -177,18 +167,24 @@ const App = () => {
                 </div>
               </div>
             </div>
+            <WaveControls
+              autoStartNextWave={autoStart}
+              onAutoStartChange={(value) => updateSettings({ autoStart: value })}
+            />
+          </section>
 
-            {quizEnabled && (
-              <div className="bottom-ticker">
-                <QuizFacts />
-              </div>
-            )}
-          </div>
+          <aside className="sidebar">
+            {game.selectedTower ? <TowerInfo /> : <TowerShop altGraphics={altGraphics} />}
+            <WaveManager />
+            <GameInfo />
+          </aside>
         </main>
 
-        <aside className="right-panel panel">
-          {game.selectedTower ? <TowerInfo /> : <TowerShop altGraphics={altGraphics} />}
-        </aside>
+        {quizEnabled && (
+          <footer className="bottom-ticker">
+            <QuizFacts />
+          </footer>
+        )}
 
         <Quiz key={state.quizQuestion?.id ?? "none"} />
 

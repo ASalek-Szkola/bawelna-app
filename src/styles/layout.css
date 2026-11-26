@@ -1,149 +1,152 @@
-/* \styles\layout.css */
+/*
+ * Desktop: top bar, then the board column with the side panel to its right,
+ * then the fact ticker. The board gets every pixel the side panel leaves.
+ */
 .app {
   /* 100% rather than 100vw, which counts the scrollbar and adds a sideways scroll. */
   width: 100%;
   height: 100vh;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 20px 16px;
   overflow: hidden;
-  box-sizing: border-box;
   background-color: var(--bg-app);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
-.left-panel, .right-panel { height: 100%; overflow-y: auto; }
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.brand {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text);
+}
+.player-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+.stat-chip--money svg { color: var(--text); }
+.stat-chip--health svg { color: var(--accent); }
+.stat-number { font-size: 18px; font-weight: 500; }
+.stat-unit { font-size: 13px; color: var(--text-muted); }
 
-.left-panel {
-  flex: 0 0 280px;
-  display: flex; 
-  flex-direction: column; 
-  padding: 12px 16px;
+.topbar-actions { margin-left: auto; display: flex; gap: 6px; }
+.settings-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-ui);
+  background: var(--bg-panel);
+  color: var(--text);
+}
+.settings-btn:hover { background: var(--bg-hover); }
+.settings-btn[aria-pressed="false"] { color: var(--text-muted); }
+
+/* ---------- Stage: board column + side panel ---------- */
+.stage {
+  display: flex;
+  gap: 16px;
+  min-height: 0;
 }
 
-.center-panel {
+.board-column {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  overflow: hidden;
-}
-
-.center-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 100%;
+  gap: 10px;
 }
 
 .center-board-area {
   position: relative;
   flex: 1;
-  padding: 12px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
   min-height: 0;
-}
-
-.right-panel {
-  flex: 0 0 320px;
-  height: 100%;
-  padding: 8px 8px 8px 16px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background-color: var(--bg-panel);
-}
-
-.right-panel > .panel { width: 100%; box-sizing: border-box; }
-
-.panel-section { margin-bottom: 10px; }
-.panel h3 { margin-top: 0; }
-
-/* Tall enough for the longest fact, so the board above does not jump when the text changes. */
-.bottom-ticker { flex-shrink: 0; min-height: calc(4 * 1.4em + 24px); position: relative; margin-top: auto; margin-bottom: 12px; width: 100%; max-width: 1000px; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); box-shadow: 0 8px 30px rgba(0,0,0,0.18); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; font-size: 14px; }
-
-/* Pinned to the bottom so the start button never moves when rows above appear. */
-.wave-controls-slot { margin-top: auto; padding-top: 10px; }
-
-.left-panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.left-panel-header .game-info-title { margin: 0; }
-.left-panel-header .header-btn--push { margin-left: auto; }
-
-.settings-btn {
-  width: 36px;
-  height: 36px;
-  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+}
+
+.sidebar {
+  flex: 0 0 340px;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid var(--border-ui);
-  background: var(--bg-card);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+/* Small headed blocks inside the side panel, split by a rule. */
+.side-block { padding-top: 12px; border-top: 1px solid var(--border-ui); }
+.side-title {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- Fact ticker ---------- */
+/* Tall enough for a two-line fact, so the board above does not jump when the text changes. */
+.bottom-ticker {
+  min-height: calc(2 * 1.45em + 24px);
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
   color: var(--text);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-.settings-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.settings-btn:active {
-  transform: translateY(0);
-}
-
-.settings-btn svg {
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.settings-btn:hover svg {
-  transform: rotate(45deg) scale(1.1);
-}
-
-
+/* ---------- Stacked: tablets and small windows ---------- */
 @media (max-width: 1024px) {
-  .app { flex-direction: column; overflow-y: auto; height: auto; min-height: 100vh; }
-  .left-panel { flex: none; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 16px; }
-  .left-panel > .panel-section { flex: 1; min-width: 250px; margin-bottom: 0; }
-  .wave-controls-slot { flex: 1; min-width: 250px; margin-top: 0; padding-top: 0; }
-  .left-panel-header { width: 100%; margin-bottom: 0; }
-  /* Board, then shop, then facts: the shop sits right under the board. */
-  .center-panel, .center-inner { display: contents; }
-  .left-panel { order: 1; }
-  .center-board-area { order: 2; flex: none; padding: 0 16px 12px; }
-  .right-panel { order: 3; flex: none; width: 100%; height: auto; overflow: visible; padding: 0 16px 12px; background: transparent; }
-  .bottom-ticker { order: 4; margin: 0 16px 16px; width: auto; max-width: none; }
+  .app { height: auto; min-height: 100vh; overflow: visible; grid-template-rows: auto auto auto; }
+  .stage { flex-direction: column; }
+  .center-board-area { flex: none; }
+  .sidebar { flex: none; overflow: visible; }
+  /* Shop first and full width; wave details and ledger share a row below it. */
+  .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  .sidebar > :first-child { grid-column: 1 / -1; }
+  .sidebar .side-block:first-child { border-top: none; padding-top: 0; }
 }
 
+/* ---------- Phones ---------- */
 @media (max-width: 600px) {
-  /* On phones the left panel's parts join the page flow, so the board sits
-     right under the stats instead of below the whole panel. */
-  .left-panel { display: contents; }
-  .left-panel-header { order: 1; width: auto; padding: 12px 16px 8px; }
-  .panel-section--info { order: 2; }
-  .center-board-area { order: 3; flex-direction: column; }
-  .right-panel { order: 4; }
-  .wave-controls-slot { order: 5; }
-  .bottom-ticker { order: 6; margin: 0 16px 12px; }
-  .panel-section--wave { order: 7; }
-  .left-panel > .panel-section,
-  .wave-controls-slot { flex: none; min-width: 0; margin: 0 16px 12px; padding: 0; }
-  .tower-top { flex-direction: column; align-items: center; }
-  .tower-actions { grid-template-columns: 1fr; }
+  .app { padding: 10px 12px 14px; gap: 10px; }
+  .brand { font-size: 24px; }
+  .topbar { gap: 8px 12px; }
+  .player-stats { order: 3; width: 100%; }
+  .stat-chip { flex: 1; min-height: 36px; padding: 4px 10px; }
+  .settings-btn { width: 40px; height: 40px; }
+  .center-board-area { flex-direction: column; }
+  .sidebar { display: flex; padding: 12px; }
   .bottom-ticker { min-height: 0; }
   .quiz-facts { flex-direction: column; gap: 4px; }
+  .tower-top { flex-direction: column; align-items: center; }
+  .tower-actions { grid-template-columns: 1fr; }
 }

@@ -1,122 +1,113 @@
-.wave-control { 
-  background: transparent;
-  border: none;
-  padding: 0;
+/* ---------- Wave header over the board ---------- */
+.wave-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 24px;
+}
+.wave-heading {
   margin: 0;
-  box-shadow: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  line-height: 0.9;
+  white-space: pre;
 }
-.wave-title { margin: 0 0 10px 0; }
-.wave-progress { margin-bottom: 10px; }
-.progress-track { height: 10px; background: rgba(0,0,0,0.06); border-radius: 6px; overflow: hidden; }
-.progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
-.progress-label { font-size: 12px; color: var(--text); margin-top: 6px; }
-.wave-upcoming { margin-top: 6px; }
-.upcoming-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
-.upcoming-list { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-.enemy-tile { position: relative; height: 28px; padding: 0 6px; gap: 3px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-ui); }
-.enemy-count { font-size: 13px; font-weight: 700; color: var(--text); }
-.toughness { font-weight: 700; color: var(--enemy-health-low); }
-.wave-upcoming--secondary { opacity: 0.7; }
-.wave-upcoming--secondary .enemy-tile { height: 24px; }
-.wave-upcoming--secondary .enemy-img { width: 16px; height: 16px; }
-.enemy-img { width: 20px; height: 20px; object-fit: contain; }
-.wave-reward { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-.reward-label { font-size: 13px; color: var(--text-muted); }
-.reward-value { font-weight: 800; }
-.wave-actions { margin-top: 0; }
-.primary-btn { 
-  width: 100%; 
-  padding: 12px 12px; 
-  border-radius: 10px; 
-  background: var(--btn-bg); 
-  color: var(--btn-text); 
-  border: 2px solid var(--accent-color); 
-  font-weight: 700; 
-  margin: 0;
-}
-.primary-btn:disabled { 
-  opacity: 0.6; 
-  cursor: not-allowed; 
-}
+.wave-kicker { font-size: 22px; color: var(--text-muted); font-weight: 600; }
+.wave-number { font-family: var(--font-display); font-size: 52px; font-weight: 700; color: var(--text); }
+.wave-total { font-size: 18px; color: var(--text-muted); }
 
-.auto-start-row {
+/* One mark per campaign wave: cleared, current, still to come. */
+.wave-marks {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.wave-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--wave-todo); }
+.wave-mark--done { background: var(--wave-done); }
+.wave-mark--current { background: var(--wave-current); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
+.wave-endless { margin-bottom: 6px; font-size: 13px; color: var(--text-muted); }
+
+.wave-progress { margin: 0 0 4px auto; display: flex; align-items: center; gap: 8px; min-width: 180px; }
+.progress-track { flex: 1; height: 6px; background: var(--wave-todo); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.3s var(--ease-out); }
+.progress-label { font-size: 13px; color: var(--text-muted); min-width: 4ch; text-align: right; }
+
+/* ---------- Controls under the board ---------- */
+.wave-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.primary-btn {
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.primary-btn:hover:not(:disabled) { filter: brightness(1.15); }
+.primary-btn:disabled { background: var(--wave-todo); color: var(--text-muted); cursor: not-allowed; }
+
+.speed-controls { display: flex; gap: 4px; }
+.speed-btn {
+  width: 48px;
+  min-height: 40px;
+  padding: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-ui);
+  background: var(--bg-panel);
+  color: var(--text);
 }
+.speed-btn:hover:not(:disabled) { border-color: var(--text); }
+.speed-btn.active { background: var(--primary-bg); color: var(--primary-fg); border-color: var(--primary-bg); }
+.speed-btn:disabled { color: var(--text-muted); opacity: 0.6; cursor: not-allowed; }
 
-.auto-start-row label {
+.auto-start-row { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.auto-start-row label { font-size: 14px; color: var(--text-muted); }
+
+/* ---------- Wave details in the side panel ---------- */
+.wave-section { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-ui); }
+.upcoming-label {
+  margin-bottom: 4px;
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
-
-.speed-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-/* Speed Controls */
-.speed-controls {
-  display: flex;
-  gap: 6px;
-  margin: 0;
-  justify-content: center;
-}
-
-.speed-controls--below {
-  margin-top: 8px; /* spacing under start button */
-}
-
-.speed-btn {
-  flex: 1;
-  padding: 7px 0;
-  border-radius: 8px;
-  border: 1px solid var(--border-ui);
-  background: var(--bg-card);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+.toughness { margin-left: 6px; letter-spacing: 0; text-transform: none; color: var(--danger); }
+.upcoming-list { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.enemy-tile {
+  position: relative;
+  height: 30px;
+  padding: 0 8px 0 4px;
+  gap: 4px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.speed-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
-}
-
-.speed-btn:active {
-  transform: translateY(0);
-}
-
-.speed-btn.active {
-  background: var(--accent);
-  color: var(--accent-fg);
-  border-color: var(--accent);
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-
-/* Auto Start Option */
-/* Note: custom checkbox styles removed; using pill-toggle from Settings for consistency */
-
-.wave-section {
   background: var(--bg-card);
   border: 1px solid var(--border-ui);
-  border-radius: 12px;
-  padding: 12px 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  width: 100%;
 }
-
-.top-section { margin-bottom: 10px; }
-.actions-section { margin-bottom: 0px; }
+.enemy-count { font-family: var(--font-num); font-size: 13px; color: var(--text); }
+.enemy-img { width: 22px; height: 22px; object-fit: contain; }
+.wave-upcoming--secondary .enemy-tile { height: 26px; }
+.wave-upcoming--secondary .enemy-img { width: 18px; height: 18px; }
+.wave-upcoming--secondary .enemy-count { color: var(--text-muted); }
+.wave-reward { display: flex; align-items: baseline; justify-content: space-between; }
+.reward-label { font-size: 14px; color: var(--text-muted); }
+.reward-value { color: var(--success); }
 
 /* Enemy details on hover or keyboard focus. */
 .enemy-tooltip {
@@ -130,16 +121,22 @@
   width: max-content;
   max-width: 220px;
   padding: 6px 9px;
-  border-radius: 8px;
-  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
   background: var(--modal-bg);
   color: var(--text);
-  box-shadow: var(--panel-shadow);
-  font-size: 12px;
+  box-shadow: var(--float-shadow);
+  font-size: 13px;
   line-height: 1.35;
   pointer-events: none;
 }
-.enemy-tooltip strong { font-size: 13px; }
+.enemy-tooltip strong { font-size: 14px; }
 .enemy-tile:hover .enemy-tooltip,
 .enemy-tile:focus-visible .enemy-tooltip { display: flex; }
-.enemy-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@media (max-width: 600px) {
+  .wave-number { font-size: 40px; }
+  .wave-progress { margin-left: 0; width: 100%; }
+  .wave-controls .primary-btn { flex: 1 1 100%; }
+  .auto-start-row { margin-left: 0; }
+}

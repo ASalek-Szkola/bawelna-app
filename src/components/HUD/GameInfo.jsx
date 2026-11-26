@@ -4,25 +4,38 @@ import { canCastNuke } from '../../engine/gameReducer';
 import { ECONOMY_BALANCE } from '../../utils/economyUtils';
 import '../../styles/GameInfo.css';
 
+// Same 24 px grid and 2 px stroke as the header icons.
 const IconHeart = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-    <path d="M12 21s-7-4.35-9-6.36C1.09 12.95 2 9.5 5 7.5 7 6 9 7 12 9c3-2 5-3 7-1.5 3 2 3.91 5.45 2 7.14C19 16.65 12 21 12 21z" fill="currentColor" />
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
   </svg>
 );
 
 const IconCoin = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
-    <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.2" fill="none" />
-    <path d="M10.5 9.5h3M10.5 14.5h3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="8" />
+    <path d="M9.5 10h5M9.5 14h5" />
   </svg>
 );
 
-const StatLine = ({ label, value, icon: IconComponent }) => (
-  <div className="stat-line">
-    <div className="stat-label">{label}</div>
-    <div className="stat-value"><IconComponent /> <div className="stat-number">{value}</div></div>
-  </div>
-);
+/** Money and health as two chips for the top bar. */
+export const PlayerStats = () => {
+  const { state } = useGameContext();
+  return (
+    <div className="player-stats" aria-label="Stan gracza">
+      <div className="stat-chip stat-chip--money">
+        <IconCoin />
+        <span className="stat-number num">{state.money}</span>
+        <span className="stat-unit">monet</span>
+      </div>
+      <div className="stat-chip stat-chip--health">
+        <IconHeart />
+        <span className="stat-number num">{state.health}</span>
+        <span className="stat-unit">życia</span>
+      </div>
+    </div>
+  );
+};
 
 const SUMMARY_ROWS = [
   ['killReward', 'Eliminacje wrogów'],
@@ -49,45 +62,40 @@ const NukeButton = () => {
   );
 };
 
+/** Bomb and the money ledger for the side panel. */
 const GameInfo = () => {
   const { state } = useGameContext();
-  const { health, wave, money, summary, lastSummary } = state;
+  const { wave, summary, lastSummary } = state;
   const shown = lastSummary ?? summary;
-  // The wave number lives in the wave card; this box only shows money and kills, once there are any.
   const hasLedger = shown.kills > 0 || shown.spent > 0 || SUMMARY_ROWS.some(([key]) => shown[key] > 0);
 
   return (
     <div className="game-info">
-      <div className="player-stats panel-sm">
-        <StatLine label="Życie" value={health} icon={IconHeart} />
-        <StatLine label="Monety" value={money} icon={IconCoin} />
-      </div>
-
-      <div className="skills-section panel-sm" style={{ marginTop: '8px' }}>
-        <h4 className="section-subtitle">Umiejętności</h4>
+      <section className="side-block skills-section" aria-labelledby="skills-title">
+        <h3 id="skills-title" className="side-title">Umiejętności</h3>
         <NukeButton />
-      </div>
+      </section>
 
       {hasLedger && (
-        <div className="ledger-section panel-sm" style={{ marginTop: '8px' }}>
-          <h4 className="ledger-title">Bilans fali {lastSummary ? wave - 1 : wave}</h4>
+        <section className="side-block ledger-section" aria-labelledby="ledger-title">
+          <h3 id="ledger-title" className="side-title">Bilans fali {lastSummary ? wave - 1 : wave}</h3>
           <div className="ledger-row">
             <span className="ledger-label">Pokonani wrogowie</span>
-            <span className="ledger-amount">{shown.kills}</span>
+            <span className="ledger-amount num">{shown.kills}</span>
           </div>
           {SUMMARY_ROWS.filter(([key]) => shown[key] > 0).map(([key, label]) => (
             <div key={key} className="ledger-row">
               <span className="ledger-label">{label}</span>
-              <span className="ledger-amount ledger-amount--gain">+{shown[key]}</span>
+              <span className="ledger-amount ledger-amount--gain num">+{shown[key]}</span>
             </div>
           ))}
           {shown.spent > 0 && (
             <div className="ledger-row">
               <span className="ledger-label">Wydatki</span>
-              <span className="ledger-amount ledger-amount--cost">-{shown.spent}</span>
+              <span className="ledger-amount ledger-amount--cost num">−{shown.spent}</span>
             </div>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

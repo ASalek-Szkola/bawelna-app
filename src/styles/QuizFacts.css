@@ -1,3 +1,12 @@
 .quiz-facts { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-width: 0; }
 .quiz-facts-label { font-weight: 700; white-space: nowrap; }
 .quiz-facts-text { color: var(--text); word-break: break-word; line-height: 1.4; }
+.quiz-facts { align-items: baseline; }
+.quiz-facts-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.quiz-facts-text { font-family: var(--font-display); font-size: 16px; font-weight: 600; }

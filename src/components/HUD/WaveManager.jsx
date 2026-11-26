@@ -42,39 +42,62 @@ const WaveProgress = () => {
   const { total, remaining } = useSnapshot();
   const percentComplete = total ? Math.round(((total - remaining) / total) * 100) : 0;
   return (
-    <div className="wave-progress">
+    <div className="wave-progress" aria-label={`Fala ukończona w ${percentComplete}%`}>
       <div className="progress-track">
         <div className="progress-fill" style={{ width: `${percentComplete}%` }} />
       </div>
-      <div className="progress-label">{percentComplete}% ukończono</div>
+      <span className="progress-label num">{percentComplete}%</span>
     </div>
   );
 };
 
+/** Large wave number over the board, with one mark per wave of the campaign. */
+export const WaveHeader = () => {
+  const { state } = useGameContext();
+  const { wave, phase } = state;
+  const inCampaign = wave <= FINAL_WAVE;
+  return (
+    <div className="wave-header">
+      <h2 className="wave-heading">
+        <span className="wave-kicker">Fala </span>
+        <span className="wave-number num">{wave}</span>
+        {inCampaign && <span className="wave-total num"> / {FINAL_WAVE}</span>}
+      </h2>
+      {inCampaign ? (
+        <ol className="wave-marks" aria-label={`Ukończone fale: ${wave - 1} z ${FINAL_WAVE}`}>
+          {Array.from({ length: FINAL_WAVE }, (_, i) => {
+            const n = i + 1;
+            const status = n < wave ? 'done' : n === wave ? 'current' : 'todo';
+            return <li key={n} className={`wave-mark wave-mark--${status}`} />;
+          })}
+        </ol>
+      ) : (
+        <span className="wave-endless">Tryb nieskończony</span>
+      )}
+      {phase === PHASE.WAVE && <WaveProgress />}
+    </div>
+  );
+};
+
+/** What the current and next wave bring, and the reward for clearing it. */
 const WaveManager = () => {
   const { state, waveData, nextWaveData } = useGameContext();
-  const { wave, phase } = state;
-  const waveActive = phase === PHASE.WAVE;
+  const waveActive = state.phase === PHASE.WAVE;
   const farmIncome = getFarmIncome(state);
 
-  if (!waveData) return <div className="wave-manager panel">Brak danych fali</div>;
+  if (!waveData) return <div className="wave-section">Brak danych fali</div>;
 
   const totalReward = waveData.reward + farmIncome;
 
   return (
-    <div className="panel wave-section top-section">
-      <h3 className="wave-title">Fala {wave}{wave <= FINAL_WAVE ? ` / ${FINAL_WAVE}` : ''}</h3>
-
-      <WaveProgress />
-
-      <WaveComposition label={waveActive ? 'W tej fali:' : 'Ta fala:'} waveData={waveData} />
-      <WaveComposition label="Następna:" waveData={nextWaveData} secondary />
-
+    <section className="wave-section" aria-label="Skład fal">
+      <WaveComposition label={waveActive ? 'W tej fali' : 'Ta fala'} waveData={waveData} />
+      <WaveComposition label="Następna" waveData={nextWaveData} secondary />
       <div className="wave-reward">
-        <div className="reward-label">Nagroda (Baza + Farmy)</div>
-        <div className="reward-value"><strong>{totalReward}</strong></div>
+        <span className="reward-label">Nagroda za falę{farmIncome > 0 ? ' z farmami' : ''}</span>
+        <span className="reward-value num">+{totalReward}</span>
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -102,12 +125,12 @@ export const WaveControls = ({ autoStartNextWave, onAutoStartChange }) => {
   const onGameSpeedChange = actions.setGameSpeed;
 
   return (
-    <div className="panel wave-section actions-section">
+    <div className="wave-controls">
       <button className="primary-btn" onClick={actions.startWave} disabled={phase !== PHASE.BUILD} title="Skrót: spacja" aria-keyshortcuts="Space">
         {waveActive ? 'Fala trwa' : (gameOver ? 'Koniec gry' : 'Rozpocznij falę')}
       </button>
 
-      <div className="speed-controls speed-controls--below">
+      <div className="speed-controls" role="group" aria-label="Prędkość gry">
         <button className={`speed-btn ${isPaused ? 'active' : ''}`} onClick={onPauseToggle} disabled={!waveActive} title="Pauza (P)" aria-label="Pauza" aria-keyshortcuts="P"><PauseIcon /></button>
         {[1, 2, 3].map((speed) => (
           <button
