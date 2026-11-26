@@ -5,9 +5,8 @@
   transform: translateX(-50%);
   background: var(--modal-bg);
   color: var(--modal-text);
-  border: 1px solid var(--border-ui);
-  border-left: 4px solid var(--enemy-health-low);
-  border-radius: 8px;
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
   box-shadow: var(--box-shadow);
   padding: 10px 18px;
   font-weight: 600;

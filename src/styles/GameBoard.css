@@ -1,8 +1,7 @@
 .game-board-wrapper {
   position: relative;
   background: var(--board-bg);
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  border-radius: var(--radius);
   border: 4px solid var(--board-border);
   overflow: hidden;
   margin: 0 auto;
@@ -24,7 +23,7 @@
 }
 .shot-line--frost-tower { stroke: #9ad8ff; }
 .shot-line--heavy-picker, .shot-line--sniper-picker { stroke-width: 4; }
-.light-theme .shot-line { stroke: #b5651d; }
+.light-theme .shot-line { stroke: #1f2a44; }
 .light-theme .shot-line--frost-tower { stroke: #2f8fd0; }
 @keyframes shot-fade {
   from { opacity: 0.95; }
@@ -35,14 +34,15 @@
   position: absolute;
   z-index: 16;
   pointer-events: none;
+  font-family: var(--font-num);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 500;
   color: #fff6d0;
   text-shadow: 0 0 3px #000, 0 1px 2px #000;
   transform: translate(-50%, -50%);
   animation: kill-reward-rise 0.7s ease-out forwards;
 }
-.light-theme .kill-reward { color: #9a6a00; text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9); }
+.light-theme .kill-reward { color: #1f2a44; text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9); }
 @keyframes kill-reward-rise {
   from { opacity: 1; transform: translate(-50%, -50%); }
   to { opacity: 0; transform: translate(-50%, -180%); }
@@ -53,7 +53,8 @@
 
 /* Direction arrows and entry/exit labels drawn on the path. */
 .path-arrow { fill: none; stroke: rgba(0, 0, 0, 0.35); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.light-theme .path-arrow { stroke: rgba(80, 50, 10, 0.35); }
-.path-label text { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; fill: #fff; }
-.path-label--start rect { fill: #2e7d4f; }
-.path-label--end rect { fill: #b3261e; }
+.light-theme .path-arrow { stroke: rgba(31, 42, 68, 0.3); }
+.path-label text { font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; fill: var(--primary-fg); }
+.path-label--start rect { fill: var(--primary-bg); }
+.path-label--end rect { fill: var(--accent); }
+.path-label--end text { fill: var(--accent-fg); }

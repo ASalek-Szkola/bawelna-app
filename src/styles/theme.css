@@ -1,72 +1,148 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import '@fontsource/spectral/600.css';
+@import '@fontsource/spectral/700.css';
+@import '@fontsource/ibm-plex-sans-condensed/400.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+@import '@fontsource/ibm-plex-sans-condensed/700.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
-  /* Modern semantic variables (provide safe fallbacks for legacy names) */
-  --bg-app: #f4f1ea;
-  --bg-panel: #ffffff;
-  --accent: #8b4513;
-  --text: #2c2c2c;
+/*
+ * Palette: raw cotton paper, indigo ink and madder red, the dyes cotton was
+ * coloured with. Dark mode is ink at night with paper-coloured text.
+ * Every theme value lives on .light-theme / .dark-theme; :root repeats the
+ * light set for anything rendered outside .app.
+ */
+:root,
+.light-theme {
+  --bg-app: #f3efe6;
+  --bg-panel: #fbf9f4;
+  --bg-card: #fbf9f4;
+  --bg-hover: #ede7da;
+  --text: #1f2a44;
+  --text-muted: #5a6175;
+  --border-ui: #d9d2c3;
+  --border-strong: #c9c0ad;
 
-  /* legacy compatibility variables */
+  --accent: #a3392b;
+  --accent-rgb: 163, 57, 43;
+  --accent-fg: #fbf9f4;
+  /* The main action is ink, not red, so red stays for selection and danger. */
+  --primary-bg: #1f2a44;
+  --primary-fg: #fbf9f4;
+  --success: #3d6b45;
+  --danger: #a3392b;
+  --warning: #8a5a00;
+
+  --board-bg: #e8e1cf;
+  --board-border: #d9d2c3;
+  --path-color: #c7ae84;
+  --selection-dim: rgba(31, 42, 68, 0.14);
+  --range-fill: rgba(31, 42, 68, 0.08);
+  --range-border: rgba(31, 42, 68, 0.7);
+  --preview-valid-fill: rgba(61, 107, 69, 0.3);
+  --preview-valid-border: #3d6b45;
+  --preview-invalid-fill: rgba(163, 57, 43, 0.3);
+  --preview-invalid-border: #a3392b;
+
+  --wave-done: #1f2a44;
+  --wave-current: #a3392b;
+  --wave-todo: #d9d2c3;
+
+  --enemy-bar-bg: rgba(31, 42, 68, 0.3);
+  --enemy-health-high: #3d8b4f;
+  --enemy-health-mid: #c27a12;
+  --enemy-health-low: #b3261e;
+
+  --modal-overlay: rgba(31, 42, 68, 0.45);
+  --modal-bg: #fbf9f4;
+  --float-shadow: 0 12px 32px rgba(31, 42, 68, 0.18);
+  --toggle-off-bg: rgba(31, 42, 68, 0.2);
+}
+
+.dark-theme {
+  --bg-app: #121826;
+  --bg-panel: #1a2133;
+  --bg-card: #222b40;
+  --bg-hover: #2a3450;
+  --text: #ece6d8;
+  --text-muted: #a4aab9;
+  --border-ui: rgba(236, 230, 216, 0.12);
+  --border-strong: rgba(236, 230, 216, 0.24);
+
+  --accent: #e0846f;
+  --accent-rgb: 224, 132, 111;
+  --accent-fg: #121826;
+  --primary-bg: #ece6d8;
+  --primary-fg: #121826;
+  --success: #8cc59a;
+  --danger: #e0846f;
+  --warning: #e3b55b;
+
+  --board-bg: #222a3a;
+  --board-border: #2a3450;
+  --path-color: #4b4536;
+  --selection-dim: rgba(0, 0, 0, 0.35);
+  --range-fill: rgba(236, 230, 216, 0.08);
+  --range-border: rgba(236, 230, 216, 0.7);
+  --preview-valid-fill: rgba(140, 197, 154, 0.3);
+  --preview-valid-border: #8cc59a;
+  --preview-invalid-fill: rgba(224, 132, 111, 0.3);
+  --preview-invalid-border: #e0846f;
+
+  --wave-done: #ece6d8;
+  --wave-current: #e0846f;
+  --wave-todo: #2c3549;
+
+  --enemy-bar-bg: rgba(0, 0, 0, 0.4);
+  --enemy-health-high: #6fcf87;
+  --enemy-health-mid: #e3b55b;
+  --enemy-health-low: #e0846f;
+
+  --modal-overlay: rgba(5, 8, 15, 0.6);
+  --modal-bg: #1a2133;
+  --float-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --toggle-off-bg: rgba(236, 230, 216, 0.22);
+}
+
+/* Older names still used by components. Declared next to the theme classes so
+   var() resolves against the active theme, not against :root. */
+:root,
+.light-theme,
+.dark-theme {
   --bg-main: var(--bg-app);
   --bg-sidebar: var(--bg-panel);
-  --bg-card: var(--bg-panel);
   --text-main: var(--text);
-  --border-ui: rgba(44,44,44,0.08);
-  --border-color: rgba(0,0,0,0.06);
-
-  --path-color: #ffd700;
-  --board-bg: var(--bg-panel);
-  /* Darkens the board behind a selected tower's range. */
-  --selection-dim: rgba(0,0,0,0.45);
-
-  /* Interaction & UI */
-  --button-bg: rgba(255,255,255,0.85);
+  --border-color: var(--border-strong);
+  --button-bg: var(--bg-card);
   --button-text: var(--text);
-  --button-border: transparent;
+  --button-border: var(--border-strong);
   --button-selected-bg: var(--accent);
   --button-selected-text: var(--accent-fg);
-  /* Text on an accent background. */
-  --accent-fg: #ffffff;
-  --toggle-off-bg: rgba(0,0,0,0.18);
-  --btn-bg: var(--button-bg);
-  --btn-text: var(--button-text);
+  --btn-bg: var(--bg-card);
+  --btn-text: var(--text);
   --accent-color: var(--accent);
-
-  /* Range / preview */
-  --range-fill: rgba(60,200,80,0.18);
-  --range-border: rgba(60,200,80,0.9);
-  --preview-valid-fill: rgba(60,200,80,0.35);
-  --preview-valid-border: rgba(60,200,80,0.9);
-  --preview-invalid-fill: rgba(255,80,80,0.35);
-  --preview-invalid-border: rgba(255,80,80,0.9);
-
-  /* Enemy health */
-  --enemy-bar-bg: rgba(0,0,0,0.25);
-  --enemy-health-high: #2ecc71;
-  --enemy-health-mid: #e67e22;
-  --enemy-health-low: #e74c3c;
-
-  /* Panel styling */
-  --panel-radius: 12px;
-  --panel-shadow: 0 4px 20px rgba(0,0,0,0.15);
-
-  /* Modal backdrop */
-  --modal-overlay: rgba(0,0,0,0.45);
-  --modal-bg: rgba(255,255,255,0.9);
+  --shop-item-bg: var(--bg-card);
+  --shop-item-text: var(--text);
+  --panel-bg: var(--bg-panel);
   --modal-text: var(--text);
+  --success-green: var(--success);
+  --panel-shadow: var(--float-shadow);
+  --box-shadow: var(--float-shadow);
+  --panel-radius: 8px;
+}
 
-  --box-shadow: var(--panel-shadow);
-  --text-muted: #666666;
+:root {
+  --font-display: 'Spectral', Georgia, serif;
+  --font-body: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-num: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --success-green: #2ecc71;
-  --board-border: rgba(139,69,19,0.06);
-  --shop-item-bg: #ffffff;
-  --shop-item-text: #1a1a1a;
-  --bg-hover: #f0ece2;
-
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 400;
   color-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -74,58 +150,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.light-theme {
-  --bg-app: #f4f1ea;
-  --bg-panel: #ffffff;
-  --accent: #8b4513;
-  --accent-rgb: 139, 69, 19;
-  --text: #2c2c2c;
-  --bg-main: var(--bg-app);
-  --bg-sidebar: var(--bg-panel);
-  --bg-card: var(--bg-panel);
-  --text-main: var(--text);
-  --panel-bg: rgba(255,255,255,0.9);
-  --board-border: rgba(139,69,19,0.08);
-  /* A field with a dirt road reads softer than white with bright yellow. */
-  --board-bg: #e4e8d4;
-  --path-color: #c8a26a;
-  --selection-dim: rgba(40,30,10,0.15);
-}
-
-.dark-theme {
-  --bg-app: #121212;
-  --bg-panel: #1e1e1e;
-  --accent: #ffd700;
-  --accent-rgb: 255, 215, 0;
-  --text: #e0e0e0;
-  --bg-main: var(--bg-app);
-  --bg-sidebar: var(--bg-panel);
-  --bg-card: #2a2a2a;
-  --text-main: var(--text);
-  --panel-bg: rgba(30,30,30,0.9);
-  --modal-bg: rgba(30,30,30,0.97);
-  /* Variables defined as var(--text) on :root resolve there, so they must be
-     repeated here or they keep the light theme's dark text. */
-  --modal-text: var(--text);
-  --button-selected-bg: var(--accent);
-  --button-selected-text: var(--accent-fg);
-  --accent-fg: #1a1a1a;
-  --border-ui: rgba(255,255,255,0.1);
-  --toggle-off-bg: rgba(255,255,255,0.22);
-  --board-bg: var(--bg-panel);
-  --button-bg: #333333;
-  --button-text: var(--text);
-  --bg-hover: #333333;
-  --text-muted: #aaaaaa;
-  --shop-item-bg: #2d2d2d;
-  --shop-item-text: #f0f0f0;
-  --btn-bg: #444444;
-  --btn-text: #ffffff;
-  --accent-color: var(--accent);
-  --board-border: #2b2b2b;
-}
-
-/* Global utilities */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -135,29 +159,36 @@ body {
   background-color: var(--bg-app);
 }
 
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; }
+
 button {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--button-border);
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+  padding: 0.55em 1.1em;
+  font: inherit;
   font-weight: 500;
-  font-family: inherit;
   background-color: var(--button-bg);
   color: var(--button-text);
   cursor: pointer;
-  transition: border-color 0.25s, background-color 0.15s;
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
 }
-button:hover { border-color: var(--border-color); }
-button:focus, button:focus-visible { outline: 4px auto -webkit-focus-ring-color; }
+button:hover:not(:disabled) { border-color: var(--text); }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Figures that change during play: fixed width so the layout does not twitch. */
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 
 /* Quiz animations used globally */
 @keyframes quiz-success {
-  0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
-  40% { transform: scale(1.03); box-shadow: 0 8px 32px rgba(40,180,80,0.12); }
-  100% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+  0% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 @keyframes quiz-fail {
   0% { transform: translateY(0); }
   30% { transform: translateY(-6px); }
   100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

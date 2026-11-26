@@ -77,11 +77,11 @@ const Quiz = () => {
                   if (isChecked) {
                     if (c === correct_answer) {
                       bg = 'var(--success-green)';
-                      color = '#fff';
+                      color = 'var(--accent-fg)';
                       border = '1px solid var(--success-green)';
                     } else if (c === selected) {
                       bg = 'var(--enemy-health-low)';
-                      color = '#fff';
+                      color = 'var(--accent-fg)';
                       border = '1px solid var(--enemy-health-low)';
                     }
                   }

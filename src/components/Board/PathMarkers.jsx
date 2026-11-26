@@ -40,11 +40,11 @@ const PathMarkers = ({ path }) => {
         />
       ))}
       <g className="path-label path-label--start" transform={`translate(${start.x} ${start.y})`}>
-        <rect x="-28" y="-11" width="56" height="22" rx="11" />
+        <rect x="-28" y="-11" width="56" height="22" rx="3" />
         <text textAnchor="middle" dominantBaseline="central">START</text>
       </g>
       <g className="path-label path-label--end" transform={`translate(${end.x} ${end.y})`}>
-        <rect x="-30" y="-11" width="60" height="22" rx="11" />
+        <rect x="-30" y="-11" width="60" height="22" rx="3" />
         <text textAnchor="middle" dominantBaseline="central">WYJŚCIE</text>
       </g>
     </g>
