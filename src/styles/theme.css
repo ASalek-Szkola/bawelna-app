@@ -78,9 +78,9 @@
   --danger: #e0846f;
   --warning: #e3b55b;
 
-  --board-bg: #222a3a;
+  --board-bg: #2a3345;
   --board-border: #2a3450;
-  --path-color: #4b4536;
+  --path-color: #5e5442;
   --selection-dim: rgba(0, 0, 0, 0.35);
   --range-fill: rgba(236, 230, 216, 0.08);
   --range-border: rgba(236, 230, 216, 0.7);
@@ -161,7 +161,7 @@ body {
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; }
 
-button {
+button, select, input {
   border-radius: var(--radius-sm);
   border: 1px solid var(--button-border);
   padding: 0.55em 1.1em;
