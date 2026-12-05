@@ -259,6 +259,851 @@
       ],
       "fact": "Martin Luther King Jr. wygłosił je 28 sierpnia 1963 roku podczas Marszu na Waszyngton przed około 250 tysiącami ludzi. Część słynnego fragmentu improwizował. Rok później Kongres uchwalił ustawę o prawach obywatelskich.",
       "correctIndex": 2
+    },
+    {
+      "id": "slavery-1619",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Slavery_in_the_colonial_history_of_the_United_States",
+      "question": "W którym roku pierwsi zniewoleni Afrykanie przybyli do angielskiej kolonii Wirginia?",
+      "options": [
+        "1492",
+        "1619",
+        "1776"
+      ],
+      "fact": "W 1619 roku do Point Comfort w Wirginii przypłynął statek z ponad 20 zniewolonymi Afrykanami. Tę datę często uznaje się za początek niewolnictwa w angielskich koloniach Ameryki Północnej, choć Hiszpanie i Portugalczycy sprowadzali zniewolonych Afrykanów do obu Ameryk już wcześniej.",
+      "correctIndex": 1
+    },
+    {
+      "id": "slave-crops",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Slavery_in_the_United_States",
+      "question": "Jakie były główne produkty wytwarzane przez niewolników w Ameryce?",
+      "options": [
+        "Wino i piwo",
+        "Tytoń i bawełna",
+        "Zboża i owoce"
+      ],
+      "fact": "Zniewoleni ludzie w Ameryce Północnej pracowali głównie przy uprawie tytoniu i bawełny, a na Karaibach i w Brazylii przede wszystkim przy produkcji cukru.",
+      "correctIndex": 1
+    },
+    {
+      "id": "frederick-douglass",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Frederick_Douglass",
+      "question": "Jak nazywał się słynny czarnoskóry lider, który walczył o zniesienie niewolnictwa?",
+      "options": [
+        "Frederick Douglass",
+        "Harriet Tubman",
+        "Sojourner Truth"
+      ],
+      "fact": "Frederick Douglass sam uciekł z niewoli, a potem poświęcił życie walce o zniesienie niewolnictwa w Stanach Zjednoczonych. Był jednym z najsłynniejszych abolicjonistów.",
+      "correctIndex": 0
+    },
+    {
+      "id": "abolition-document",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution",
+      "question": "Który dokument ostatecznie zniósł niewolnictwo w całych Stanach Zjednoczonych?",
+      "options": [
+        "Deklaracja Niepodległości",
+        "Proklamacja Emancypacji",
+        "13. poprawka do Konstytucji"
+      ],
+      "fact": "Proklamacja Emancypacji z 1863 roku uwalniała zniewolonych ludzi tylko w stanach Konfederacji. Niewolnictwo w całym kraju zniosła dopiero 13. poprawka do Konstytucji w 1865 roku.",
+      "correctIndex": 2
+    },
+    {
+      "id": "brazil-slave-trade",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Atlantic_slave_trade",
+      "question": "Do którego kraju przywieziono najwięcej zniewolonych Afrykanów?",
+      "options": [
+        "Jamajka",
+        "Stany Zjednoczone",
+        "Brazylia"
+      ],
+      "fact": "Do Brazylii trafiło prawie 5 milionów zniewolonych Afrykanów, czyli około 40% wszystkich przywiezionych przez Atlantyk. Do kolonii, z których powstały Stany Zjednoczone, trafiło ich niecałe 400 tysięcy.",
+      "correctIndex": 2
+    },
+    {
+      "id": "barack-obama",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Barack_Obama",
+      "question": "Kto był pierwszym czarnoskórym prezydentem Stanów Zjednoczonych?",
+      "options": [
+        "Barack Obama",
+        "Martin Luther King",
+        "Frederick Douglass"
+      ],
+      "fact": "Barack Obama został pierwszym czarnoskórym prezydentem Stanów Zjednoczonych, pełniąc urząd od 2009 do 2017 roku.",
+      "correctIndex": 0
+    },
+    {
+      "id": "fort-sumter",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Fort_Sumter",
+      "question": "Jakie wydarzenie jest uznawane za początek wojny domowej w USA?",
+      "options": [
+        "Bitwa pod Gettysburgiem",
+        "Atak na Fort Sumter",
+        "Proklamacja Emancypacji"
+      ],
+      "fact": "Wojna secesyjna zaczęła się 12 kwietnia 1861 roku, kiedy wojska Konfederacji ostrzelały Fort Sumter w Karolinie Południowej, broniony przez żołnierzy Unii.",
+      "correctIndex": 1
+    },
+    {
+      "id": "abolitionism",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Abolitionism_in_the_United_States",
+      "question": "Który z poniższych ruchów walczył o zniesienie niewolnictwa?",
+      "options": [
+        "Ruch na rzecz równości kobiet",
+        "Abolicjonizm",
+        "Ruch na rzecz praw obywatelskich"
+      ],
+      "fact": "Abolicjonizm to ruch społeczny, który dążył do zniesienia niewolnictwa, a jego najsłynniejszymi przedstawicielami byli Frederick Douglass, Harriet Tubman i Sojourner Truth.",
+      "correctIndex": 1
+    },
+    {
+      "id": "charleston",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Charleston,_South_Carolina",
+      "question": "Jakie miasto było jednym z głównych portów handlowych dla czarnoskórych niewolników w USA?",
+      "options": [
+        "Charleston",
+        "Nowy Jork",
+        "Chicago"
+      ],
+      "fact": "Charleston w Południowej Karolinie był jednym z głównych portów handlowych, do którego przybywali czarnoskórzy niewolnicy transportowani przez Atlantyk.",
+      "correctIndex": 0
+    },
+    {
+      "id": "civil-war-end",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/American_Civil_War",
+      "question": "W którym roku zakończyła się Wojna Secesyjna?",
+      "options": [
+        "1863",
+        "1865",
+        "1870"
+      ],
+      "fact": "Wojna Secesyjna zakończyła się w 1865 roku, kiedy wojska Konfederacji poddały się wojskom Unii, co doprowadziło do zniesienia niewolnictwa.",
+      "correctIndex": 1
+    },
+    {
+      "id": "uncle-toms-cabin",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
+      "question": "Kto napisał powieść „Chata wuja Toma” (1852)?",
+      "options": [
+        "Abraham Lincoln",
+        "Frederick Douglass",
+        "Harriet Beecher Stowe"
+      ],
+      "fact": "Harriet Beecher Stowe napisała „Chatę wuja Toma”, która pokazała czytelnikom okrucieństwo niewolnictwa i wzmocniła ruch abolicjonistyczny w USA.",
+      "correctIndex": 2
+    },
+    {
+      "id": "haiti-abolition",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+      "question": "Które państwo jako pierwsze powstało w wyniku udanego powstania zniewolonych ludzi?",
+      "options": [
+        "Brazylia",
+        "Haiti",
+        "USA"
+      ],
+      "fact": "Haiti ogłosiło niepodległość w 1804 roku, po rewolucji zniewolonych ludzi przeciwko Francji. Było pierwszym państwem w obu Amerykach, które zniosło niewolnictwo na stałe.",
+      "correctIndex": 1
+    },
+    {
+      "id": "middle-passage",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Middle_Passage",
+      "question": "Co oznacza termin 'middle passage' w kontekście niewolnictwa?",
+      "options": [
+        "Proces zniesienia niewolnictwa",
+        "Transport czarnoskórych niewolników przez Atlantyk",
+        "Nazwa dla handlu bronią"
+      ],
+      "fact": "Middle Passage to nazwa morskiej podróży zniewolonych Afrykanów przez Atlantyk. Miliony ludzi przewożono w strasznych warunkach, a wielu z nich nie przeżyło rejsu.",
+      "correctIndex": 1
+    },
+    {
+      "id": "sojourner-truth",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Ain%27t_I_a_Woman%3F",
+      "question": "Która abolicjonistka wygłosiła w 1851 roku słynne przemówienie „Ain’t I a Woman?” („Czyż nie jestem kobietą?”)?",
+      "options": [
+        "Sojourner Truth",
+        "Harriet Tubman",
+        "Ida B. Wells"
+      ],
+      "fact": "Sojourner Truth uciekła z niewoli i walczyła zarówno o zniesienie niewolnictwa, jak i o prawa kobiet. Swoje najsłynniejsze przemówienie wygłosiła w 1851 roku w Akron w Ohio.",
+      "correctIndex": 0
+    },
+    {
+      "id": "emancipation-proclamation",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Emancipation_Proclamation",
+      "question": "W którym roku ogłoszono Proklamację Emancypacyjną?",
+      "options": [
+        "1861",
+        "1863",
+        "1865"
+      ],
+      "fact": "Abraham Lincoln wydał Proklamację Emancypacji 1 stycznia 1863 roku. Uwalniała ona zniewolonych ludzi w stanach Konfederacji, które walczyły z Unią.",
+      "correctIndex": 1
+    },
+    {
+      "id": "olaudah-equiano",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Olaudah_Equiano",
+      "question": "Kto był autorem książki 'The Interesting Narrative of the Life of Olaudah Equiano'?",
+      "options": [
+        "Olaudah Equiano",
+        "Frederick Douglass",
+        "Booker T. Washington"
+      ],
+      "fact": "Olaudah Equiano wykupił się z niewoli i w 1789 roku wydał autobiografię, w której opisał swoje losy. Książka pomogła brytyjskim abolicjonistom w walce z handlem niewolnikami.",
+      "correctIndex": 0
+    },
+    {
+      "id": "portugal-slave-trade",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Atlantic_slave_trade",
+      "question": "Statki którego kraju przewiozły przez Atlantyk najwięcej zniewolonych Afrykanów?",
+      "options": [
+        "Hiszpanii",
+        "Portugalii",
+        "Wielkiej Brytanii"
+      ],
+      "fact": "Portugalskie i brazylijskie statki przewiozły przez Atlantyk najwięcej zniewolonych Afrykanów, głównie do Brazylii. Drugie miejsce zajmowała Wielka Brytania.",
+      "correctIndex": 1
+    },
+    {
+      "id": "green-book",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/The_Negro_Motorist_Green_Book",
+      "question": "Co to była 'Zielona Księga' (The Negro Motorist Green Book)?",
+      "options": [
+        "Książka pomagająca czarnoskórym podróżnym w segregowanych Stanach Zjednoczonych",
+        "Podręcznik historii niewolnictwa",
+        "Pismo abolicjonistyczne"
+      ],
+      "fact": "„Zielona Księga” była przewodnikiem wydawanym w latach 1936–1966. Wskazywała czarnoskórym podróżnym hotele, restauracje i stacje benzynowe, w których mogli liczyć na obsługę.",
+      "correctIndex": 0
+    },
+    {
+      "id": "civil-rights-movement",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Civil_rights_movement",
+      "question": "Jaki był cel 'Ruchu Praw Obywatelskich' w USA?",
+      "options": [
+        "Zniesienie segregacji rasowej",
+        "Zniesienie podatków",
+        "Budowa kolei transkontynentalnej"
+      ],
+      "fact": "Ruch Praw Obywatelskich dążył do zniesienia segregacji rasowej, zapewnienia równych praw obywatelskich oraz walki z dyskryminacją czarnoskórych Amerykanów.",
+      "correctIndex": 0
+    },
+    {
+      "id": "birmingham-1963",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Birmingham_campaign",
+      "question": "Co stało się w 1963 roku, w Birmingham, Alabama?",
+      "options": [
+        "Została zamknięta szkoła dla czarnoskórych",
+        "Protesty Ruchu Praw Obywatelskich zostały brutalnie stłumione",
+        "Rosa Parks została aresztowana"
+      ],
+      "fact": "W 1963 roku policja w Birmingham użyła przeciwko protestującym, także dzieciom, psów i armatek wodnych. Zdjęcia z tych wydarzeń obiegły świat i zwiększyły poparcie dla ruchu praw obywatelskich.",
+      "correctIndex": 1
+    },
+    {
+      "id": "apartheid",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Apartheid",
+      "question": "W którym kraju obowiązywał system segregacji rasowej zwany apartheidem?",
+      "options": [
+        "Na Jamajce",
+        "W RPA",
+        "W Kanadzie"
+      ],
+      "fact": "Apartheid obowiązywał w Republice Południowej Afryki od 1948 roku do początku lat 90. XX wieku. Przeciwko niemu walczyli m.in. Nelson Mandela i Afrykański Kongres Narodowy.",
+      "correctIndex": 1
+    },
+    {
+      "id": "kwame-nkrumah",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Kwame_Nkrumah",
+      "question": "Kto był pierwszym przywódcą niepodległej Ghany?",
+      "options": [
+        "Kwame Nkrumah",
+        "Nelson Mandela",
+        "Marcus Garvey"
+      ],
+      "fact": "Kwame Nkrumah poprowadził Ghanę do niepodległości w 1957 roku. Była to jedna z pierwszych kolonii w Afryce Subsaharyjskiej, które uwolniły się spod władzy europejskiej.",
+      "correctIndex": 0
+    },
+    {
+      "id": "thirteenth-amendment",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution",
+      "question": "Kiedy została uchwalona 13. poprawka do Konstytucji USA, znosząca niewolnictwo?",
+      "options": [
+        "1863",
+        "1865",
+        "1870"
+      ],
+      "fact": "13. poprawka do Konstytucji USA weszła w życie 6 grudnia 1865 roku i zniosła niewolnictwo na terenie całego kraju.",
+      "correctIndex": 1
+    },
+    {
+      "id": "jim-crow",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Jim_Crow_laws",
+      "question": "Co oznacza termin 'Jim Crow' w kontekście historii USA?",
+      "options": [
+        "System segregacji rasowej",
+        "Imię czarnoskórego lidera",
+        "Nazwa organizacji abolicjonistycznej"
+      ],
+      "fact": "Jim Crow to określenie na system praw i polityki segregacji rasowej, który istniał w USA od końca XIX wieku do lat 60. XX wieku.",
+      "correctIndex": 0
+    },
+    {
+      "id": "malcolm-x",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Assassination_of_Malcolm_X",
+      "question": "W jakim roku zginął Malcolm X?",
+      "options": [
+        "1963",
+        "1965",
+        "1968"
+      ],
+      "fact": "Malcolm X, jeden z czołowych liderów ruchu czarnoskórych w USA, został zamordowany 21 lutego 1965 roku w Nowym Jorku.",
+      "correctIndex": 1
+    },
+    {
+      "id": "bloody-sunday",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Selma_to_Montgomery_marches",
+      "question": "Gdzie 7 marca 1965 roku, w tak zwaną Krwawą Niedzielę, policja zaatakowała pokojowy marsz?",
+      "options": [
+        "Na moście Edmunda Pettusa w Selmie",
+        "Przed Białym Domem w Waszyngtonie",
+        "Na dworcu autobusowym w Montgomery"
+      ],
+      "fact": "Uczestnicy marszu z Selmy do Montgomery domagali się prawa do głosowania. Na moście Edmunda Pettusa policja pobiła ich pałkami i użyła gazu łzawiącego.",
+      "correctIndex": 0
+    },
+    {
+      "id": "nelson-mandela",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+      "question": "Kto był pierwszym czarnoskórym prezydentem RPA?",
+      "options": [
+        "Nelson Mandela",
+        "Desmond Tutu",
+        "Kwame Nkrumah"
+      ],
+      "fact": "Nelson Mandela został pierwszym czarnoskórym prezydentem RPA w 1994 roku, po zakończeniu apartheidu.",
+      "correctIndex": 0
+    },
+    {
+      "id": "south-africa-1994",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/1994_South_African_general_election",
+      "question": "W którym roku w RPA odbyły się pierwsze wybory, w których mogli głosować wszyscy obywatele?",
+      "options": [
+        "1985",
+        "1991",
+        "1994"
+      ],
+      "fact": "Najważniejsze ustawy apartheidu uchylono w 1991 roku, a w 1994 roku odbyły się pierwsze wybory otwarte dla wszystkich. Wygrał je Afrykański Kongres Narodowy, a prezydentem został Nelson Mandela.",
+      "correctIndex": 2
+    },
+    {
+      "id": "tuskegee",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Tuskegee_University",
+      "question": "Kto w 1881 roku stanął na czele nowo założonego Instytutu Tuskegee, szkoły dla czarnoskórej młodzieży?",
+      "options": [
+        "Booker T. Washington",
+        "Frederick Douglass",
+        "George Washington Carver"
+      ],
+      "fact": "Booker T. Washington kierował Instytutem Tuskegee w Alabamie od jego powstania w 1881 roku aż do śmierci w 1915 roku. Szkoła uczyła zawodu i przygotowywała nauczycieli.",
+      "correctIndex": 0
+    },
+    {
+      "id": "voting-rights-act",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Voting_Rights_Act_of_1965",
+      "question": "Który z poniższych czynników pomógł czarnoskórym Amerykanom uzyskać prawo do głosowania?",
+      "options": [
+        "Ustawa o prawach obywatelskich z 1964 roku",
+        "Prawo do głosowania kobiet w 1920 roku",
+        "Ustawa o prawach wyborczych z 1965 roku"
+      ],
+      "fact": "Ustawa o prawach wyborczych z 1965 roku zapewniła czarnoskórym Amerykanom prawo do głosowania, eliminując bariery rasowe, które uniemożliwiały im udział w wyborach.",
+      "correctIndex": 2
+    },
+    {
+      "id": "naacp-goal",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/NAACP",
+      "question": "Co było podstawowym celem działalności organizacji NAACP?",
+      "options": [
+        "Zwalczanie segregacji rasowej i dyskryminacji",
+        "Promowanie turystyki czarnoskórej ludności",
+        "Ochrona praw emigrantów"
+      ],
+      "fact": "NAACP (Krajowe Stowarzyszenie na rzecz Postępu Ludności Kolorowej) powstało w 1909 roku, by walczyć z segregacją i dyskryminacją rasową, głównie w sądach.",
+      "correctIndex": 0
+    },
+    {
+      "id": "dehart-hubbard",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/DeHart_Hubbard",
+      "question": "Kto jako pierwszy czarnoskóry Amerykanin zdobył olimpijskie złoto w konkurencji indywidualnej?",
+      "options": [
+        "Jack Johnson",
+        "Joe Louis",
+        "DeHart Hubbard"
+      ],
+      "fact": "DeHart Hubbard wygrał skok w dal na igrzyskach olimpijskich w Paryżu w 1924 roku.",
+      "correctIndex": 2
+    },
+    {
+      "id": "hiram-revels",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Hiram_R._Revels",
+      "question": "Jak nazywał się pierwszy czarnoskóry senator Stanów Zjednoczonych?",
+      "options": [
+        "Hiram Revels",
+        "Frederick Douglass",
+        "Thurgood Marshall"
+      ],
+      "fact": "Hiram Revels został pierwszym czarnoskórym senatorem USA w 1870 roku, reprezentującym stan Missisipi.",
+      "correctIndex": 0
+    },
+    {
+      "id": "langston-hughes",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Harlem_Renaissance",
+      "question": "Który poeta był jedną z najważniejszych postaci renesansu Harlemu w latach 20. XX wieku?",
+      "options": [
+        "Langston Hughes",
+        "Booker T. Washington",
+        "Frederick Douglass"
+      ],
+      "fact": "Renesans Harlemu był rozkwitem czarnoskórej literatury, muzyki i sztuki w nowojorskiej dzielnicy Harlem. Langston Hughes był jednym z jego najsłynniejszych poetów.",
+      "correctIndex": 0
+    },
+    {
+      "id": "up-from-slavery",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Up_from_Slavery",
+      "question": "Kto był autorem książki 'Up From Slavery'?",
+      "options": [
+        "W.E.B. Du Bois",
+        "Frederick Douglass",
+        "Booker T. Washington"
+      ],
+      "fact": "'Up From Slavery' to książka autorstwa Bookera T. Washingtona, w której opisał swoją drogę od niewolnictwa do stania się jednym z wiodących liderów edukacji czarnoskórej ludności.",
+      "correctIndex": 2
+    },
+    {
+      "id": "jackie-robinson",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Jackie_Robinson",
+      "question": "Co wydarzyło się w 1947 roku w amerykańskim sporcie?",
+      "options": [
+        "Jackie Robinson jako pierwszy czarnoskóry zawodnik zagrał w Major League Baseball",
+        "Pierwszy czarnoskóry zawodnik zagrał w NFL",
+        "Powstał pierwszy czarnoskóry klub sportowy"
+      ],
+      "fact": "Jackie Robinson zadebiutował w Brooklyn Dodgers 15 kwietnia 1947 roku i przełamał barierę rasową w zawodowym baseballu.",
+      "correctIndex": 0
+    },
+    {
+      "id": "nat-turner",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Nat_Turner%27s_slave_rebellion",
+      "question": "W którym stanie miało miejsce słynne powstanie niewolników, znane jako Powstanie Nat Turnera?",
+      "options": [
+        "Karolina Południowa",
+        "Wirginia",
+        "Alabama"
+      ],
+      "fact": "Powstanie Nat Turnera miało miejsce w Wirginii w 1831 roku. Było to jedno z najbardziej znanych powstań niewolników w historii Stanów Zjednoczonych.",
+      "correctIndex": 1
+    },
+    {
+      "id": "huey-newton",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Huey_P._Newton",
+      "question": "Kto był jednym z głównych liderów Czarnych Panter w latach 60. XX wieku?",
+      "options": [
+        "Huey P. Newton",
+        "Malcolm X",
+        "Martin Luther King Jr."
+      ],
+      "fact": "Huey P. Newton był jednym z założycieli i głównych liderów Black Panther Party, organizacji, która walczyła o prawa czarnoskórej ludności i samoobronę przed przemocą policji.",
+      "correctIndex": 0
+    },
+    {
+      "id": "sncc",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Student_Nonviolent_Coordinating_Committee",
+      "question": "Co to była organizacja SNCC?",
+      "options": [
+        "Organizacja młodzieżowa walcząca o prawa obywatelskie",
+        "Partia Czarnych Panter",
+        "Związek zawodowy kolejarzy"
+      ],
+      "fact": "SNCC (Student Nonviolent Coordinating Committee) była organizacją młodzieżową, która odegrała kluczową rolę w ruchu praw obywatelskich, organizując sit-in i protesty.",
+      "correctIndex": 0
+    },
+    {
+      "id": "ku-klux-klan",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Ku_Klux_Klan",
+      "question": "Kiedy powstała organizacja Ku Klux Klan?",
+      "options": [
+        "1865",
+        "1890",
+        "1920"
+      ],
+      "fact": "Ku Klux Klan powstał pod koniec 1865 roku w Tennessee. Ta organizacja terrorystyczna przemocą i zastraszaniem walczyła o utrzymanie władzy białych nad czarnoskórymi.",
+      "correctIndex": 0
+    },
+    {
+      "id": "brazil-abolition",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/L%C3%A1urea_Law",
+      "question": "W którym roku zniesiono niewolnictwo w Brazylii?",
+      "options": [
+        "1888",
+        "1901",
+        "1920"
+      ],
+      "fact": "Brazylia zniosła niewolnictwo w 1888 roku tak zwaną Złotą Ustawą (Lei Áurea). Była ostatnim krajem w obu Amerykach, który to zrobił.",
+      "correctIndex": 0
+    },
+    {
+      "id": "fourteenth-amendment",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Fourteenth_Amendment_to_the_United_States_Constitution",
+      "question": "W którym roku została uchwalona 14. poprawka do Konstytucji USA, gwarantująca równość wobec prawa?",
+      "options": [
+        "1865",
+        "1868",
+        "1870"
+      ],
+      "fact": "14. poprawka do Konstytucji USA została uchwalona w 1868 roku, zapewniając wszystkim obywatelom równość wobec prawa, w tym czarnoskórej ludności po zniesieniu niewolnictwa.",
+      "correctIndex": 1
+    },
+    {
+      "id": "black-power",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Stokely_Carmichael",
+      "question": "Kto w 1966 roku spopularyzował hasło „Black Power”?",
+      "options": [
+        "Stokely Carmichael",
+        "Huey Newton",
+        "Martin Luther King Jr."
+      ],
+      "fact": "Stokely Carmichael, przewodniczący SNCC, spopularyzował hasło „Black Power” w 1966 roku. Ruch podkreślał dumę czarnoskórych i ich prawo do samoobrony.",
+      "correctIndex": 0
+    },
+    {
+      "id": "freedom-riders",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Freedom_Riders",
+      "question": "Jaka była rola 'Freedom Riders' w latach 60. XX wieku?",
+      "options": [
+        "Protestowali przeciwko segregacji w środkach transportu",
+        "Organizowali protesty na rzecz praw wyborczych",
+        "Zorganizowali marsz na Waszyngton"
+      ],
+      "fact": "'Freedom Riders' byli grupą działaczy, którzy w 1961 roku podróżowali autobusami przez Południowe Stany Zjednoczone, aby protestować przeciwko segregacji w transporcie publicznym.",
+      "correctIndex": 0
+    },
+    {
+      "id": "sidney-poitier",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Sidney_Poitier",
+      "question": "Kto jako pierwszy czarnoskóry aktor zdobył Oscara za najlepszą rolę męską?",
+      "options": [
+        "Sidney Poitier",
+        "Denzel Washington",
+        "Morgan Freeman"
+      ],
+      "fact": "Sidney Poitier dostał Oscara w 1964 roku za rolę w filmie „Polne lilie” (Lilies of the Field).",
+      "correctIndex": 0
+    },
+    {
+      "id": "black-lives-matter",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Black_Lives_Matter",
+      "question": "Kiedy powstał ruch 'Black Lives Matter'?",
+      "options": [
+        "2013",
+        "2010",
+        "2005"
+      ],
+      "fact": "Ruch 'Black Lives Matter' został założony w 2013 roku, po tym jak George Zimmerman został uniewinniony w sprawie zabójstwa Trayvona Martina, nieuzbrojonego czarnoskórego nastolatka.",
+      "correctIndex": 0
+    },
+    {
+      "id": "de-facto-segregation",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Racial_segregation_in_the_United_States",
+      "question": "Co oznacza 'segregacja de facto'?",
+      "options": [
+        "Segregacja na poziomie prawa",
+        "Segregacja, która wynika z praktyk społecznych i ekonomicznych",
+        "Zakaz segregacji w publicznych szkołach"
+      ],
+      "fact": "Segregacja de facto to sytuacja, w której segregacja rasowa występuje mimo braku formalnych przepisów prawnych, wynikając z praktyk społecznych i ekonomicznych.",
+      "correctIndex": 1
+    },
+    {
+      "id": "selma-march",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Selma_to_Montgomery_marches",
+      "question": "O co walczyli uczestnicy marszów z Selmy do Montgomery w 1965 roku?",
+      "options": [
+        "O prawo do głosowania dla czarnoskórych",
+        "O równy dostęp do szkół",
+        "O koniec segregacji w miejscach pracy"
+      ],
+      "fact": "Marsze z Selmy do Montgomery w 1965 roku domagały się prawa do głosowania dla czarnoskórych. Kilka miesięcy później Kongres uchwalił Ustawę o prawach wyborczych.",
+      "correctIndex": 0
+    },
+    {
+      "id": "the-crisis",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/The_Crisis",
+      "question": "Kto założył i redagował „The Crisis”, magazyn NAACP wydawany od 1910 roku?",
+      "options": [
+        "W.E.B. Du Bois",
+        "Booker T. Washington",
+        "Marcus Garvey"
+      ],
+      "fact": "„The Crisis” założył w 1910 roku W.E.B. Du Bois, który redagował go przez ponad 20 lat. Magazyn publikował też utwory pisarzy renesansu Harlemu.",
+      "correctIndex": 0
+    },
+    {
+      "id": "army-desegregation",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Executive_Order_9981",
+      "question": "W którym roku prezydent USA nakazał zniesienie segregacji rasowej w armii?",
+      "options": [
+        "1948",
+        "1955",
+        "1961"
+      ],
+      "fact": "W 1948 roku prezydent Harry S. Truman wydał rozporządzenie wykonawcze nr 9981, które nakazało równe traktowanie żołnierzy bez względu na rasę. Ostatnie segregowane jednostki rozwiązano w 1954 roku.",
+      "correctIndex": 0
+    },
+    {
+      "id": "ida-b-wells",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Ida_B._Wells",
+      "question": "Która dziennikarka walczyła z linczami i o prawa wyborcze kobiet na przełomie XIX i XX wieku?",
+      "options": [
+        "Sojourner Truth",
+        "Harriet Tubman",
+        "Ida B. Wells"
+      ],
+      "fact": "Ida B. Wells opisywała w swoich artykułach lincze na czarnoskórych, narażając własne życie. Walczyła też o prawo kobiet do głosowania i współtworzyła NAACP.",
+      "correctIndex": 2
+    },
+    {
+      "id": "unia",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Universal_Negro_Improvement_Association_and_African_Communities_League",
+      "question": "Jak nazywała się organizacja założona w 1914 roku przez Marcusa Garveya?",
+      "options": [
+        "Black Panther Party",
+        "UNIA",
+        "NAACP"
+      ],
+      "fact": "UNIA (Universal Negro Improvement Association) Marcusa Garveya głosiła dumę z afrykańskiego pochodzenia i jedność czarnoskórych na całym świecie. W latach 20. XX wieku miała miliony zwolenników.",
+      "correctIndex": 1
+    },
+    {
+      "id": "twelve-years-a-slave",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+      "question": "W którym roku powstał film „Zniewolony. 12 Years a Slave”?",
+      "options": [
+        "2012",
+        "2013",
+        "2014"
+      ],
+      "fact": "Film „Zniewolony. 12 Years a Slave” z 2013 roku zdobył Oscara dla najlepszego filmu. Opowiada prawdziwą historię Solomona Northupa, wolnego czarnoskórego mężczyzny porwanego i sprzedanego w niewolę.",
+      "correctIndex": 1
+    },
+    {
+      "id": "douglass-narrative",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave",
+      "question": "Kto jest autorem książki 'Narrative of the Life of Frederick Douglass'?",
+      "options": [
+        "Frederick Douglass",
+        "Harriet Tubman",
+        "W.E.B. Du Bois"
+      ],
+      "fact": "Frederick Douglass napisał swoje autobiograficzne dzieło 'Narrative of the Life of Frederick Douglass', w którym opisał swoje doświadczenia jako niewolnik i późniejsze życie po uwolnieniu.",
+      "correctIndex": 0
+    },
+    {
+      "id": "souls-of-black-folk",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/The_Souls_of_Black_Folk",
+      "question": "Kto był autorem książki 'The Souls of Black Folk', ważnego dzieła literackiego dotyczącego problemów czarnoskórej ludności?",
+      "options": [
+        "Langston Hughes",
+        "W.E.B. Du Bois",
+        "Zora Neale Hurston"
+      ],
+      "fact": "'The Souls of Black Folk' autorstwa W.E.B. Du Bois to jedno z najważniejszych dzieł literackich dotyczących doświadczeń czarnoskórej ludności w USA i problemów rasowych.",
+      "correctIndex": 1
+    },
+    {
+      "id": "anti-lynching-law",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Emmett_Till_Antilynching_Act",
+      "question": "W którym roku lincz stał się w USA przestępstwem federalnym?",
+      "options": [
+        "1922",
+        "1964",
+        "2022"
+      ],
+      "fact": "Ustawę, która uczyniła lincz przestępstwem federalnym, podpisano dopiero w 2022 roku i nazwano imieniem Emmetta Tilla. Wcześniej Kongres przez ponad sto lat odrzucał podobne projekty.",
+      "correctIndex": 2
+    },
+    {
+      "id": "ruth-simmons",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Ruth_Simmons",
+      "question": "Ruth Simmons była pierwszą czarnoskórą osobą na czele uczelni z Ligi Bluszczowej. Którą uczelnią kierowała?",
+      "options": [
+        "Uniwersytetem Browna",
+        "Uniwersytetem Harvarda",
+        "Uniwersytetem Yale"
+      ],
+      "fact": "Ruth Simmons była rektorką Uniwersytetu Browna w latach 2001–2012. Wcześniej kierowała Smith College.",
+      "correctIndex": 0
+    },
+    {
+      "id": "angela-davis",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Angela_Davis",
+      "question": "Która działaczka i filozofka w latach 60. i 70. XX wieku walczyła zarówno o prawa czarnoskórych, jak i o prawa kobiet?",
+      "options": [
+        "Angela Davis",
+        "Malcolm X",
+        "Stokely Carmichael"
+      ],
+      "fact": "Angela Davis była znaną działaczką na rzecz praw obywatelskich, feministką i intelektualistką, która walczyła o równość rasową i płciową w USA w latach 60. i 70. XX wieku.",
+      "correctIndex": 0
+    },
+    {
+      "id": "naacp-founding",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/NAACP",
+      "question": "Kiedy powstała organizacja NAACP (National Association for the Advancement of Colored People)?",
+      "options": [
+        "1909",
+        "1920",
+        "1945"
+      ],
+      "fact": "NAACP, czyli Narodowe Stowarzyszenie na rzecz Postępu Ludzi Kolorowych, zostało założone w 1909 roku, aby walczyć z dyskryminacją rasową i wspierać prawa obywatelskie czarnoskórej ludności.",
+      "correctIndex": 0
+    },
+    {
+      "id": "james-baldwin",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Go_Tell_It_on_the_Mountain_(novel)",
+      "question": "Kto napisał powieść „Go Tell It on the Mountain” (1953)?",
+      "options": [
+        "James Baldwin",
+        "Langston Hughes",
+        "Zora Neale Hurston"
+      ],
+      "fact": "'Go Tell It on the Mountain' to powieść autorstwa Jamesa Baldwina, która stała się ważnym dziełem literackim dotyczącym doświadczeń czarnoskórej społeczności w Stanach Zjednoczonych.",
+      "correctIndex": 0
+    },
+    {
+      "id": "civil-rights-act",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964",
+      "question": "W którym roku uchwalono w USA ustawę o prawach obywatelskich, która zakazała segregacji w miejscach publicznych?",
+      "options": [
+        "1954",
+        "1964",
+        "1968"
+      ],
+      "fact": "Ustawa o prawach obywatelskich z 1964 roku zakazała dyskryminacji ze względu na rasę, kolor skóry, religię, płeć i pochodzenie w miejscach publicznych i w pracy.",
+      "correctIndex": 1
+    },
+    {
+      "id": "black-panther-party",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Black_Panther_Party",
+      "question": "Kiedy utworzono organizację 'Black Panther Party'?",
+      "options": [
+        "1964",
+        "1966",
+        "1970"
+      ],
+      "fact": "Black Panther Party, założona w 1966 roku przez Hueya P. Newtona i Boba Sealea, miała na celu obronę praw czarnoskórej ludności, a także promowanie samoobrony i edukacji.",
+      "correctIndex": 1
+    },
+    {
+      "id": "malcolm-x-autobiography",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/The_Autobiography_of_Malcolm_X",
+      "question": "Z kim Malcolm X napisał swoją autobiografię?",
+      "options": [
+        "Z Alexem Haleyem",
+        "Z Jamesem Baldwinem",
+        "Z Langstonem Hughesem"
+      ],
+      "fact": "„Autobiografię Malcolma X” spisał dziennikarz Alex Haley na podstawie rozmów z Malcolmem X. Książka ukazała się w 1965 roku, krótko po jego śmierci.",
+      "correctIndex": 0
+    },
+    {
+      "id": "black-owned-banks",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Capital_Savings_Bank",
+      "question": "W którym roku powstały pierwsze banki założone i prowadzone przez czarnoskórych Amerykanów?",
+      "options": [
+        "1888",
+        "1900",
+        "1921"
+      ],
+      "fact": "W 1888 roku powstały pierwsze banki prowadzone przez czarnoskórych Amerykanów, m.in. Capital Savings Bank w Waszyngtonie. Wcześniejszy Freedman’s Savings Bank z 1865 roku był zakładany dla byłych niewolników, ale kierowali nim biali.",
+      "correctIndex": 0
+    },
+    {
+      "id": "sclc",
+      "topic": "history",
+      "source": "https://en.wikipedia.org/wiki/Southern_Christian_Leadership_Conference",
+      "question": "Kiedy powstała organizacja 'Southern Christian Leadership Conference' (SCLC)?",
+      "options": [
+        "1955",
+        "1957",
+        "1964"
+      ],
+      "fact": "Southern Christian Leadership Conference (SCLC) została założona w 1957 roku przez Martina Luthera Kinga Jr., aby walczyć o prawa obywatelskie w sposób pokojowy i chrześcijański.",
+      "correctIndex": 1
     }
   ]
 }

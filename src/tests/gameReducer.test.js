@@ -94,7 +94,8 @@ describe('gameReducer phases', () => {
   });
 
   it('does not repeat questions until all have been used', () => {
-    let state = createInitialState();
+    // Endless, so the run does not stop at the final wave when there are more questions than waves.
+    let state = { ...createInitialState(), endless: true };
     const seen = new Set();
     for (let i = 0; i < QUESTIONS.length; i++) {
       state = reduce(state, { type: 'START_WAVE', waveReward: 1, quizEnabled: true }, cleared({ random: 0.5 }));

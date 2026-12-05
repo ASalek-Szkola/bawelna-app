@@ -30,7 +30,42 @@ its fact.
 - `thurgood-marshall`: 24 years on the Court (1967 to 1991).
 - `rosa-parks`: 1 December 1955 and the 381-day boycott.
 
+## Questions brought back from oldQuiz.json
+
+65 of the 112 old questions were added back, all under `history`. The other 47
+were left out:
+
+- duplicates of each other or of the 20 questions above (13th amendment,
+  end of the war, Obama, Poitier, voting rights, the 1964 act, the March on
+  Washington, Montgomery, Brown v. Board, Marshall, Tubman, Dred Scott, the
+  Underground Railroad, NAACP, the Black Panthers and others);
+- a wrong premise or made-up answer with no simple fix: the first Black woman
+  with a degree (`Sojourner Truth`), the first slave freed in the USA
+  (`Olaudah Equiano`), Doris Milligan at the Red Cross, Doris Miller and the
+  Medal of Honor (he received the Navy Cross), the "first demonstration" in
+  1963, the 1900 conference, the Harlem Renaissance as a festival, the first
+  march against apartheid in 1965.
+
+Errors fixed while adding them back: `abolition-document` (the Emancipation
+Proclamation did not end slavery everywhere), `ruth-simmons` (Brown, not
+Harvard), `the-crisis` (1910, not 1920), `anti-lynching-law` (the federal law
+came in 2022, not 1920), `jackie-robinson` (1947, not 1948), `sclc` (the right
+answer, 1957, was missing from the options), `unia` (1914, not the 1960s),
+`dehart-hubbard` (Paris 1924, not 1936), `south-africa-1994`, `slavery-1619`,
+`uncle-toms-cabin`, `green-book`, `brazil-slave-trade`, `black-owned-banks`.
+
+Claims to verify in these:
+
+- `brazil-slave-trade`: almost 5 million, about 40%, under 400,000 to the
+  colonies that became the USA.
+- `portugal-slave-trade`: Portuguese and Brazilian ships first, Britain second.
+- `black-owned-banks`: 1888 and Capital Savings Bank.
+- `anti-lynching-law`: "for over a hundred years" of rejected bills.
+- `army-desegregation`: the last segregated units disbanded in 1954.
+- `dehart-hubbard`: first African American individual Olympic gold.
+- `tuskegee`: Washington led it from 1881 until his death in 1915.
+
 ## Other
 
-- Only 20 questions. A 20-wave run uses all of them with no repeats; aim for
-  60 or more.
+- 85 questions, so a 20-wave run no longer repeats any. Only 20 are about
+  cotton; the rest are history.
