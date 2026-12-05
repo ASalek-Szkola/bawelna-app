@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './SettingsMenu.css';
 import { waves } from '../../utils/plural';
 
-const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, themeFollowsSystem, onUseSystemTheme, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, bestFor = () => 0, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle }) => {
+const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, onThemeToggle, themeFollowsSystem, onUseSystemTheme, hasProgress, onRestart, maps =[], selectedMapId, onMapChange, bestFor = () => 0, altGraphics, onAltGraphicsToggle, quizEnabled, onQuizToggle, quizPenalty, onQuizPenaltyToggle }) => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingChange, setPendingChange] = useState(null);
 
@@ -181,6 +181,27 @@ const SettingsMenu = ({ isOpen, onClose, difficulty, onDifficultyChange, theme, 
               </span>
             </div>
           </div>
+
+          {quizEnabled && (
+            <div className="settings-section">
+              <label htmlFor="quiz-penalty-toggle">Zła odpowiedź zabiera połowę nagrody za falę</label>
+              <div className="toggle-row">
+                <button
+                  id="quiz-penalty-toggle"
+                  role="switch"
+                  aria-checked={quizPenalty}
+                  className={`pill-toggle ${quizPenalty ? 'pill-toggle--on' : ''}`}
+                  onClick={onQuizPenaltyToggle}
+                  title={quizPenalty ? 'Płać za falę także po złej odpowiedzi' : 'Odbieraj połowę nagrody za falę po złej odpowiedzi'}
+                >
+                  <span className="pill-toggle__thumb" />
+                </button>
+                <span className="toggle-label-hint">
+                  {quizPenalty ? 'Włączone' : 'Wyłączone'}
+                </span>
+              </div>
+            </div>
+          )}
           <div className="settings-section">
             <button className="restart-btn" onClick={handleRestart}>
               Zacznij od nowa

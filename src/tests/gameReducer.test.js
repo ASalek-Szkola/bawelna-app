@@ -51,9 +51,23 @@ describe('gameReducer phases', () => {
     expect(state.lastSummary.waveReward).toBe(100);
   });
 
-  it('pays only the base reward on a wrong answer', () => {
+  it('pays half the wave reward on a wrong answer by default', () => {
     const state = reduce(inWave(), cleared(), { type: 'QUIZ_ANSWERED', correct: false });
+    expect(state.money).toBe(STARTING_MONEY + 50);
+    expect(state.wave).toBe(2);
+    expect(state.lastSummary.waveReward).toBe(50);
+  });
+
+  it('pays the base reward on a wrong answer when the penalty is off', () => {
+    const start = reduce(createInitialState(), { type: 'START_WAVE', waveReward: 100, quizEnabled: true, quizPenalty: false });
+    const state = reduce(start, cleared(), { type: 'QUIZ_ANSWERED', correct: false });
     expect(state.money).toBe(STARTING_MONEY + 100);
+  });
+
+  it('still pays farm income on a wrong answer', () => {
+    const farm = { id: 't1', type: 'farm-tower', level: 0, x: 500, y: 500, targetingMode: 'first' };
+    const state = reduce(inWave({ towers: [farm] }), cleared(), { type: 'QUIZ_ANSWERED', correct: false });
+    expect(state.money).toBe(STARTING_MONEY + 50 + towerConfig['farm-tower'].levels[0].incomePerWave);
   });
 
   it('pays immediately and returns to build when the quiz is off', () => {

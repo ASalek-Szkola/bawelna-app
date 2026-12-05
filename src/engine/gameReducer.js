@@ -33,6 +33,8 @@ export function createInitialState() {
     nextTowerId: 1,
     endless: false,
     quizEnabled: true,
+    // A wrong answer costs half the wave reward; the player can turn this off in settings.
+    quizPenalty: true,
     waveReward: 0,
     pendingReward: null,
     quizQuestion: null,
@@ -72,6 +74,11 @@ export function canCastNuke(state, now) {
 
 export function quizBonusFor(baseReward) {
   return Math.floor(baseReward * ECONOMY_BALANCE.quizBonusRate);
+}
+
+/** What a wrong answer takes from the wave reward when the penalty is on. */
+export function quizPenaltyFor(baseReward) {
+  return Math.floor(baseReward * ECONOMY_BALANCE.quizPenaltyRate);
 }
 
 // ---------- helpers ----------
@@ -137,6 +144,7 @@ export function gameReducer(state, action) {
         phase: PHASE.WAVE,
         waveReward: action.waveReward ?? 0,
         quizEnabled: action.quizEnabled ?? state.quizEnabled,
+        quizPenalty: action.quizPenalty ?? state.quizPenalty,
       };
     }
 
@@ -171,7 +179,8 @@ export function gameReducer(state, action) {
         usedQuestionIds: question ? [...state.usedQuestionIds, question.id] : state.usedQuestionIds,
         answers: question ? [...state.answers, { questionId: question.id, correct: !!action.correct }] : state.answers,
       };
-      return payWave(withRecord, { base, farm, bonus: action.correct ? quizBonusFor(base) : 0 });
+      if (action.correct) return payWave(withRecord, { base, farm, bonus: quizBonusFor(base) });
+      return payWave(withRecord, { base: state.quizPenalty ? base - quizPenaltyFor(base) : base, farm, bonus: 0 });
     }
 
     case 'PLACE_TOWER': {

@@ -27,7 +27,7 @@ import useSoundEffects from "./hooks/useSoundEffects";
 
 const App = () => {
   const { settings, updateSettings, theme, themeFollowsSystem } = useSettings();
-  const { difficulty, altGraphics, quizEnabled, autoStart, sound } = settings;
+  const { difficulty, altGraphics, quizEnabled, quizPenalty, autoStart, sound } = settings;
 
   const currentMapData = useMemo(
     () => mapsConfig.find((m) => m.id === settings.mapId) || mapsConfig[0],
@@ -39,7 +39,7 @@ const App = () => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isFactsOpen, setIsFactsOpen] = useState(false);
 
-  const game = useGame({ mapData: currentMapData, difficulty, quizEnabled, autoStart });
+  const game = useGame({ mapData: currentMapData, difficulty, quizEnabled, quizPenalty, autoStart });
   const { state, actions } = game;
 
   // Best results: the stored table, plus the run in progress for this map and difficulty.
@@ -232,6 +232,8 @@ const App = () => {
           onAltGraphicsToggle={() => updateSettings({ altGraphics: !altGraphics })}
           quizEnabled={quizEnabled}
           onQuizToggle={() => updateSettings({ quizEnabled: !quizEnabled })}
+          quizPenalty={quizPenalty}
+          onQuizPenaltyToggle={() => updateSettings({ quizPenalty: !quizPenalty })}
         />
       </div>
     </GameContext.Provider>

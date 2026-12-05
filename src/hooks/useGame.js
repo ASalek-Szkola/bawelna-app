@@ -28,7 +28,7 @@ function snapshotOf(engine, clock) {
  * The whole game behind one hook: rules in a reducer, the wave simulation in a
  * ref driven by requestAnimationFrame with a fixed timestep.
  */
-export default function useGame({ mapData, difficulty, quizEnabled, autoStart }) {
+export default function useGame({ mapData, difficulty, quizEnabled, quizPenalty, autoStart }) {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
   const [snapshotStore] = useState(() => createSnapshotStore(EMPTY_SNAPSHOT));
   const [gameSpeed, setGameSpeed] = useState(1);
@@ -98,8 +98,8 @@ export default function useGame({ mapData, difficulty, quizEnabled, autoStart })
     if (state.phase !== PHASE.BUILD) return;
     engineRef.current = createWaveState(waveData, enemyConfig);
     snapshotStore.set(snapshotOf(engineRef.current, clockRef.current));
-    dispatch({ type: 'START_WAVE', waveReward: waveData.reward, quizEnabled });
-  }, [state.phase, waveData, quizEnabled, snapshotStore]);
+    dispatch({ type: 'START_WAVE', waveReward: waveData.reward, quizEnabled, quizPenalty });
+  }, [state.phase, waveData, quizEnabled, quizPenalty, snapshotStore]);
 
   useEffect(() => {
     // Only chains waves: the first wave of a run (or after a restart) waits for the player to build.

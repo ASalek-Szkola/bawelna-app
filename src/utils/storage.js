@@ -50,6 +50,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   theme: null, // null = follow the system setting
   altGraphics: false,
   quizEnabled: true,
+  quizPenalty: true,
   autoStart: false,
   sound: true,
 });
@@ -60,6 +61,7 @@ const SETTING_VALIDATORS = {
   theme: (v) => v === null || v === 'light' || v === 'dark',
   altGraphics: (v) => typeof v === 'boolean',
   quizEnabled: (v) => typeof v === 'boolean',
+  quizPenalty: (v) => typeof v === 'boolean',
   autoStart: (v) => typeof v === 'boolean',
   sound: (v) => typeof v === 'boolean',
 };

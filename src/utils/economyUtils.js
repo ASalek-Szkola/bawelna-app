@@ -7,6 +7,7 @@ export const ECONOMY_BALANCE = Object.freeze({
   farmEfficiencyStep: 0.25,
   farmMinEfficiency: 0.25,
   quizBonusRate: 0.25,
+  quizPenaltyRate: 0.5,
 });
 
 export function getFarmEfficiency(index, balance = ECONOMY_BALANCE) {

@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useGameContext } from '../../context/gameContext';
-import { PHASE, quizBonusFor } from '../../engine/gameReducer';
+import { PHASE, quizBonusFor, quizPenaltyFor } from '../../engine/gameReducer';
 import { markFactSeen } from '../../utils/factsHistory';
 import { playSound } from '../../utils/sound';
 import '../../styles/Quiz.css';
@@ -12,6 +12,8 @@ const Quiz = () => {
   const open = state.phase === PHASE.QUIZ;
   const questionData = state.quizQuestion;
   const baseReward = state.pendingReward?.base ?? 0;
+  const lost = state.quizPenalty ? quizPenaltyFor(baseReward) : 0;
+  const penalty = lost > 0;
   const onClose = actions.answerQuiz;
 
   const[selected, setSelected] = useState(null);
@@ -66,6 +68,11 @@ const Quiz = () => {
         ) : (
           <>
             <div className="quiz-question">{question || 'Pytanie'}</div>
+            {penalty && !isChecked && (
+              <div style={{ marginBottom: 10, fontSize: 14, color: 'var(--text)' }}>
+                Za złą odpowiedź tracisz połowę nagrody za falę ({lost} z {baseReward} monet).
+              </div>
+            )}
 
             {hasChoices ? (
               <div style={{ display: 'grid', gap: 8 }}>
@@ -117,7 +124,7 @@ const Quiz = () => {
                   <strong>
                     {result === 'success' 
                       ? `Poprawna odpowiedź! Zyskujesz premię +${bonus} monet.` 
-                      : `Zła odpowiedź! Poprawna to: ${correct_answer}`}
+                      : `Zła odpowiedź! Poprawna to: ${correct_answer}.${penalty ? ` Tracisz połowę nagrody za falę (${lost} monet).` : ''}`}
                   </strong>
                 </div>
                 {fact && <div style={{ fontSize: 14, color: 'var(--text)' }}><strong>Ciekawostka:</strong> {fact}</div>}
